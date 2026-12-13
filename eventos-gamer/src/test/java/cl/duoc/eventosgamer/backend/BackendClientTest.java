@@ -25,6 +25,7 @@ import javax.net.ssl.SSLContext;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -491,6 +492,123 @@ class BackendClientTest {
             assertThat(x.creado()).hasToString("2026-11-20T15:30:00Z");
         });
         solicitudPrivada("GET", "/api/eventos/compartidos");
+    }
+
+    // ---- Experiencia 3: reportes, gestión de usuarios y moderación ----
+
+    @Test
+    @DisplayName("Reportar un comentario hace POST al recurso de reporte con el token")
+    void reportarComentarioEnviaElReporteConElToken() {
+        // Arrange
+        respuesta = new Respuesta(204, null, new byte[0]);
+
+        // Act
+        cliente.reportarComentario(7, 3, TOKEN);
+
+        // Assert
+        Solicitud s = solicitudPrivada("POST", "/api/eventos/7/comentarios/3/reporte");
+        assertThat(s.cuerpo()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Crear usuario envía nombre (con tildes y apóstrofo), correo y rol")
+    void crearUsuarioEnviaLosDatosYElRol() {
+        // Arrange
+        responder(201, "{\"id\":9,\"nombre\":\"María José O'Ryan\",\"email\":\"mj@correo.cl\",\"rol\":\"ADMIN\",\"activo\":true}");
+
+        // Act
+        UsuarioDto u = cliente.crearUsuario(
+                new ApiDtos.CrearUsuarioRequest("María José O'Ryan", "mj@correo.cl", "Clave2026", "ADMIN"), TOKEN);
+
+        // Assert
+        assertThat(u.id()).isEqualTo(9L);
+        assertThat(u.nombre()).isEqualTo("María José O'Ryan");
+        Solicitud s = solicitudPrivada("POST", "/api/admin/usuarios");
+        assertThat(s.header("Content-Type")).startsWith(JSON);
+        assertThat(s.cuerpoTexto()).contains("\"nombre\":\"María José O'Ryan\"", "\"email\":\"mj@correo.cl\"",
+                "\"rol\":\"ADMIN\"");
+    }
+
+    @Test
+    @DisplayName("Cambiar rol hace PUT solo con el rol nuevo")
+    void cambiarRolEnviaElNuevoRol() {
+        // Arrange
+        responder(200, "{\"id\":2,\"nombre\":\"Ana\",\"email\":\"ana@gamerzone.cl\",\"rol\":\"ADMIN\",\"activo\":true}");
+
+        // Act
+        UsuarioDto u = cliente.cambiarRol(2, "ADMIN", TOKEN);
+
+        // Assert
+        assertThat(u.rol()).isEqualTo("ADMIN");
+        Solicitud s = solicitudPrivada("PUT", "/api/admin/usuarios/2/rol");
+        assertThat(s.cuerpoTexto()).isEqualTo("{\"rol\":\"ADMIN\"}");
+    }
+
+    @Test
+    @DisplayName("Cambiar estado hace PUT con el campo activo")
+    void cambiarEstadoEnviaSiLaCuentaQuedaActiva() {
+        // Arrange
+        responder(200, "{\"id\":2,\"nombre\":\"Ana\",\"email\":\"ana@gamerzone.cl\",\"rol\":\"USER\",\"activo\":false}");
+
+        // Act
+        UsuarioDto u = cliente.cambiarEstado(2, false, TOKEN);
+
+        // Assert
+        assertThat(u.activo()).isFalse();
+        Solicitud s = solicitudPrivada("PUT", "/api/admin/usuarios/2/estado");
+        assertThat(s.cuerpoTexto()).isEqualTo("{\"activo\":false}");
+    }
+
+    @Test
+    @DisplayName("Ética: el rechazo de la API a desactivar la propia cuenta llega con su motivo")
+    void cambiarEstadoDeLaPropiaCuentaRechazadoMuestraElMotivo() {
+        // Arrange
+        responder(400, "{\"status\":400,\"error\":\"Bad Request\",\"mensaje\":\"No puedes desactivar tu propia cuenta\"}");
+
+        // Act y Assert
+        assertThatThrownBy(() -> cliente.cambiarEstado(1, false, TOKEN))
+                .isInstanceOfSatisfying(BackendException.class, e -> {
+                    assertThat(e.getStatus()).isEqualTo(400);
+                    assertThat(e.getMessage()).isEqualTo("No puedes desactivar tu propia cuenta");
+                });
+    }
+
+    @Test
+    @DisplayName("La lista de moderación conserva el texto original sin interpretarlo")
+    void comentariosParaModerarDevuelveLaLista() {
+        // Arrange
+        responder(200, """
+                [{"id":5,"eventoId":7,"evento":"LAN Retro","autor":"Diego","texto":"<script>x</script>",
+                  "estado":"OCULTO","motivo":"Ofensivo","reportes":3,"creado":"2026-11-20T15:30:00Z"}]""");
+
+        // Act
+        List<ApiDtos.ComentarioModeracion> c = cliente.comentariosParaModerar(TOKEN);
+
+        // Assert
+        assertThat(c).singleElement().satisfies(x -> {
+            assertThat(x.estado()).isEqualTo("OCULTO");
+            assertThat(x.reportes()).isEqualTo(3);
+            assertThat(x.texto()).isEqualTo("<script>x</script>");
+            assertThat(x.creado()).hasToString("2026-11-20T15:30:00Z");
+        });
+        solicitudPrivada("GET", "/api/admin/comentarios");
+    }
+
+    @Test
+    @DisplayName("Moderar hace PUT con estado y motivo")
+    void moderarEnviaEstadoYMotivo() {
+        // Arrange
+        responder(200, """
+                {"id":5,"eventoId":7,"evento":"LAN Retro","autor":"Diego","texto":"x","estado":"OCULTO",
+                 "motivo":"Ofensivo","reportes":3,"creado":"2026-11-20T15:30:00Z"}""");
+
+        // Act
+        ApiDtos.ComentarioModeracion c = cliente.moderar(5, "OCULTO", "Ofensivo", TOKEN);
+
+        // Assert
+        assertThat(c.motivo()).isEqualTo("Ofensivo");
+        Solicitud s = solicitudPrivada("PUT", "/api/admin/comentarios/5");
+        assertThat(s.cuerpoTexto()).contains("\"estado\":\"OCULTO\"", "\"motivo\":\"Ofensivo\"");
     }
 
     // ---- Traducción de errores ----

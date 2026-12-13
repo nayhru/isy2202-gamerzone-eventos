@@ -15,6 +15,12 @@ public record SesionBackend(String token, String nombre) implements Serializable
         return auth != null && auth.getDetails() instanceof SesionBackend s ? Optional.of(s) : Optional.empty();
     }
 
+    // El JWT nunca se muestra al convertir la sesión a texto (por ejemplo, si quedara en un log).
+    @Override
+    public String toString() {
+        return "SesionBackend[token=***, nombre=" + nombre + "]";
+    }
+
     public static String tokenActual() {
         return actual().map(SesionBackend::token)
                 .orElseThrow(() -> new IllegalStateException("No hay una sesión autenticada"));
