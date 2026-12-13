@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComunidadController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.controller</a> &gt; <span class="el_source">ComunidadController.java</span></div><h1>ComunidadController.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.controller;
+
+import java.io.IOException;
+import java.util.Set;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.CacheControl;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.EventoDetalle;
+import cl.duoc.eventosgamer.backend.ApiDtos.EventoNuevo;
+import cl.duoc.eventosgamer.backend.ApiDtos.VideoRequest;
+import cl.duoc.eventosgamer.backend.BackendClient;
+import cl.duoc.eventosgamer.backend.BackendException;
+import cl.duoc.eventosgamer.config.SesionBackend;
+import cl.duoc.eventosgamer.model.Catalogos;
+import cl.duoc.eventosgamer.model.Categoria;
+import cl.duoc.eventosgamer.model.Destino;
+import cl.duoc.eventosgamer.model.EventoForm;
+import cl.duoc.eventosgamer.model.Modalidad;
+import jakarta.validation.Valid;
+
+// Funcionalidades privadas de la Sumativa 2: publicar eventos, fotos y videos, compartir, comentar y valorar.
+// Todas exigen sesión (SecurityConfig) y usan el token JWT del usuario; la API decide los permisos finales.
+@Controller
+public class ComunidadController {
+
+    private static final long TAMANO_MAXIMO_FOTO = 2L * 1024 * 1024;
+<span class="fc" id="L41">    private static final Set&lt;String&gt; TIPOS_FOTO = Set.of(MediaType.IMAGE_JPEG_VALUE, MediaType.IMAGE_PNG_VALUE);</span>
+    private static final String REDIRECT_EVENTO = &quot;redirect:/eventos/&quot;;
+    private static final String MENSAJE = &quot;mensaje&quot;;
+    private static final String ERROR = &quot;error&quot;;
+
+    private final BackendClient backend;
+    private final String urlPublica;
+
+<span class="fc" id="L49">    public ComunidadController(BackendClient backend, @Value(&quot;${app.url-publica}&quot;) String urlPublica) {</span>
+<span class="fc" id="L50">        this.backend = backend;</span>
+<span class="fc" id="L51">        this.urlPublica = urlPublica;</span>
+<span class="fc" id="L52">    }</span>
+
+    // ---------- Publicar eventos ----------
+
+    @GetMapping(&quot;/eventos/nuevo&quot;)
+    public String formulario(Model model) {
+<span class="fc" id="L58">        model.addAttribute(&quot;evento&quot;, new EventoForm());</span>
+<span class="fc" id="L59">        opciones(model);</span>
+<span class="fc" id="L60">        return &quot;evento-nuevo&quot;;</span>
+    }
+
+    @PostMapping(&quot;/eventos/nuevo&quot;)
+    public String publicar(@Valid @ModelAttribute(&quot;evento&quot;) EventoForm form, BindingResult result, Model model,
+                           RedirectAttributes redirect) {
+<span class="pc bpc" id="L66" title="1 of 6 branches missed.">        if (form.getJuego() != null &amp;&amp; !form.getJuego().isBlank() &amp;&amp; !Catalogos.JUEGOS_EVENTO.contains(form.getJuego())) {</span>
+<span class="fc" id="L67">            result.rejectValue(&quot;juego&quot;, &quot;invalido&quot;, &quot;Elige un juego de la lista&quot;);</span>
+        }
+<span class="fc bfc" id="L69" title="All 4 branches covered.">        if (form.getModalidad() == Modalidad.PRESENCIAL &amp;&amp; vacio(form.getDireccion())) {</span>
+<span class="fc" id="L70">            result.rejectValue(&quot;direccion&quot;, &quot;requerido&quot;, &quot;Un evento presencial necesita una dirección&quot;);</span>
+        }
+<span class="fc bfc" id="L72" title="All 4 branches covered.">        if (form.getModalidad() == Modalidad.ONLINE &amp;&amp; vacio(form.getEnlaceTransmision())) {</span>
+<span class="fc" id="L73">            result.rejectValue(&quot;enlaceTransmision&quot;, &quot;requerido&quot;, &quot;Un evento online necesita un enlace https&quot;);</span>
+        }
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (!result.hasErrors()) {</span>
+            try {
+<span class="fc" id="L77">                EventoDetalle creado = backend.publicar(new EventoNuevo(form.getNombre().strip(), form.getResumen().strip(),</span>
+<span class="fc" id="L78">                        form.getDescripcion().strip(), form.getCategoria(), form.getJuego(), form.getModalidad(),</span>
+<span class="fc" id="L79">                        form.getFecha(), form.getHora(), form.getCiudad().strip(), nulo(form.getDireccion()),</span>
+<span class="fc" id="L80">                        nulo(form.getEnlaceTransmision())), SesionBackend.tokenActual());</span>
+<span class="fc" id="L81">                redirect.addFlashAttribute(MENSAJE, &quot;Evento publicado. Ahora puedes agregarle fotos y videos.&quot;);</span>
+<span class="fc" id="L82">                return REDIRECT_EVENTO + creado.id();</span>
+<span class="fc" id="L83">            } catch (BackendException e) {</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">                if (e.noAutorizado()) {</span>
+<span class="fc" id="L85">                    throw e;</span>
+                }
+<span class="fc" id="L87">                result.reject(&quot;backend&quot;, e.getMessage());</span>
+            }
+        }
+<span class="fc" id="L90">        opciones(model);</span>
+<span class="fc" id="L91">        return &quot;evento-nuevo&quot;;</span>
+    }
+
+    // ---------- Fotos y videos ----------
+
+    @PostMapping(&quot;/eventos/{id}/fotos&quot;)
+    public String agregarFoto(@PathVariable long id, @RequestParam(&quot;archivo&quot;) MultipartFile archivo,
+                              @RequestParam(&quot;descripcion&quot;) String descripcion, RedirectAttributes redirect) throws IOException {
+        // Primer filtro en el frontend; la API vuelve a validar el contenido real de la imagen.
+<span class="fc bfc" id="L100" title="All 6 branches covered.">        if (archivo.isEmpty() || archivo.getSize() &gt; TAMANO_MAXIMO_FOTO || !TIPOS_FOTO.contains(archivo.getContentType())) {</span>
+<span class="fc" id="L101">            redirect.addFlashAttribute(ERROR, &quot;Sube una imagen JPG o PNG de máximo 2 MB&quot;);</span>
+<span class="fc" id="L102">            return REDIRECT_EVENTO + id;</span>
+        }
+<span class="fc" id="L104">        return ejecutar(id, redirect, &quot;Foto agregada&quot;,</span>
+<span class="fc" id="L105">                () -&gt; backend.agregarFoto(id, archivo.getBytes(), recortar(descripcion, 120), SesionBackend.tokenActual()));</span>
+    }
+
+    // Las fotos se sirven a través del frontend: solo usuarios con sesión pueden verlas y solo con tipos de imagen.
+    @GetMapping(&quot;/eventos/{id}/fotos/{fotoId}&quot;)
+    public ResponseEntity&lt;byte[]&gt; foto(@PathVariable long id, @PathVariable long fotoId) {
+<span class="fc" id="L111">        ResponseEntity&lt;byte[]&gt; r = backend.foto(id, fotoId, SesionBackend.tokenActual());</span>
+<span class="fc" id="L112">        MediaType tipo = r.getHeaders().getContentType();</span>
+<span class="fc bfc" id="L113" title="All 4 branches covered.">        if (tipo == null || !TIPOS_FOTO.contains(tipo.toString())) {</span>
+<span class="fc" id="L114">            return ResponseEntity.notFound().build();</span>
+        }
+<span class="fc" id="L116">        return ResponseEntity.ok()</span>
+<span class="fc" id="L117">                .contentType(tipo)</span>
+<span class="fc" id="L118">                .header(HttpHeaders.CONTENT_DISPOSITION, &quot;inline&quot;)</span>
+<span class="fc" id="L119">                .cacheControl(CacheControl.noStore())</span>
+<span class="fc" id="L120">                .body(r.getBody());</span>
+    }
+
+    @PostMapping(&quot;/eventos/{id}/videos&quot;)
+    public String agregarVideo(@PathVariable long id, @RequestParam(&quot;url&quot;) String url,
+                               @RequestParam(&quot;titulo&quot;) String titulo, RedirectAttributes redirect) {
+<span class="fc" id="L126">        return ejecutar(id, redirect, &quot;Video agregado&quot;,</span>
+<span class="fc" id="L127">                () -&gt; backend.agregarVideo(id, new VideoRequest(recortar(url, 200), recortar(titulo, 120)), SesionBackend.tokenActual()));</span>
+    }
+
+    // ---------- Comentar y valorar ----------
+
+    @PostMapping(&quot;/eventos/{id}/comentarios&quot;)
+    public String comentar(@PathVariable long id, @RequestParam(&quot;texto&quot;) String texto, RedirectAttributes redirect) {
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        String limpio = texto == null ? &quot;&quot; : texto.strip();</span>
+<span class="fc bfc" id="L135" title="All 4 branches covered.">        if (limpio.length() &lt; 2 || limpio.length() &gt; 500) {</span>
+<span class="fc" id="L136">            redirect.addFlashAttribute(ERROR, &quot;El comentario debe tener entre 2 y 500 caracteres&quot;);</span>
+<span class="fc" id="L137">            return REDIRECT_EVENTO + id;</span>
+        }
+<span class="fc" id="L139">        return ejecutar(id, redirect, &quot;Comentario publicado&quot;,</span>
+<span class="fc" id="L140">                () -&gt; backend.comentar(id, limpio, SesionBackend.tokenActual()));</span>
+    }
+
+    // S7: reportar un comentario ofensivo o ilegal. Con 3 reportes se oculta hasta que un administrador lo revise.
+    @PostMapping(&quot;/eventos/{id}/comentarios/{comentarioId}/reporte&quot;)
+    public String reportar(@PathVariable long id, @PathVariable long comentarioId, RedirectAttributes redirect) {
+<span class="fc" id="L146">        return ejecutar(id, redirect, &quot;Gracias, el comentario fue reportado para revisión&quot;,</span>
+<span class="fc" id="L147">                () -&gt; backend.reportarComentario(id, comentarioId, SesionBackend.tokenActual()));</span>
+    }
+
+    @PostMapping(&quot;/eventos/{id}/valoracion&quot;)
+    public String valorar(@PathVariable long id, @RequestParam(&quot;estrellas&quot;) int estrellas, RedirectAttributes redirect) {
+<span class="fc bfc" id="L152" title="All 4 branches covered.">        if (estrellas &lt; 1 || estrellas &gt; 5) {</span>
+<span class="fc" id="L153">            redirect.addFlashAttribute(ERROR, &quot;La valoración debe ser de 1 a 5 estrellas&quot;);</span>
+<span class="fc" id="L154">            return REDIRECT_EVENTO + id;</span>
+        }
+<span class="fc" id="L156">        return ejecutar(id, redirect, &quot;¡Gracias por tu valoración!&quot;,</span>
+<span class="fc" id="L157">                () -&gt; backend.valorar(id, estrellas, SesionBackend.tokenActual()));</span>
+    }
+
+    // ---------- Compartir ----------
+
+    @PostMapping(&quot;/eventos/{id}/compartir&quot;)
+    public String compartir(@PathVariable long id, @RequestParam(&quot;destino&quot;) Destino destino,
+                            @RequestParam(name = &quot;mensaje&quot;, required = false) String mensaje, RedirectAttributes redirect) {
+<span class="fc" id="L165">        String resultado = ejecutar(id, redirect,</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">                destino.esRedSocial() ? &quot;Listo. Abre el enlace para publicarlo en &quot; + destino.getEtiqueta()</span>
+<span class="fc" id="L167">                        : &quot;Compartiste el evento con la comunidad de GamerZone&quot;,</span>
+<span class="fc" id="L168">                () -&gt; backend.compartir(id, destino, nulo(recortar(mensaje, 200)), SesionBackend.tokenActual()));</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">        if (destino.esRedSocial()) {</span>
+            // La URL la arma el servidor a partir de una lista cerrada de redes (sin redirección abierta).
+<span class="fc" id="L171">            redirect.addFlashAttribute(&quot;enlaceCompartir&quot;, destino.enlace(&quot;Te invito a este evento gamer en GamerZone Eventos&quot;,</span>
+                    urlPublica + &quot;/eventos/&quot; + id));
+<span class="fc" id="L173">            redirect.addFlashAttribute(&quot;redCompartir&quot;, destino.getEtiqueta());</span>
+        }
+<span class="fc" id="L175">        return resultado;</span>
+    }
+
+    // ---------- Apoyo ----------
+
+    private String ejecutar(long id, RedirectAttributes redirect, String exito, Accion accion) {
+        try {
+<span class="fc" id="L182">            accion.run();</span>
+<span class="fc" id="L183">            redirect.addFlashAttribute(MENSAJE, exito);</span>
+<span class="fc" id="L184">        } catch (BackendException e) {</span>
+<span class="fc bfc" id="L185" title="All 2 branches covered.">            if (e.noAutorizado()) {</span>
+<span class="fc" id="L186">                throw e;</span>
+            }
+<span class="fc bfc" id="L188" title="All 2 branches covered.">            redirect.addFlashAttribute(ERROR, e.getStatus() == 403</span>
+<span class="fc" id="L189">                    ? &quot;Solo quien publicó el evento puede agregar fotos y videos&quot; : e.getMessage());</span>
+<span class="fc" id="L190">        } catch (IOException e) {</span>
+<span class="fc" id="L191">            redirect.addFlashAttribute(ERROR, &quot;No se pudo leer el archivo&quot;);</span>
+<span class="fc" id="L192">        }</span>
+<span class="fc" id="L193">        return REDIRECT_EVENTO + id;</span>
+    }
+
+    @FunctionalInterface
+    private interface Accion {
+        void run() throws IOException;
+    }
+
+    private static void opciones(Model model) {
+<span class="fc" id="L202">        model.addAttribute(&quot;categorias&quot;, Categoria.values());</span>
+<span class="fc" id="L203">        model.addAttribute(&quot;modalidades&quot;, Modalidad.values());</span>
+<span class="fc" id="L204">        model.addAttribute(&quot;juegos&quot;, Catalogos.JUEGOS_EVENTO);</span>
+<span class="fc" id="L205">    }</span>
+
+    private static boolean vacio(String s) {
+<span class="fc bfc" id="L208" title="All 4 branches covered.">        return s == null || s.isBlank();</span>
+    }
+
+    private static String nulo(String s) {
+<span class="fc bfc" id="L212" title="All 2 branches covered.">        return vacio(s) ? null : s.strip();</span>
+    }
+
+    private static String recortar(String s, int max) {
+<span class="fc bfc" id="L216" title="All 2 branches covered.">        if (s == null) {</span>
+<span class="fc" id="L217">            return null;</span>
+        }
+<span class="fc" id="L219">        String limpio = s.strip();</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">        return limpio.length() &gt; max ? limpio.substring(0, max) : limpio;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

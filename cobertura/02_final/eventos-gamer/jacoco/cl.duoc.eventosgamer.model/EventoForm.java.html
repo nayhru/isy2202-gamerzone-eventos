@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EventoForm.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.model</a> &gt; <span class="el_source">EventoForm.java</span></div><h1>EventoForm.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.model;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+// Formulario &quot;Publicar evento&quot;. Se valida aquí y de nuevo en la API (validación en ambas capas).
+<span class="fc" id="L15">public class EventoForm {</span>
+
+    @NotBlank(message = &quot;Ingresa el nombre del evento&quot;)
+    @Size(min = 5, max = 120, message = &quot;El nombre debe tener entre 5 y 120 caracteres&quot;)
+    private String nombre;
+
+    @NotBlank(message = &quot;Ingresa un resumen&quot;)
+    @Size(min = 10, max = 255, message = &quot;El resumen debe tener entre 10 y 255 caracteres&quot;)
+    private String resumen;
+
+    @NotBlank(message = &quot;Ingresa una descripción&quot;)
+    @Size(min = 20, max = 2000, message = &quot;La descripción debe tener entre 20 y 2000 caracteres&quot;)
+    private String descripcion;
+
+    @NotNull(message = &quot;Elige una categoría&quot;)
+    private Categoria categoria;
+
+    @NotBlank(message = &quot;Elige un juego&quot;)
+    private String juego;
+
+    @NotNull(message = &quot;Elige una modalidad&quot;)
+    private Modalidad modalidad;
+
+    @NotNull(message = &quot;Ingresa la fecha&quot;)
+    @FutureOrPresent(message = &quot;La fecha no puede estar en el pasado&quot;)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate fecha;
+
+    @NotNull(message = &quot;Ingresa la hora&quot;)
+    @DateTimeFormat(pattern = &quot;HH:mm&quot;)
+    private LocalTime hora;
+
+    @NotBlank(message = &quot;Ingresa la ciudad&quot;)
+    @Size(max = 60, message = &quot;Máximo 60 caracteres&quot;)
+    @Pattern(regexp = &quot;^[\\p{L} .'’-]*$&quot;, message = &quot;La ciudad solo puede tener letras&quot;)
+    private String ciudad;
+
+    @Size(max = 200, message = &quot;Máximo 200 caracteres&quot;)
+    private String direccion;
+
+    @Size(max = 200, message = &quot;Máximo 200 caracteres&quot;)
+    @Pattern(regexp = &quot;^(https://[^\\s&lt;&gt;\&quot;']+)?$&quot;, message = &quot;El enlace debe comenzar con https://&quot;)
+    private String enlaceTransmision;
+
+    public String getNombre() {
+<span class="fc" id="L60">        return nombre;</span>
+    }
+
+    public void setNombre(String nombre) {
+<span class="fc" id="L64">        this.nombre = nombre;</span>
+<span class="fc" id="L65">    }</span>
+
+    public String getResumen() {
+<span class="fc" id="L68">        return resumen;</span>
+    }
+
+    public void setResumen(String resumen) {
+<span class="fc" id="L72">        this.resumen = resumen;</span>
+<span class="fc" id="L73">    }</span>
+
+    public String getDescripcion() {
+<span class="fc" id="L76">        return descripcion;</span>
+    }
+
+    public void setDescripcion(String descripcion) {
+<span class="fc" id="L80">        this.descripcion = descripcion;</span>
+<span class="fc" id="L81">    }</span>
+
+    public Categoria getCategoria() {
+<span class="fc" id="L84">        return categoria;</span>
+    }
+
+    public void setCategoria(Categoria categoria) {
+<span class="fc" id="L88">        this.categoria = categoria;</span>
+<span class="fc" id="L89">    }</span>
+
+    public String getJuego() {
+<span class="fc" id="L92">        return juego;</span>
+    }
+
+    public void setJuego(String juego) {
+<span class="fc" id="L96">        this.juego = juego;</span>
+<span class="fc" id="L97">    }</span>
+
+    public Modalidad getModalidad() {
+<span class="fc" id="L100">        return modalidad;</span>
+    }
+
+    public void setModalidad(Modalidad modalidad) {
+<span class="fc" id="L104">        this.modalidad = modalidad;</span>
+<span class="fc" id="L105">    }</span>
+
+    public LocalDate getFecha() {
+<span class="fc" id="L108">        return fecha;</span>
+    }
+
+    public void setFecha(LocalDate fecha) {
+<span class="fc" id="L112">        this.fecha = fecha;</span>
+<span class="fc" id="L113">    }</span>
+
+    public LocalTime getHora() {
+<span class="fc" id="L116">        return hora;</span>
+    }
+
+    public void setHora(LocalTime hora) {
+<span class="fc" id="L120">        this.hora = hora;</span>
+<span class="fc" id="L121">    }</span>
+
+    public String getCiudad() {
+<span class="fc" id="L124">        return ciudad;</span>
+    }
+
+    public void setCiudad(String ciudad) {
+<span class="fc" id="L128">        this.ciudad = ciudad;</span>
+<span class="fc" id="L129">    }</span>
+
+    public String getDireccion() {
+<span class="fc" id="L132">        return direccion;</span>
+    }
+
+    public void setDireccion(String direccion) {
+<span class="fc" id="L136">        this.direccion = direccion;</span>
+<span class="fc" id="L137">    }</span>
+
+    public String getEnlaceTransmision() {
+<span class="fc" id="L140">        return enlaceTransmision;</span>
+    }
+
+    public void setEnlaceTransmision(String enlaceTransmision) {
+<span class="fc" id="L144">        this.enlaceTransmision = enlaceTransmision;</span>
+<span class="fc" id="L145">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

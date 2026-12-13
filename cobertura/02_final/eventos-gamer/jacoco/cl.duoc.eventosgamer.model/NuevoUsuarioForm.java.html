@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NuevoUsuarioForm.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.model</a> &gt; <span class="el_source">NuevoUsuarioForm.java</span></div><h1>NuevoUsuarioForm.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.model;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+// Formulario del administrador para crear cuentas (S6). Mismas reglas que el registro público:
+// nombres con tildes, ñ, apóstrofos y guiones son válidos (no se discrimina por la forma del nombre).
+<span class="fc" id="L10">public class NuevoUsuarioForm {</span>
+
+    @NotBlank(message = &quot;Ingresa el nombre&quot;)
+    @Size(min = 2, max = 60, message = &quot;El nombre debe tener entre 2 y 60 caracteres&quot;)
+    @Pattern(regexp = &quot;^[\\p{L} '’.-]*$&quot;, message = &quot;El nombre solo puede tener letras, espacios, apóstrofos, puntos y guiones&quot;)
+    private String nombre;
+
+    @NotBlank(message = &quot;Ingresa el correo&quot;)
+    @Email(message = &quot;Correo no válido&quot;)
+    @Size(max = 100, message = &quot;Máximo 100 caracteres&quot;)
+    private String email;
+
+    @NotBlank(message = &quot;Ingresa una contraseña&quot;)
+    @Size(min = 8, max = 64, message = &quot;La contraseña debe tener entre 8 y 64 caracteres&quot;)
+    @Pattern(regexp = &quot;^(?=.*[A-Za-z])(?=.*\\d).*$&quot;, message = &quot;La contraseña debe tener letras y números&quot;)
+    private String password;
+
+<span class="fc" id="L27">    private String rol = &quot;USER&quot;;</span>
+
+    public String getNombre() {
+<span class="fc" id="L30">        return nombre;</span>
+    }
+
+    public void setNombre(String nombre) {
+<span class="fc" id="L34">        this.nombre = nombre;</span>
+<span class="fc" id="L35">    }</span>
+
+    public String getEmail() {
+<span class="fc" id="L38">        return email;</span>
+    }
+
+    public void setEmail(String email) {
+<span class="fc" id="L42">        this.email = email;</span>
+<span class="fc" id="L43">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L46">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="fc" id="L50">        this.password = password;</span>
+<span class="fc" id="L51">    }</span>
+
+    public String getRol() {
+<span class="fc" id="L54">        return rol;</span>
+    }
+
+    public void setRol(String rol) {
+<span class="fc" id="L58">        this.rol = rol;</span>
+<span class="fc" id="L59">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

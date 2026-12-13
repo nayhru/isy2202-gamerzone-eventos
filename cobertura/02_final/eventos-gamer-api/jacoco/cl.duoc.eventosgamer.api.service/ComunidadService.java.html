@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComunidadService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">ComunidadService.java</span></div><h1>ComunidadService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.util.List;
+import java.util.Set;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.ComentarioDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.ComentarioRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.CompartidoDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.CompartirRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.ComunidadDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.EventoDetalle;
+import cl.duoc.eventosgamer.api.dto.Dtos.EventoNuevoRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.FotoDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.VideoDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.VideoRequest;
+import cl.duoc.eventosgamer.api.model.Comentario;
+import cl.duoc.eventosgamer.api.model.Compartido;
+import cl.duoc.eventosgamer.api.model.Evento;
+import cl.duoc.eventosgamer.api.model.EventoFoto;
+import cl.duoc.eventosgamer.api.model.EventoVideo;
+import cl.duoc.eventosgamer.api.model.Modalidad;
+import cl.duoc.eventosgamer.api.model.Rol;
+import cl.duoc.eventosgamer.api.model.Usuario;
+import cl.duoc.eventosgamer.api.model.ReporteComentario;
+import cl.duoc.eventosgamer.api.model.Valoracion;
+import cl.duoc.eventosgamer.api.repository.ComentarioRepository;
+import cl.duoc.eventosgamer.api.repository.CompartidoRepository;
+import cl.duoc.eventosgamer.api.repository.EventoRepository;
+import cl.duoc.eventosgamer.api.repository.FotoRepository;
+import cl.duoc.eventosgamer.api.repository.ReporteComentarioRepository;
+import cl.duoc.eventosgamer.api.repository.UsuarioRepository;
+import cl.duoc.eventosgamer.api.repository.ValoracionRepository;
+import cl.duoc.eventosgamer.api.repository.VideoRepository;
+
+// Funcionalidades privadas de la Sumativa 2. El usuario siempre se obtiene del token (nunca de un parámetro)
+// y cada acción revisa en el servidor si ese usuario tiene permiso sobre el evento.
+@Service
+@Transactional
+public class ComunidadService {
+
+    static final int MAX_FOTOS = 8;
+    static final int MAX_VIDEOS = 5;
+    static final int UMBRAL_REPORTES = 3;
+    private static final int MAX_COMENTARIOS = 50;
+<span class="fc" id="L53">    private static final Set&lt;String&gt; JUEGOS_EXTRA = Set.of(&quot;Varios&quot;);</span>
+<span class="fc" id="L54">    private static final Logger log = LoggerFactory.getLogger(ComunidadService.class);</span>
+
+    private final EventoRepository eventos;
+    private final UsuarioRepository usuarios;
+    private final FotoRepository fotos;
+    private final VideoRepository videos;
+    private final ComentarioRepository comentarios;
+    private final ValoracionRepository valoraciones;
+    private final CompartidoRepository compartidos;
+    private final ReporteComentarioRepository reportes;
+    private final ModeracionService moderacion;
+
+    @SuppressWarnings(&quot;java:S107&quot;) // un repositorio por tabla de la comunidad
+    public ComunidadService(EventoRepository eventos, UsuarioRepository usuarios, FotoRepository fotos,
+                            VideoRepository videos, ComentarioRepository comentarios,
+                            ValoracionRepository valoraciones, CompartidoRepository compartidos,
+<span class="fc" id="L70">                            ReporteComentarioRepository reportes, ModeracionService moderacion) {</span>
+<span class="fc" id="L71">        this.eventos = eventos;</span>
+<span class="fc" id="L72">        this.usuarios = usuarios;</span>
+<span class="fc" id="L73">        this.fotos = fotos;</span>
+<span class="fc" id="L74">        this.videos = videos;</span>
+<span class="fc" id="L75">        this.comentarios = comentarios;</span>
+<span class="fc" id="L76">        this.valoraciones = valoraciones;</span>
+<span class="fc" id="L77">        this.compartidos = compartidos;</span>
+<span class="fc" id="L78">        this.reportes = reportes;</span>
+<span class="fc" id="L79">        this.moderacion = moderacion;</span>
+<span class="fc" id="L80">    }</span>
+
+    // ---------- Publicar eventos ----------
+
+    public EventoDetalle publicar(EventoNuevoRequest r, String email) {
+<span class="fc bfc" id="L85" title="All 4 branches covered.">        if (!PerfilService.JUEGOS.contains(r.juego()) &amp;&amp; !JUEGOS_EXTRA.contains(r.juego())) {</span>
+<span class="fc" id="L86">            throw invalido(&quot;El juego no está en la lista&quot;);</span>
+        }
+<span class="fc" id="L88">        String direccion = vacioANulo(r.direccion());</span>
+<span class="fc" id="L89">        String enlace = vacioANulo(r.enlaceTransmision());</span>
+<span class="fc bfc" id="L90" title="All 4 branches covered.">        if (r.modalidad() == Modalidad.PRESENCIAL &amp;&amp; direccion == null) {</span>
+<span class="fc" id="L91">            throw invalido(&quot;Un evento presencial necesita una dirección&quot;);</span>
+        }
+<span class="fc bfc" id="L93" title="All 4 branches covered.">        if (r.modalidad() == Modalidad.ONLINE &amp;&amp; enlace == null) {</span>
+<span class="fc" id="L94">            throw invalido(&quot;Un evento online necesita un enlace de transmisión https&quot;);</span>
+        }
+<span class="fc" id="L96">        Usuario autor = usuario(email);</span>
+<span class="fc" id="L97">        Evento nuevo = eventos.save(new Evento(new Evento.DatosEvento(r.nombre().strip(), r.resumen().strip(),</span>
+<span class="fc" id="L98">                r.descripcion().strip(), r.categoria(), r.juego(), r.modalidad(), r.fecha(), r.hora(),</span>
+<span class="fc" id="L99">                r.ciudad().strip(), direccion, enlace), autor));</span>
+<span class="fc" id="L100">        log.info(&quot;Evento {} publicado por el usuario {}&quot;, nuevo.getId(), autor.getId());</span>
+<span class="fc" id="L101">        return EventoDetalle.de(nuevo, comunidad(nuevo, autor));</span>
+    }
+
+    // ---------- Detalle con datos de comunidad ----------
+
+    @Transactional(readOnly = true)
+    public EventoDetalle detalle(long eventoId, String email) {
+<span class="fc" id="L108">        Evento e = evento(eventoId);</span>
+<span class="fc" id="L109">        return EventoDetalle.de(e, comunidad(e, usuario(email)));</span>
+    }
+
+    private ComunidadDto comunidad(Evento e, Usuario u) {
+<span class="fc" id="L113">        long id = e.getId();</span>
+<span class="fc" id="L114">        Double promedio = valoraciones.promedio(id);</span>
+<span class="fc" id="L115">        Integer mia = valoraciones.findById(new Valoracion.Clave(id, u.getId())).map(Valoracion::getEstrellas).orElse(null);</span>
+<span class="fc" id="L116">        return new ComunidadDto(</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">                e.getPublicadoPor() != null ? e.getPublicadoPor().getNombre() : &quot;GamerZone&quot;,</span>
+<span class="fc" id="L118">                puedeAgregarMedios(e, u),</span>
+<span class="fc" id="L119">                fotos.listar(id).stream().map(f -&gt; new FotoDto(f.getId(), f.getDescripcion())).toList(),</span>
+<span class="fc" id="L120">                videos.findByEventoIdOrderByIdAsc(id).stream().map(v -&gt; new VideoDto(v.getYoutubeId(), v.getTitulo())).toList(),</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">                promedio == null ? 0 : Math.round(promedio * 10) / 10.0,</span>
+<span class="fc" id="L122">                valoraciones.total(id),</span>
+                mia,
+<span class="fc" id="L124">                comentarios.listar(id, PageRequest.of(0, MAX_COMENTARIOS)).stream()</span>
+<span class="fc" id="L125">                        .map(c -&gt; new ComentarioDto(c.getId(), c.getUsuario().getNombre(), c.getTexto(), c.getCreado(),</span>
+<span class="fc" id="L126">                                c.getUsuario().getId().equals(u.getId()))).toList(),</span>
+<span class="fc" id="L127">                compartidos.countByEventoId(id));</span>
+    }
+
+    // ---------- Fotos y videos (solo quien publicó el evento o un ADMIN) ----------
+
+    public FotoDto agregarFoto(long eventoId, byte[] datos, String descripcion, String email) {
+<span class="fc" id="L133">        Usuario u = usuario(email);</span>
+<span class="fc" id="L134">        Evento e = evento(eventoId);</span>
+<span class="fc" id="L135">        exigirPermisoMedios(e, u);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        String desc = descripcion == null ? &quot;&quot; : descripcion.strip();</span>
+<span class="fc bfc" id="L137" title="All 4 branches covered.">        if (desc.isEmpty() || desc.length() &gt; 120) {</span>
+<span class="fc" id="L138">            throw invalido(&quot;La descripción de la foto debe tener entre 1 y 120 caracteres&quot;);</span>
+        }
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        if (fotos.countByEventoId(eventoId) &gt;= MAX_FOTOS) {</span>
+<span class="fc" id="L141">            throw invalido(&quot;El evento ya tiene el máximo de &quot; + MAX_FOTOS + &quot; fotos&quot;);</span>
+        }
+<span class="fc" id="L143">        ImagenSegura.Resultado img = ImagenSegura.validarYRecodificar(datos);</span>
+<span class="fc" id="L144">        EventoFoto foto = fotos.save(new EventoFoto(e, img.tipo(), img.contenido(), desc, u));</span>
+<span class="fc" id="L145">        log.info(&quot;Foto {} agregada al evento {} por el usuario {}&quot;, foto.getId(), eventoId, u.getId());</span>
+<span class="fc" id="L146">        return new FotoDto(foto.getId(), foto.getDescripcion());</span>
+    }
+
+    @Transactional(readOnly = true)
+    public EventoFoto foto(long eventoId, long fotoId) {
+<span class="fc" id="L151">        return fotos.findByIdAndEventoId(fotoId, eventoId)</span>
+<span class="fc" id="L152">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Foto no encontrada&quot;));</span>
+    }
+
+    public VideoDto agregarVideo(long eventoId, VideoRequest r, String email) {
+<span class="fc" id="L156">        Usuario u = usuario(email);</span>
+<span class="fc" id="L157">        Evento e = evento(eventoId);</span>
+<span class="fc" id="L158">        exigirPermisoMedios(e, u);</span>
+<span class="fc" id="L159">        String youtubeId = EnlaceYoutube.extraerId(r.url())</span>
+<span class="fc" id="L160">                .orElseThrow(() -&gt; invalido(&quot;Solo se aceptan enlaces https de YouTube&quot;));</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">        if (videos.countByEventoId(eventoId) &gt;= MAX_VIDEOS) {</span>
+<span class="fc" id="L162">            throw invalido(&quot;El evento ya tiene el máximo de &quot; + MAX_VIDEOS + &quot; videos&quot;);</span>
+        }
+<span class="fc" id="L164">        EventoVideo v = videos.save(new EventoVideo(e, youtubeId, r.titulo().strip(), u));</span>
+<span class="fc" id="L165">        log.info(&quot;Video {} agregado al evento {} por el usuario {}&quot;, v.getId(), eventoId, u.getId());</span>
+<span class="fc" id="L166">        return new VideoDto(v.getYoutubeId(), v.getTitulo());</span>
+    }
+
+    // ---------- Comentar y valorar (cualquier usuario autenticado) ----------
+
+    // El filtro de moderación se aplica antes de guardar y a todos los roles por igual.
+    public void comentar(long eventoId, ComentarioRequest r, String email) {
+<span class="fc" id="L173">        Usuario u = usuario(email);</span>
+<span class="fc" id="L174">        String texto = r.texto().strip();</span>
+<span class="fc" id="L175">        exigirTextoPermitido(texto, u);</span>
+<span class="fc" id="L176">        comentarios.save(new Comentario(evento(eventoId), u, texto));</span>
+<span class="fc" id="L177">    }</span>
+
+    // Reporte de la comunidad: uno por usuario; al llegar a 3 reportes el comentario se oculta
+    // hasta que un administrador lo revise. Nadie puede reportar su propio comentario.
+    public void reportar(long eventoId, long comentarioId, String email) {
+<span class="fc" id="L182">        Usuario u = usuario(email);</span>
+<span class="fc" id="L183">        Comentario c = comentarios.findById(comentarioId)</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">                .filter(x -&gt; x.getEvento().getId() == eventoId)</span>
+<span class="fc" id="L185">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Comentario no encontrado&quot;));</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">        if (c.getUsuario().getId().equals(u.getId())) {</span>
+<span class="fc" id="L187">            throw invalido(&quot;No puedes reportar tu propio comentario&quot;);</span>
+        }
+<span class="fc" id="L189">        ReporteComentario.Clave clave = new ReporteComentario.Clave(comentarioId, u.getId());</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">        if (reportes.existsById(clave)) {</span>
+<span class="fc" id="L191">            throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;Ya reportaste este comentario&quot;);</span>
+        }
+<span class="fc" id="L193">        reportes.save(new ReporteComentario(comentarioId, u.getId()));</span>
+<span class="fc" id="L194">        c.sumarReporte();</span>
+<span class="fc bfc" id="L195" title="All 4 branches covered.">        if (c.getReportes() &gt;= UMBRAL_REPORTES &amp;&amp; c.getEstado() == Comentario.Estado.PUBLICADO) {</span>
+<span class="fc" id="L196">            c.moderar(Comentario.Estado.OCULTO, &quot;Ocultado automáticamente por &quot; + UMBRAL_REPORTES + &quot; reportes, pendiente de revisión&quot;);</span>
+<span class="fc" id="L197">            log.info(&quot;Comentario {} ocultado automáticamente por reportes&quot;, comentarioId);</span>
+        }
+<span class="fc" id="L199">        comentarios.save(c);</span>
+<span class="fc" id="L200">    }</span>
+
+    private void exigirTextoPermitido(String texto, Usuario u) {
+<span class="fc" id="L203">        ModeracionService.Resultado r = moderacion.revisar(texto);</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">        if (!r.permitido()) {</span>
+<span class="fc" id="L205">            log.info(&quot;Texto rechazado por moderación ({}) del usuario {}&quot;, r.categoria(), u.getId());</span>
+<span class="fc" id="L206">            throw invalido(r.mensaje());</span>
+        }
+<span class="fc" id="L208">    }</span>
+
+    public void valorar(long eventoId, int estrellas, String email) {
+<span class="fc" id="L211">        Usuario u = usuario(email);</span>
+<span class="fc" id="L212">        evento(eventoId);</span>
+<span class="fc" id="L213">        Valoracion v = valoraciones.findById(new Valoracion.Clave(eventoId, u.getId()))</span>
+<span class="fc" id="L214">                .orElseGet(() -&gt; new Valoracion(eventoId, u.getId(), estrellas));</span>
+<span class="fc" id="L215">        v.setEstrellas(estrellas);</span>
+<span class="fc" id="L216">        valoraciones.save(v);</span>
+<span class="fc" id="L217">    }</span>
+
+    // ---------- Compartir en el sitio y en redes sociales ----------
+
+    public void compartir(long eventoId, CompartirRequest r, String email) {
+<span class="fc" id="L222">        Usuario u = usuario(email);</span>
+<span class="fc" id="L223">        String mensaje = vacioANulo(r.mensaje());</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">        if (mensaje != null) {</span>
+<span class="fc" id="L225">            exigirTextoPermitido(mensaje, u);</span>
+        }
+<span class="fc" id="L227">        compartidos.save(new Compartido(evento(eventoId), u, r.destino(), mensaje));</span>
+<span class="fc" id="L228">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;CompartidoDto&gt; compartidosRecientes() {
+<span class="fc" id="L232">        return compartidos.recientesEnElSitio(PageRequest.of(0, 6)).stream()</span>
+<span class="fc" id="L233">                .map(c -&gt; new CompartidoDto(c.getEvento().getId(), c.getEvento().getNombre(),</span>
+<span class="fc" id="L234">                        c.getUsuario().getNombre(), c.getMensaje(), c.getCreado()))</span>
+<span class="fc" id="L235">                .toList();</span>
+    }
+
+    // ---------- Apoyo ----------
+
+    private static boolean puedeAgregarMedios(Evento e, Usuario u) {
+<span class="fc bfc" id="L241" title="All 2 branches covered.">        return u.getRol() == Rol.ADMIN</span>
+<span class="fc bfc" id="L242" title="All 4 branches covered.">                || (e.getPublicadoPor() != null &amp;&amp; e.getPublicadoPor().getId().equals(u.getId()));</span>
+    }
+
+    // Control de acceso a nivel de objeto (OWASP A01 / IDOR): no basta con estar autenticado.
+    private static void exigirPermisoMedios(Evento e, Usuario u) {
+<span class="fc bfc" id="L247" title="All 2 branches covered.">        if (!puedeAgregarMedios(e, u)) {</span>
+<span class="fc" id="L248">            log.warn(&quot;Usuario {} intentó agregar fotos o videos al evento {} sin ser su autor&quot;, u.getId(), e.getId());</span>
+<span class="fc" id="L249">            throw new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;Solo quien publicó el evento puede agregar fotos y videos&quot;);</span>
+        }
+<span class="fc" id="L251">    }</span>
+
+    private Evento evento(long id) {
+<span class="fc" id="L254">        return eventos.findById(id)</span>
+<span class="fc" id="L255">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Evento no encontrado&quot;));</span>
+    }
+
+    private Usuario usuario(String email) {
+        // Una cuenta desactivada por un administrador no puede seguir usando la API aunque su token no haya expirado.
+<span class="fc" id="L260">        return usuarios.findByEmail(email)</span>
+<span class="fc" id="L261">                .filter(Usuario::isActivo)</span>
+<span class="fc" id="L262">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;Usuario no válido&quot;));</span>
+    }
+
+    private static String vacioANulo(String s) {
+<span class="fc bfc" id="L266" title="All 4 branches covered.">        return s == null || s.isBlank() ? null : s.strip();</span>
+    }
+
+    private static ResponseStatusException invalido(String mensaje) {
+<span class="fc" id="L270">        return new ResponseStatusException(HttpStatus.BAD_REQUEST, mensaje);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

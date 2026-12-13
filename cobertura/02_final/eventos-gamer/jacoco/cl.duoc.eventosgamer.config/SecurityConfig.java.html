@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.config;
+
+import java.util.List;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.web.firewall.HttpStatusRequestRejectedHandler;
+import org.springframework.security.web.firewall.StrictHttpFirewall;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.LockedException;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.CrossOriginEmbedderPolicyHeaderWriter.CrossOriginEmbedderPolicy;
+import org.springframework.security.web.header.writers.CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy;
+import org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
+
+@Configuration
+@EnableWebSecurity
+<span class="fc" id="L24">public class SecurityConfig {</span>
+
+    // Rutas accesibles sin iniciar sesión; todo lo demás exige autenticación.
+    // &quot;/eventos&quot; (búsqueda) es pública; &quot;/eventos/{id}&quot; (detalle) es privada.
+<span class="fc" id="L28">    private static final String[] RUTAS_PUBLICAS = {</span>
+            &quot;/&quot;, &quot;/home&quot;, &quot;/recetas&quot;, &quot;/eventos&quot;, &quot;/registro&quot;, &quot;/login&quot;, &quot;/error&quot;, &quot;/css/**&quot;, &quot;/img/**&quot;, &quot;/favicon.ico&quot;
+    };
+
+    // Corrección ZAP (Proxy Disclosure): solo se aceptan GET, POST y HEAD; OPTIONS, TRACE, TRACK
+    // y demás métodos se rechazan con 405 antes de llegar a la aplicación, sin revelar qué acepta el servidor.
+    @Bean
+    public WebSecurityCustomizer firewall() {
+<span class="fc" id="L36">        StrictHttpFirewall firewall = new StrictHttpFirewall();</span>
+<span class="fc" id="L37">        firewall.setAllowedHttpMethods(List.of(&quot;GET&quot;, &quot;POST&quot;, &quot;HEAD&quot;));</span>
+<span class="fc" id="L38">        return web -&gt; web.httpFirewall(firewall)</span>
+<span class="fc" id="L39">                .requestRejectedHandler(new HttpStatusRequestRejectedHandler(HttpStatus.METHOD_NOT_ALLOWED.value()));</span>
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(BackendAuthenticationProvider provider) {
+<span class="fc" id="L44">        return new ProviderManager(provider);</span>
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+<span class="fc" id="L49">        http</span>
+<span class="fc" id="L50">                .authorizeHttpRequests(auth -&gt; auth</span>
+<span class="fc" id="L51">                        .requestMatchers(RUTAS_PUBLICAS).permitAll()</span>
+<span class="fc" id="L52">                        .requestMatchers(&quot;/admin/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L53">                        .anyRequest().authenticated())</span>
+<span class="fc" id="L54">                .formLogin(form -&gt; form</span>
+<span class="fc" id="L55">                        .loginPage(&quot;/login&quot;)</span>
+<span class="fc" id="L56">                        .defaultSuccessUrl(&quot;/eventos&quot;)</span>
+<span class="fc" id="L57">                        .failureHandler((req, res, ex) -&gt; res.sendRedirect(req.getContextPath()</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">                                + (ex instanceof LockedException ? &quot;/login?bloqueado&quot; : &quot;/login?error&quot;)))</span>
+<span class="fc" id="L59">                        .permitAll())</span>
+<span class="fc" id="L60">                .logout(logout -&gt; logout</span>
+<span class="fc" id="L61">                        .logoutSuccessUrl(&quot;/login?logout&quot;)</span>
+<span class="fc" id="L62">                        .deleteCookies(&quot;JSESSIONID&quot;)</span>
+<span class="fc" id="L63">                        .permitAll())</span>
+<span class="fc" id="L64">                .sessionManagement(s -&gt; s</span>
+<span class="fc" id="L65">                        .sessionFixation(f -&gt; f.changeSessionId())</span>
+<span class="fc" id="L66">                        .maximumSessions(3))</span>
+<span class="fc" id="L67">                .headers(headers -&gt; headers</span>
+<span class="fc" id="L68">                        .contentSecurityPolicy(csp -&gt; csp.policyDirectives(</span>
+                                &quot;default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; &quot;
+                                        + &quot;object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'&quot;))
+<span class="fc" id="L71">                        .referrerPolicy(r -&gt; r.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))</span>
+<span class="fc" id="L72">                        .permissionsPolicyHeader(p -&gt; p.policy(&quot;camera=(), microphone=(), geolocation=()&quot;))</span>
+                        // Corrección ZAP (CWE-693): aislamiento entre orígenes (Spectre y carga desde otros sitios)
+<span class="fc" id="L74">                        .crossOriginEmbedderPolicy(c -&gt; c.policy(CrossOriginEmbedderPolicy.REQUIRE_CORP))</span>
+<span class="fc" id="L75">                        .crossOriginOpenerPolicy(c -&gt; c.policy(CrossOriginOpenerPolicy.SAME_ORIGIN))</span>
+<span class="fc" id="L76">                        .crossOriginResourcePolicy(c -&gt; c.policy(CrossOriginResourcePolicy.SAME_ORIGIN))</span>
+<span class="fc" id="L77">                        .httpStrictTransportSecurity(hsts -&gt; hsts.includeSubDomains(true).maxAgeInSeconds(31536000)));</span>
+
+<span class="fc" id="L79">        return http.build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

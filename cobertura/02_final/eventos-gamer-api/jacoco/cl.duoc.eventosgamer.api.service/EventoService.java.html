@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EventoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">EventoService.java</span></div><h1>EventoService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.EventoResumen;
+import cl.duoc.eventosgamer.api.dto.Dtos.FiltrosDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.InicioDto;
+import cl.duoc.eventosgamer.api.model.Categoria;
+import cl.duoc.eventosgamer.api.model.Evento;
+import cl.duoc.eventosgamer.api.model.Modalidad;
+import cl.duoc.eventosgamer.api.repository.EventoRepository;
+
+@Service
+@Transactional(readOnly = true)
+public class EventoService {
+
+    private final EventoRepository eventos;
+
+<span class="fc" id="L24">    public EventoService(EventoRepository eventos) {</span>
+<span class="fc" id="L25">        this.eventos = eventos;</span>
+<span class="fc" id="L26">    }</span>
+
+    public InicioDto inicio() {
+<span class="fc" id="L29">        return new InicioDto(</span>
+<span class="fc" id="L30">                resumen(eventos.findTop4ByFechaGreaterThanEqualOrderByFechaAsc(LocalDate.now())),</span>
+<span class="fc" id="L31">                resumen(eventos.findTop4ByOrderByPopularidadDesc()),</span>
+<span class="fc" id="L32">                resumen(eventos.findAll().stream().filter(Evento::isDestacado).toList()));</span>
+    }
+
+    public List&lt;EventoResumen&gt; buscar(String nombre, Categoria categoria, String juego, String ciudad,
+                                      Modalidad modalidad, LocalDate desde) {
+<span class="fc" id="L37">        return resumen(eventos.buscar(vacioANulo(nombre), categoria, vacioANulo(juego), vacioANulo(ciudad), modalidad, desde));</span>
+    }
+
+    public FiltrosDto filtros() {
+<span class="fc" id="L41">        return new FiltrosDto(Arrays.asList(Categoria.values()), eventos.juegos(), eventos.ciudades(),</span>
+<span class="fc" id="L42">                Arrays.asList(Modalidad.values()));</span>
+    }
+
+    private static List&lt;EventoResumen&gt; resumen(List&lt;Evento&gt; lista) {
+<span class="fc" id="L46">        return lista.stream().map(EventoResumen::de).toList();</span>
+    }
+
+    private static String vacioANulo(String s) {
+<span class="fc bfc" id="L50" title="All 4 branches covered.">        return s == null || s.isBlank() ? null : s.trim();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PerfilController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.controller</a> &gt; <span class="el_source">PerfilController.java</span></div><h1>PerfilController.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.controller;
+
+import java.util.Optional;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.PerfilDto;
+import cl.duoc.eventosgamer.backend.BackendClient;
+import cl.duoc.eventosgamer.backend.BackendException;
+import cl.duoc.eventosgamer.config.SesionBackend;
+import cl.duoc.eventosgamer.model.Catalogos;
+import cl.duoc.eventosgamer.model.Perfil;
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
+
+@Controller
+public class PerfilController {
+
+    private final BackendClient backend;
+
+<span class="fc" id="L27">    public PerfilController(BackendClient backend) {</span>
+<span class="fc" id="L28">        this.backend = backend;</span>
+<span class="fc" id="L29">    }</span>
+
+    // La API identifica al dueño del perfil por el token, nunca por un parámetro de la URL.
+    @GetMapping(&quot;/perfil&quot;)
+    public String ver(Model model, HttpSession session) {
+<span class="fc" id="L34">        Optional&lt;PerfilDto&gt; perfil = backend.perfil(SesionBackend.tokenActual());</span>
+<span class="fc" id="L35">        perfil.ifPresent(p -&gt; session.setAttribute(GlobalModelAdvice.AVATAR_SESION, p.avatar()));</span>
+<span class="fc" id="L36">        model.addAttribute(&quot;perfil&quot;, perfil.map(PerfilController::aFormulario).orElseGet(Perfil::new));</span>
+<span class="fc" id="L37">        model.addAttribute(&quot;tienePerfil&quot;, perfil.isPresent());</span>
+<span class="fc" id="L38">        agregarOpciones(model);</span>
+<span class="fc" id="L39">        return &quot;perfil&quot;;</span>
+    }
+
+    @PostMapping(&quot;/perfil&quot;)
+    public String guardar(@Valid @ModelAttribute Perfil perfil, BindingResult result, Model model,
+                          HttpSession session, RedirectAttributes redirect) {
+<span class="fc bfc" id="L45" title="All 6 branches covered.">        if (perfil.getAvatar() != null &amp;&amp; !perfil.getAvatar().isBlank() &amp;&amp; !Catalogos.AVATARES.containsKey(perfil.getAvatar())) {</span>
+<span class="fc" id="L46">            result.rejectValue(&quot;avatar&quot;, &quot;invalido&quot;, &quot;Avatar no válido&quot;);</span>
+        }
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (!Catalogos.JUEGOS.containsAll(perfil.getJuegos())) {</span>
+<span class="fc" id="L49">            result.rejectValue(&quot;juegos&quot;, &quot;invalido&quot;, &quot;Hay juegos que no están en la lista&quot;);</span>
+        }
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (!result.hasErrors()) {</span>
+            try {
+<span class="fc" id="L53">                PerfilDto guardado = backend.guardarPerfil(new PerfilDto(perfil.getNombreUsuario(), perfil.getAvatar(),</span>
+<span class="fc" id="L54">                        perfil.getJuegos(), perfil.isNotificarCorreo(), perfil.isNotificarNuevosEventos(),</span>
+<span class="fc" id="L55">                        perfil.isNotificarRecordatorios()), SesionBackend.tokenActual());</span>
+<span class="fc" id="L56">                session.setAttribute(GlobalModelAdvice.AVATAR_SESION, guardado.avatar());</span>
+<span class="fc" id="L57">                redirect.addFlashAttribute(&quot;mensaje&quot;, &quot;Perfil guardado correctamente&quot;);</span>
+<span class="fc" id="L58">                return &quot;redirect:/perfil&quot;;</span>
+<span class="fc" id="L59">            } catch (BackendException e) {</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                if (e.noAutorizado()) {</span>
+<span class="fc" id="L61">                    throw e;</span>
+                }
+<span class="fc bfc" id="L63" title="All 2 branches covered.">                if (e.getStatus() == 409) {</span>
+<span class="fc" id="L64">                    result.rejectValue(&quot;nombreUsuario&quot;, &quot;ocupado&quot;, &quot;Ese nombre de usuario ya está en uso&quot;);</span>
+                } else {
+<span class="fc" id="L66">                    result.reject(&quot;backend&quot;, e.getMessage());</span>
+                }
+            }
+        }
+<span class="fc" id="L70">        model.addAttribute(&quot;tienePerfil&quot;, false);</span>
+<span class="fc" id="L71">        agregarOpciones(model);</span>
+<span class="fc" id="L72">        return &quot;perfil&quot;;</span>
+    }
+
+    private static void agregarOpciones(Model model) {
+<span class="fc" id="L76">        model.addAttribute(&quot;avatares&quot;, Catalogos.AVATARES);</span>
+<span class="fc" id="L77">        model.addAttribute(&quot;juegosDisponibles&quot;, Catalogos.JUEGOS);</span>
+<span class="fc" id="L78">        SesionBackend.actual().ifPresent(s -&gt; model.addAttribute(&quot;nombreUsuarioSesion&quot;, s.nombre()));</span>
+<span class="fc" id="L79">    }</span>
+
+    private static Perfil aFormulario(PerfilDto dto) {
+<span class="fc" id="L82">        Perfil p = new Perfil();</span>
+<span class="fc" id="L83">        p.setNombreUsuario(dto.gamertag());</span>
+<span class="fc" id="L84">        p.setAvatar(dto.avatar());</span>
+<span class="fc" id="L85">        p.setJuegos(dto.juegos());</span>
+<span class="fc" id="L86">        p.setNotificarCorreo(dto.notificarCorreo());</span>
+<span class="fc" id="L87">        p.setNotificarNuevosEventos(dto.notificarNuevosEventos());</span>
+<span class="fc" id="L88">        p.setNotificarRecordatorios(dto.notificarRecordatorios());</span>
+<span class="fc" id="L89">        return p;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

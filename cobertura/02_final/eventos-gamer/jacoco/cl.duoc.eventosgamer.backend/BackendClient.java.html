@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BackendClient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.backend</a> &gt; <span class="el_source">BackendClient.java</span></div><h1>BackendClient.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.backend;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.http.HttpClient;
+import java.security.KeyStore;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManagerFactory;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.HttpRequest;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriBuilder;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.CambioEstadoRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.CambioRolRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.ComentarioModeracion;
+import cl.duoc.eventosgamer.backend.ApiDtos.ComentarioRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.CrearUsuarioRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.ModerarRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.Compartido;
+import cl.duoc.eventosgamer.backend.ApiDtos.CompartirRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.EventoDetalle;
+import cl.duoc.eventosgamer.backend.ApiDtos.EventoNuevo;
+import cl.duoc.eventosgamer.backend.ApiDtos.EventoResumen;
+import cl.duoc.eventosgamer.backend.ApiDtos.Filtros;
+import cl.duoc.eventosgamer.backend.ApiDtos.Foto;
+import cl.duoc.eventosgamer.backend.ApiDtos.Inicio;
+import cl.duoc.eventosgamer.backend.ApiDtos.LoginRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.LoginResponse;
+import cl.duoc.eventosgamer.backend.ApiDtos.PerfilDto;
+import cl.duoc.eventosgamer.backend.ApiDtos.RegistroRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.UsuarioDto;
+import cl.duoc.eventosgamer.backend.ApiDtos.ValoracionRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.Video;
+import cl.duoc.eventosgamer.backend.ApiDtos.VideoRequest;
+import cl.duoc.eventosgamer.model.Categoria;
+import cl.duoc.eventosgamer.model.Destino;
+import cl.duoc.eventosgamer.model.Modalidad;
+
+// Cliente HTTPS de la API backend. El token JWT se envía en el header Authorization de cada llamada privada.
+@Component
+public class BackendClient {
+
+    private static final String CSRF_HEADER = &quot;X-XSRF-TOKEN&quot;;
+    private static final String CSRF_COOKIE = &quot;XSRF-TOKEN&quot;;
+
+    private final RestClient http;
+
+    public BackendClient(@Value(&quot;${backend.url}&quot;) String baseUrl,
+                         @Value(&quot;${backend.truststore}&quot;) Resource truststore,
+<span class="fc" id="L73">                         @Value(&quot;${backend.truststore-password}&quot;) String truststorePassword) throws Exception {</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (!baseUrl.startsWith(&quot;https://&quot;)) {</span>
+<span class="fc" id="L75">            throw new IllegalStateException(&quot;backend.url debe usar HTTPS&quot;);</span>
+        }
+<span class="fc" id="L77">        HttpClient cliente = HttpClient.newBuilder()</span>
+<span class="fc" id="L78">                .sslContext(contextoTls(truststore, truststorePassword))</span>
+<span class="fc" id="L79">                .connectTimeout(Duration.ofSeconds(5))</span>
+<span class="fc" id="L80">                .build();</span>
+<span class="fc" id="L81">        this.http = RestClient.builder()</span>
+<span class="fc" id="L82">                .baseUrl(baseUrl)</span>
+<span class="fc" id="L83">                .requestFactory(new JdkClientHttpRequestFactory(cliente))</span>
+<span class="fc" id="L84">                .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)</span>
+<span class="fc" id="L85">                .requestInterceptor(BackendClient::tokenCsrf)</span>
+<span class="fc" id="L86">                .build();</span>
+<span class="fc" id="L87">    }</span>
+
+    // CSRF de la API (&quot;double submit cookie&quot;): cada llamada envía un valor aleatorio nuevo (UUID con SecureRandom)
+    // en la cookie XSRF-TOKEN y en el header X-XSRF-TOKEN; la API verifica que ambos coincidan.
+    private static ClientHttpResponse tokenCsrf(HttpRequest request, byte[] body, ClientHttpRequestExecution execution)
+            throws IOException {
+<span class="fc" id="L93">        String token = UUID.randomUUID().toString();</span>
+<span class="fc" id="L94">        request.getHeaders().set(CSRF_HEADER, token);</span>
+<span class="fc" id="L95">        request.getHeaders().set(HttpHeaders.COOKIE, CSRF_COOKIE + &quot;=&quot; + token);</span>
+<span class="fc" id="L96">        return execution.execute(request, body);</span>
+    }
+
+    // Solo se confía en el certificado del backend (truststore propio), no se desactiva la validación TLS.
+    private static SSLContext contextoTls(Resource truststore, String password) throws Exception {
+<span class="fc" id="L101">        KeyStore ks = KeyStore.getInstance(&quot;PKCS12&quot;);</span>
+<span class="fc" id="L102">        try (InputStream in = truststore.getInputStream()) {</span>
+<span class="fc" id="L103">            ks.load(in, password.toCharArray());</span>
+        }
+<span class="fc" id="L105">        TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());</span>
+<span class="fc" id="L106">        tmf.init(ks);</span>
+<span class="fc" id="L107">        SSLContext ctx = SSLContext.getInstance(&quot;TLSv1.3&quot;);</span>
+<span class="fc" id="L108">        ctx.init(null, tmf.getTrustManagers(), null);</span>
+<span class="fc" id="L109">        return ctx;</span>
+    }
+
+    public LoginResponse login(String email, String password) {
+<span class="fc" id="L113">        return llamar(() -&gt; http.post().uri(&quot;/api/auth/login&quot;)</span>
+<span class="fc" id="L114">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L115">                .body(new LoginRequest(email, password))</span>
+<span class="fc" id="L116">                .retrieve().body(LoginResponse.class));</span>
+    }
+
+    public UsuarioDto registrar(String nombre, String email, String password) {
+<span class="fc" id="L120">        return llamar(() -&gt; http.post().uri(&quot;/api/auth/registro&quot;)</span>
+<span class="fc" id="L121">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L122">                .body(new RegistroRequest(nombre, email, password))</span>
+<span class="fc" id="L123">                .retrieve().body(UsuarioDto.class));</span>
+    }
+
+    public Inicio inicio() {
+<span class="fc" id="L127">        return llamar(() -&gt; http.get().uri(&quot;/api/eventos/inicio&quot;).retrieve().body(Inicio.class));</span>
+    }
+
+    public Filtros filtros() {
+<span class="fc" id="L131">        return llamar(() -&gt; http.get().uri(&quot;/api/eventos/filtros&quot;).retrieve().body(Filtros.class));</span>
+    }
+
+    public List&lt;EventoResumen&gt; buscar(String nombre, Categoria categoria, String juego, String ciudad,
+                                      Modalidad modalidad, LocalDate desde) {
+<span class="fc" id="L136">        return llamar(() -&gt; http.get().uri(b -&gt; {</span>
+<span class="fc" id="L137">                    UriBuilder u = b.path(&quot;/api/eventos&quot;);</span>
+<span class="fc bfc" id="L138" title="All 4 branches covered.">                    if (nombre != null &amp;&amp; !nombre.isBlank()) u.queryParam(&quot;nombre&quot;, nombre);</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">                    if (categoria != null) u.queryParam(&quot;categoria&quot;, categoria);</span>
+<span class="fc bfc" id="L140" title="All 4 branches covered.">                    if (juego != null &amp;&amp; !juego.isBlank()) u.queryParam(&quot;juego&quot;, juego);</span>
+<span class="fc bfc" id="L141" title="All 4 branches covered.">                    if (ciudad != null &amp;&amp; !ciudad.isBlank()) u.queryParam(&quot;ciudad&quot;, ciudad);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">                    if (modalidad != null) u.queryParam(&quot;modalidad&quot;, modalidad);</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">                    if (desde != null) u.queryParam(&quot;desde&quot;, desde);</span>
+<span class="fc" id="L144">                    return u.build();</span>
+                })
+<span class="fc" id="L146">                .retrieve().body(new ParameterizedTypeReference&lt;List&lt;EventoResumen&gt;&gt;() { }));</span>
+    }
+
+    public EventoDetalle detalle(long id, String token) {
+<span class="fc" id="L150">        return llamar(() -&gt; http.get().uri(&quot;/api/eventos/{id}&quot;, id)</span>
+<span class="fc" id="L151">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L152">                .retrieve().body(EventoDetalle.class));</span>
+    }
+
+    public Optional&lt;PerfilDto&gt; perfil(String token) {
+<span class="fc" id="L156">        return llamar(() -&gt; Optional.ofNullable(http.get().uri(&quot;/api/perfil&quot;)</span>
+<span class="fc" id="L157">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">                .exchange((req, res) -&gt; res.getStatusCode().value() == 404 ? null</span>
+<span class="pc bpc" id="L159" title="1 of 2 branches missed.">                        : res.getStatusCode().is2xxSuccessful() ? res.bodyTo(PerfilDto.class)</span>
+<span class="nc" id="L160">                        : error(res.getStatusCode().value()))));</span>
+    }
+
+    public PerfilDto guardarPerfil(PerfilDto perfil, String token) {
+<span class="fc" id="L164">        return llamar(() -&gt; http.put().uri(&quot;/api/perfil&quot;)</span>
+<span class="fc" id="L165">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L166">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L167">                .body(perfil)</span>
+<span class="fc" id="L168">                .retrieve().body(PerfilDto.class));</span>
+    }
+
+    public List&lt;UsuarioDto&gt; usuarios(String token) {
+<span class="fc" id="L172">        return llamar(() -&gt; http.get().uri(&quot;/api/admin/usuarios&quot;)</span>
+<span class="fc" id="L173">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L174">                .retrieve().body(new ParameterizedTypeReference&lt;List&lt;UsuarioDto&gt;&gt;() { }));</span>
+    }
+
+    // ---- Sumativa 2 ----
+
+    public EventoDetalle publicar(EventoNuevo evento, String token) {
+<span class="fc" id="L180">        return llamar(() -&gt; http.post().uri(&quot;/api/eventos&quot;)</span>
+<span class="fc" id="L181">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L182">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L183">                .body(evento)</span>
+<span class="fc" id="L184">                .retrieve().body(EventoDetalle.class));</span>
+    }
+
+    public Foto agregarFoto(long eventoId, byte[] contenido, String descripcion, String token) {
+<span class="fc" id="L188">        MultiValueMap&lt;String, Object&gt; partes = new LinkedMultiValueMap&lt;&gt;();</span>
+<span class="fc" id="L189">        partes.add(&quot;archivo&quot;, new ArchivoSubido(contenido));</span>
+<span class="fc" id="L190">        partes.add(&quot;descripcion&quot;, descripcion);</span>
+<span class="fc" id="L191">        return llamar(() -&gt; http.post().uri(&quot;/api/eventos/{id}/fotos&quot;, eventoId)</span>
+<span class="fc" id="L192">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L193">                .contentType(MediaType.MULTIPART_FORM_DATA)</span>
+<span class="fc" id="L194">                .body(partes)</span>
+<span class="fc" id="L195">                .retrieve().body(Foto.class));</span>
+    }
+
+    // La foto se pide a la API con el token del usuario y se reenvía al navegador (la API no se expone).
+    public ResponseEntity&lt;byte[]&gt; foto(long eventoId, long fotoId, String token) {
+<span class="fc" id="L200">        return llamar(() -&gt; http.get().uri(&quot;/api/eventos/{id}/fotos/{fotoId}&quot;, eventoId, fotoId)</span>
+<span class="fc" id="L201">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L202">                .accept(MediaType.IMAGE_JPEG, MediaType.IMAGE_PNG)</span>
+<span class="fc" id="L203">                .retrieve().toEntity(byte[].class));</span>
+    }
+
+    public Video agregarVideo(long eventoId, VideoRequest video, String token) {
+<span class="fc" id="L207">        return llamar(() -&gt; http.post().uri(&quot;/api/eventos/{id}/videos&quot;, eventoId)</span>
+<span class="fc" id="L208">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L209">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L210">                .body(video)</span>
+<span class="fc" id="L211">                .retrieve().body(Video.class));</span>
+    }
+
+    public void comentar(long eventoId, String texto, String token) {
+<span class="fc" id="L215">        llamar(() -&gt; http.post().uri(&quot;/api/eventos/{id}/comentarios&quot;, eventoId)</span>
+<span class="fc" id="L216">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L217">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L218">                .body(new ComentarioRequest(texto))</span>
+<span class="fc" id="L219">                .retrieve().toBodilessEntity());</span>
+<span class="fc" id="L220">    }</span>
+
+    public void valorar(long eventoId, int estrellas, String token) {
+<span class="fc" id="L223">        llamar(() -&gt; http.put().uri(&quot;/api/eventos/{id}/valoracion&quot;, eventoId)</span>
+<span class="fc" id="L224">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L225">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L226">                .body(new ValoracionRequest(estrellas))</span>
+<span class="fc" id="L227">                .retrieve().toBodilessEntity());</span>
+<span class="fc" id="L228">    }</span>
+
+    public void compartir(long eventoId, Destino destino, String mensaje, String token) {
+<span class="fc" id="L231">        llamar(() -&gt; http.post().uri(&quot;/api/eventos/{id}/compartir&quot;, eventoId)</span>
+<span class="fc" id="L232">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L233">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L234">                .body(new CompartirRequest(destino, mensaje))</span>
+<span class="fc" id="L235">                .retrieve().toBodilessEntity());</span>
+<span class="fc" id="L236">    }</span>
+
+    public List&lt;Compartido&gt; compartidos(String token) {
+<span class="fc" id="L239">        return llamar(() -&gt; http.get().uri(&quot;/api/eventos/compartidos&quot;)</span>
+<span class="fc" id="L240">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L241">                .retrieve().body(new ParameterizedTypeReference&lt;List&lt;Compartido&gt;&gt;() { }));</span>
+    }
+
+    // ---- Experiencia 3 ----
+
+    public void reportarComentario(long eventoId, long comentarioId, String token) {
+<span class="fc" id="L247">        llamar(() -&gt; http.post().uri(&quot;/api/eventos/{id}/comentarios/{cid}/reporte&quot;, eventoId, comentarioId)</span>
+<span class="fc" id="L248">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L249">                .retrieve().toBodilessEntity());</span>
+<span class="fc" id="L250">    }</span>
+
+    public UsuarioDto crearUsuario(CrearUsuarioRequest usuario, String token) {
+<span class="fc" id="L253">        return llamar(() -&gt; http.post().uri(&quot;/api/admin/usuarios&quot;)</span>
+<span class="fc" id="L254">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L255">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L256">                .body(usuario)</span>
+<span class="fc" id="L257">                .retrieve().body(UsuarioDto.class));</span>
+    }
+
+    public UsuarioDto cambiarRol(long id, String rol, String token) {
+<span class="fc" id="L261">        return llamar(() -&gt; http.put().uri(&quot;/api/admin/usuarios/{id}/rol&quot;, id)</span>
+<span class="fc" id="L262">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L263">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L264">                .body(new CambioRolRequest(rol))</span>
+<span class="fc" id="L265">                .retrieve().body(UsuarioDto.class));</span>
+    }
+
+    public UsuarioDto cambiarEstado(long id, boolean activo, String token) {
+<span class="fc" id="L269">        return llamar(() -&gt; http.put().uri(&quot;/api/admin/usuarios/{id}/estado&quot;, id)</span>
+<span class="fc" id="L270">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L271">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L272">                .body(new CambioEstadoRequest(activo))</span>
+<span class="fc" id="L273">                .retrieve().body(UsuarioDto.class));</span>
+    }
+
+    public List&lt;ComentarioModeracion&gt; comentariosParaModerar(String token) {
+<span class="fc" id="L277">        return llamar(() -&gt; http.get().uri(&quot;/api/admin/comentarios&quot;)</span>
+<span class="fc" id="L278">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L279">                .retrieve().body(new ParameterizedTypeReference&lt;List&lt;ComentarioModeracion&gt;&gt;() { }));</span>
+    }
+
+    public ComentarioModeracion moderar(long id, String estado, String motivo, String token) {
+<span class="fc" id="L283">        return llamar(() -&gt; http.put().uri(&quot;/api/admin/comentarios/{id}&quot;, id)</span>
+<span class="fc" id="L284">                .header(HttpHeaders.AUTHORIZATION, &quot;Bearer &quot; + token)</span>
+<span class="fc" id="L285">                .contentType(MediaType.APPLICATION_JSON)</span>
+<span class="fc" id="L286">                .body(new ModerarRequest(estado, motivo))</span>
+<span class="fc" id="L287">                .retrieve().body(ComentarioModeracion.class));</span>
+    }
+
+    // Parte de archivo del multipart: el nombre es fijo, el original del usuario no se reenvía.
+    private static final class ArchivoSubido extends ByteArrayResource {
+
+        ArchivoSubido(byte[] contenido) {
+<span class="fc" id="L294">            super(contenido);</span>
+<span class="fc" id="L295">        }</span>
+
+        @Override
+        public String getFilename() {
+<span class="fc" id="L299">            return &quot;foto&quot;;</span>
+        }
+
+        @Override
+        public boolean equals(Object other) {
+<span class="nc" id="L304">            return super.equals(other);</span>
+        }
+
+        @Override
+        public int hashCode() {
+<span class="nc" id="L309">            return super.hashCode();</span>
+        }
+    }
+
+    private static &lt;T&gt; T error(int status) {
+<span class="fc" id="L314">        throw new BackendException(status, mensaje(status));</span>
+    }
+
+    // Traduce errores HTTP y de conexión a mensajes genéricos (sin exponer detalles del backend).
+    private static &lt;T&gt; T llamar(Supplier&lt;T&gt; llamada) {
+        try {
+<span class="fc" id="L320">            return llamada.get();</span>
+<span class="fc" id="L321">        } catch (HttpStatusCodeException e) {</span>
+<span class="fc" id="L322">            int status = e.getStatusCode().value();</span>
+<span class="fc" id="L323">            throw new BackendException(status, mensajeDeValidacion(e).orElse(mensaje(status)));</span>
+<span class="fc" id="L324">        } catch (ResourceAccessException e) {</span>
+<span class="fc" id="L325">            throw new BackendException(503, &quot;El servicio no está disponible en este momento&quot;);</span>
+        }
+    }
+
+<span class="fc" id="L329">    private record ErrorApi(int status, String error, String mensaje) {</span>
+    }
+
+    // En errores de validación o conflicto (400, 409 y 413) se muestra el motivo que da la API (textos fijos escritos por nosotros,
+    // nunca trazas). Para el resto de los errores se usa un mensaje genérico.
+    private static Optional&lt;String&gt; mensajeDeValidacion(HttpStatusCodeException e) {
+<span class="fc" id="L335">        int status = e.getStatusCode().value();</span>
+<span class="fc bfc" id="L336" title="All 6 branches covered.">        if (status != 400 &amp;&amp; status != 409 &amp;&amp; status != 413) {</span>
+<span class="fc" id="L337">            return Optional.empty();</span>
+        }
+        try {
+<span class="fc" id="L340">            ErrorApi error = e.getResponseBodyAs(ErrorApi.class);</span>
+<span class="fc" id="L341">            return Optional.ofNullable(error).map(ErrorApi::mensaje)</span>
+<span class="fc bfc" id="L342" title="All 6 branches covered.">                    .filter(m -&gt; !m.isBlank() &amp;&amp; m.length() &lt;= 150 &amp;&amp; !&quot;Datos de entrada inválidos&quot;.equals(m));</span>
+<span class="fc" id="L343">        } catch (RuntimeException ignorada) {</span>
+<span class="fc" id="L344">            return Optional.empty();</span>
+        }
+    }
+
+    private static String mensaje(int status) {
+<span class="fc bfc" id="L349" title="All 7 branches covered.">        return switch (status) {</span>
+<span class="fc" id="L350">            case 400 -&gt; &quot;Los datos enviados no son válidos&quot;;</span>
+<span class="fc" id="L351">            case 401 -&gt; &quot;Credenciales inválidas o sesión expirada&quot;;</span>
+<span class="fc" id="L352">            case 403 -&gt; &quot;No tienes permisos para este recurso&quot;;</span>
+<span class="fc" id="L353">            case 404 -&gt; &quot;Recurso no encontrado&quot;;</span>
+<span class="fc" id="L354">            case 409 -&gt; &quot;El dato ya existe&quot;;</span>
+<span class="fc" id="L355">            case 429 -&gt; &quot;Demasiados intentos fallidos. Intenta de nuevo en 15 minutos&quot;;</span>
+<span class="fc" id="L356">            default -&gt; &quot;Ocurrió un error al comunicarse con el servicio&quot;;</span>
+        };
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

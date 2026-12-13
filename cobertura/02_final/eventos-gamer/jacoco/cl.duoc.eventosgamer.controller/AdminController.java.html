@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.controller</a> &gt; <span class="el_source">AdminController.java</span></div><h1>AdminController.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.controller;
+
+import java.util.Set;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.CrearUsuarioRequest;
+import cl.duoc.eventosgamer.backend.BackendClient;
+import cl.duoc.eventosgamer.backend.BackendException;
+import cl.duoc.eventosgamer.config.SesionBackend;
+import cl.duoc.eventosgamer.model.NuevoUsuarioForm;
+import jakarta.validation.Valid;
+
+// Administración (solo rol ADMIN): lo exige el frontend (SecurityConfig) y también la API (defensa en profundidad).
+// S6: gestión de usuarios y administradores. S7: moderación de comentarios.
+@Controller
+public class AdminController {
+
+<span class="fc" id="L27">    private static final Set&lt;String&gt; ROLES = Set.of(&quot;USER&quot;, &quot;ADMIN&quot;);</span>
+<span class="fc" id="L28">    private static final Set&lt;String&gt; ESTADOS_COMENTARIO = Set.of(&quot;PUBLICADO&quot;, &quot;OCULTO&quot;);</span>
+    private static final String MENSAJE = &quot;mensaje&quot;;
+    private static final String ERROR = &quot;error&quot;;
+    private static final String REDIRECT_USUARIOS = &quot;redirect:/admin/usuarios&quot;;
+    private static final String REDIRECT_COMENTARIOS = &quot;redirect:/admin/comentarios&quot;;
+
+    private final BackendClient backend;
+
+<span class="fc" id="L36">    public AdminController(BackendClient backend) {</span>
+<span class="fc" id="L37">        this.backend = backend;</span>
+<span class="fc" id="L38">    }</span>
+
+    // ---------- Usuarios ----------
+
+    @GetMapping(&quot;/admin/usuarios&quot;)
+    public String usuarios(Model model) {
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (!model.containsAttribute(&quot;nuevo&quot;)) {</span>
+<span class="fc" id="L45">            model.addAttribute(&quot;nuevo&quot;, new NuevoUsuarioForm());</span>
+        }
+<span class="fc" id="L47">        model.addAttribute(&quot;usuarios&quot;, backend.usuarios(SesionBackend.tokenActual()));</span>
+<span class="fc" id="L48">        return &quot;admin-usuarios&quot;;</span>
+    }
+
+    @PostMapping(&quot;/admin/usuarios&quot;)
+    public String crear(@Valid @ModelAttribute(&quot;nuevo&quot;) NuevoUsuarioForm form, BindingResult result, Model model,
+                        RedirectAttributes redirect) {
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (!ROLES.contains(form.getRol())) {</span>
+<span class="fc" id="L55">            result.rejectValue(&quot;rol&quot;, &quot;invalido&quot;, &quot;Elige un rol válido&quot;);</span>
+        }
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (!result.hasErrors()) {</span>
+            try {
+<span class="fc" id="L59">                backend.crearUsuario(new CrearUsuarioRequest(form.getNombre().strip(), form.getEmail().strip(),</span>
+<span class="fc" id="L60">                        form.getPassword(), form.getRol()), SesionBackend.tokenActual());</span>
+<span class="fc" id="L61">                redirect.addFlashAttribute(MENSAJE, &quot;Cuenta creada para &quot; + form.getEmail().strip());</span>
+<span class="fc" id="L62">                return REDIRECT_USUARIOS;</span>
+<span class="fc" id="L63">            } catch (BackendException e) {</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">                if (e.noAutorizado()) {</span>
+<span class="fc" id="L65">                    throw e;</span>
+                }
+<span class="fc bfc" id="L67" title="All 2 branches covered.">                result.reject(&quot;backend&quot;, e.getStatus() == 409 ? &quot;Ya existe una cuenta con ese correo&quot; : e.getMessage());</span>
+            }
+        }
+<span class="fc" id="L70">        model.addAttribute(&quot;usuarios&quot;, backend.usuarios(SesionBackend.tokenActual()));</span>
+<span class="fc" id="L71">        return &quot;admin-usuarios&quot;;</span>
+    }
+
+    @PostMapping(&quot;/admin/usuarios/{id}/rol&quot;)
+    public String cambiarRol(@PathVariable long id, @RequestParam(&quot;rol&quot;) String rol, RedirectAttributes redirect) {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (!ROLES.contains(rol)) {</span>
+<span class="fc" id="L77">            redirect.addFlashAttribute(ERROR, &quot;Rol no válido&quot;);</span>
+<span class="fc" id="L78">            return REDIRECT_USUARIOS;</span>
+        }
+<span class="fc" id="L80">        return ejecutar(redirect, REDIRECT_USUARIOS, &quot;Rol actualizado&quot;,</span>
+<span class="fc" id="L81">                () -&gt; backend.cambiarRol(id, rol, SesionBackend.tokenActual()));</span>
+    }
+
+    @PostMapping(&quot;/admin/usuarios/{id}/estado&quot;)
+    public String cambiarEstado(@PathVariable long id, @RequestParam(&quot;activo&quot;) boolean activo, RedirectAttributes redirect) {
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        return ejecutar(redirect, REDIRECT_USUARIOS, activo ? &quot;Cuenta activada&quot; : &quot;Cuenta desactivada&quot;,</span>
+<span class="fc" id="L87">                () -&gt; backend.cambiarEstado(id, activo, SesionBackend.tokenActual()));</span>
+    }
+
+    // ---------- Moderación de comentarios ----------
+
+    @GetMapping(&quot;/admin/comentarios&quot;)
+    public String comentarios(Model model) {
+<span class="fc" id="L94">        model.addAttribute(&quot;comentarios&quot;, backend.comentariosParaModerar(SesionBackend.tokenActual()));</span>
+<span class="fc" id="L95">        return &quot;admin-comentarios&quot;;</span>
+    }
+
+    @PostMapping(&quot;/admin/comentarios/{id}&quot;)
+    public String moderar(@PathVariable long id, @RequestParam(&quot;estado&quot;) String estado,
+                          @RequestParam(name = &quot;motivo&quot;, required = false) String motivo, RedirectAttributes redirect) {
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        if (!ESTADOS_COMENTARIO.contains(estado)) {</span>
+<span class="fc" id="L102">            redirect.addFlashAttribute(ERROR, &quot;Estado no válido&quot;);</span>
+<span class="fc" id="L103">            return REDIRECT_COMENTARIOS;</span>
+        }
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        String limpio = motivo == null ? null : motivo.strip();</span>
+<span class="fc bfc" id="L106" title="All 4 branches covered.">        if (limpio != null &amp;&amp; limpio.length() &gt; 200) {</span>
+<span class="fc" id="L107">            limpio = limpio.substring(0, 200);</span>
+        }
+<span class="fc" id="L109">        String razon = limpio;</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        return ejecutar(redirect, REDIRECT_COMENTARIOS, &quot;OCULTO&quot;.equals(estado) ? &quot;Comentario ocultado&quot; : &quot;Comentario publicado de nuevo&quot;,</span>
+<span class="fc" id="L111">                () -&gt; backend.moderar(id, estado, razon, SesionBackend.tokenActual()));</span>
+    }
+
+    // ---------- Apoyo ----------
+
+    private static String ejecutar(RedirectAttributes redirect, String destino, String exito, Runnable accion) {
+        try {
+<span class="fc" id="L118">            accion.run();</span>
+<span class="fc" id="L119">            redirect.addFlashAttribute(MENSAJE, exito);</span>
+<span class="fc" id="L120">        } catch (BackendException e) {</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">            if (e.noAutorizado()) {</span>
+<span class="fc" id="L122">                throw e;</span>
+            }
+<span class="fc" id="L124">            redirect.addFlashAttribute(ERROR, e.getMessage());</span>
+<span class="fc" id="L125">        }</span>
+<span class="fc" id="L126">        return destino;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
