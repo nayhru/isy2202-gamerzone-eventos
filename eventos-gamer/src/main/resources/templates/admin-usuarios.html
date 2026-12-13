@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Administración')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('admin')}"></header>
+
+<main class="contenedor">
+    <section class="seccion">
+        <h1>Usuarios registrados</h1>
+        <p class="texto-suave">Vista exclusiva del rol ADMIN, con datos obtenidos de la API. Las contraseñas no se muestran: en la base de datos solo existe su hash BCrypt.</p>
+
+        <div class="tabla-wrap">
+            <table class="tabla">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.nombre}">Nombre</td>
+                    <td th:text="${u.email}">correo</td>
+                    <td><span class="badge" th:text="${u.rol}" th:classappend="${u.rol == 'ADMIN'} ? 'badge-destacado'">USER</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

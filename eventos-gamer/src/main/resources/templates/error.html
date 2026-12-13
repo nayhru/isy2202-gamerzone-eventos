@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('')}"></header>
+
+<!-- Página de error genérica: no expone trazas ni detalles internos del servidor. -->
+<main class="contenedor auth">
+    <section class="auth-card centrado">
+        <p class="error-codigo" th:text="${status}">404</p>
+        <h1 th:text="${status == 404} ? 'Página no encontrada' : (${status == 403} ? 'Acceso denegado' : 'Algo salió mal')">Error</h1>
+        <p class="texto-suave">No pudimos completar tu solicitud. Vuelve al inicio e inténtalo de nuevo.</p>
+        <a class="btn btn-primary" th:href="@{/home}">Volver al inicio</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

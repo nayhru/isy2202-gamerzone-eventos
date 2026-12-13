@@ -1,0 +1,115 @@
+# GamerZone Eventos: seguridad y calidad en aplicaciones web (ISY2202, Semanas 3 a 5)
+
+Sitio web de eventos para la comunidad gamer en Chile, construido en tres capas aisladas en contenedores
+y verificado contra el OWASP Top 10 (2021) con OWASP ZAP.
+
+| Carpeta | Contenido |
+|---|---|
+| `eventos-gamer/` | **Frontend**: Spring Boot 4 + Spring Security + Thymeleaf (HTTPS, puerto 8443) |
+| `eventos-gamer-api/` | **Backend**: API REST con Spring Boot 4 + Spring Security + JWT + Spring Data JPA (HTTPS, puerto 8444) |
+| `eventos-gamer-api/db/` | **Base de datos**: scripts de creación (`01_schema.sql`), datos (`02_datos.sql`) y usuario de mínimos privilegios (`03_usuario_app.sh`) para MySQL 8.4 |
+| `certs/` | Certificado TLS autofirmado del proyecto (keystore y truststore PKCS12) |
+| `zap/` | Reportes de OWASP ZAP (Sumativa 1, antes y después) y definición OpenAPI usada para escanear la API |
+| `sonar/` | **Sumativa 2**: instalación de SonarQube (`docker-compose.sonar.yml`) y evidencia de los análisis `01_antes`, `02_despues_funcionalidades` y `03_final` |
+| `dependency-check/` | **Sumativa 2**: reportes de OWASP Dependency-Check (dependencias con CVE conocidas) antes y después de la corrección |
+| `evidencias_s5/` | **Sumativa 2**: capturas de las funcionalidades nuevas y evidencia de seguridad de la API y la base de datos |
+| `docker-compose.yml` | Orquestación de los tres contenedores |
+
+## Arquitectura
+
+```
+Navegador ──HTTPS:8443──▶ Frontend (Thymeleaf + Spring Security, sesión con token JWT guardado en el servidor)
+                               │
+                               └──HTTPS:8444 (Authorization: Bearer JWT)──▶ Backend API REST (Spring Security stateless + JWT)
+                                                                                   │
+                                                                                   └──TLS (sslMode=REQUIRED)──▶ MySQL 8.4 (red interna de Docker)
+```
+
+## Ejecución con Docker
+
+Requisitos: Docker Desktop y JDK 21.
+
+```bash
+cp .env.example .env            # completar las contraseñas y el secreto JWT (mínimo 32 caracteres)
+cd eventos-gamer-api && ./mvnw package -DskipTests && cd ..
+cd eventos-gamer     && ./mvnw package -DskipTests && cd ..
+docker compose up -d --build
+```
+
+Abrir <https://localhost:8443/home>. El certificado es autofirmado, así que el navegador pedirá aceptarlo una vez.
+
+## Usuarios de prueba
+
+| Correo | Contraseña | Rol |
+|---|---|---|
+| admin@eventosgamer.cl | Admin2026 | ADMIN |
+| gamer1@eventosgamer.cl | Gamer2026 | USER |
+| gamer2@eventosgamer.cl | Gamer2026 | USER |
+
+## Rutas del frontend
+
+| Ruta | Acceso | Funcionalidad |
+|---|---|---|
+| `/`, `/home` | Pública | Eventos más recientes y populares, banners comerciales y acceso al login |
+| `/eventos` | Pública | Búsqueda por nombre, categoría, juego, ubicación, fecha y modalidad (presencial/online) |
+| `/eventos/{id}` | Privada | Detalle: agenda y cronograma, lugar o enlace de transmisión, requisitos, afiche, organizadores, expositores y servicios |
+| `/registro`, `/login` | Pública | Registro e inicio de sesión (validado contra la API) |
+| `/perfil` | Privada | Perfil gamer guardado en la base de datos |
+| `/eventos/nuevo` | Privada | **Publicar un evento** (Sumativa 2) |
+| `/eventos/{id}/fotos`, `/videos` | Privada (autor o ADMIN) | **Agregar fotos** (JPG/PNG, 2 MB) **y videos de YouTube** al evento |
+| `/eventos/{id}/comentarios`, `/valoracion` | Privada | **Comentar y valorar** (1 a 5 estrellas) |
+| `/eventos/{id}/compartir` | Privada | **Compartir** en el sitio o en X, Facebook y WhatsApp |
+| `/recetas` | Pública | Ruta de compatibilidad con el enunciado: redirige al inicio |
+| `/admin/usuarios` | Solo ADMIN | Usuarios registrados (datos de la API) |
+
+## API REST (backend)
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| POST | `/api/auth/login` | Pública | `{email, password}` → `{token, tipo, expiraEnSegundos, roles}` (JWT HS256, 30 min) |
+| POST | `/api/auth/registro` | Pública | `{nombre, email, password}` → usuario creado (contraseña con BCrypt) |
+| GET | `/api/eventos/inicio` | Pública | Recientes, populares y destacados |
+| GET | `/api/eventos/filtros` | Pública | Valores disponibles para los filtros |
+| GET | `/api/eventos?nombre&categoria&juego&ciudad&modalidad&desde` | Pública | Búsqueda (solo datos de resumen) |
+| GET | `/api/eventos/{id}` | JWT | Detalle completo del evento |
+| GET/PUT | `/api/perfil` | JWT | Perfil del usuario dueño del token |
+| POST | `/api/eventos` | JWT | Publicar evento (el autor es el dueño del token) |
+| POST | `/api/eventos/{id}/fotos` | JWT, autor o ADMIN | Foto multipart; se valida el contenido real y se recodifica |
+| GET | `/api/eventos/{id}/fotos/{fotoId}` | JWT | Imagen (image/jpeg o image/png) |
+| POST | `/api/eventos/{id}/videos` | JWT, autor o ADMIN | `{url, titulo}`: solo enlaces https de YouTube |
+| POST | `/api/eventos/{id}/comentarios` | JWT | `{texto}` (2 a 500 caracteres) |
+| PUT | `/api/eventos/{id}/valoracion` | JWT | `{estrellas}` (1 a 5, una por usuario) |
+| POST | `/api/eventos/{id}/compartir` | JWT | `{destino: SITIO/X/FACEBOOK/WHATSAPP, mensaje}` |
+| GET | `/api/eventos/compartidos` | JWT | Lo último compartido en el sitio |
+
+Todas las peticiones POST y PUT a la API exigen además el token CSRF *double submit cookie*: el mismo valor aleatorio en la cookie `XSRF-TOKEN` y en el header `X-XSRF-TOKEN` (el frontend lo envía automáticamente).
+| GET | `/api/admin/usuarios` | JWT + ADMIN | Lista de usuarios |
+
+## Pruebas automatizadas
+
+```bash
+cd eventos-gamer-api && ./mvnw test   # 19 pruebas: JWT, roles, bloqueo, inyección SQL, CSRF, publicar, fotos, videos, comentarios, valoraciones, compartir
+cd eventos-gamer     && ./mvnw test   # 57 pruebas: rutas, login, CSRF, roles, filtros, XSS, subida de fotos, compartir y cliente HTTPS de la API
+```
+
+## Sumativa 2: análisis estático y de dependencias
+
+**Base de datos.** En una instalación nueva, `04_sumativa2.sql` se ejecuta solo (carpeta `db/`). Sobre una base existente se aplica sin borrar datos:
+
+```powershell
+Get-Content eventos-gamer-api\db\04_sumativa2.sql -Raw | docker exec -i eventos-db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"'
+```
+
+**SonarQube** (Community Build, http://localhost:9000):
+
+```powershell
+docker compose -f sonar/docker-compose.sonar.yml up -d
+# En cada proyecto (el token se genera en SonarQube y no se guarda en el código):
+.\mvnw.cmd -B clean org.jacoco:jacoco-maven-plugin:0.8.16:prepare-agent verify org.jacoco:jacoco-maven-plugin:0.8.16:report `
+  org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<TOKEN> `
+  -Dsonar.projectKey=eventos-gamer-api -Dsonar.sources=src/main/java,src/main/resources,pom.xml,Dockerfile,db
+```
+
+**OWASP Dependency-Check** (plugin declarado en ambos `pom.xml`): `.\mvnw.cmd dependency-check:check` (la primera ejecución descarga la base del NVD).
+
+Resultado final: 0 issues abiertos y Quality Gate aprobado en ambos proyectos; 0 dependencias vulnerables (se actualizó `mysql-connector-j` de 9.7.0 a 26.10.0). Pruebas automatizadas: 19 en el backend y 57 en el frontend.

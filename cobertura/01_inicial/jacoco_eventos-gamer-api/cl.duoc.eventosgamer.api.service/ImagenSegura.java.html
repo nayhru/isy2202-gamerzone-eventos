@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ImagenSegura.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">ImagenSegura.java</span></div><h1>ImagenSegura.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.Iterator;
+
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+import cl.duoc.eventosgamer.api.model.EventoFoto;
+
+// Validación de imágenes subidas por usuarios (OWASP: Unrestricted File Upload, CWE-434).
+// No se confía en la extensión ni en el Content-Type que envía el cliente: se revisa la firma del archivo,
+// se limitan tamaño y dimensiones (evita &quot;bombas&quot; de descompresión) y la imagen se vuelve a codificar,
+// lo que elimina metadatos EXIF (ubicación GPS, cámara) y cualquier contenido extra pegado al archivo.
+final class ImagenSegura {
+
+    static final int LADO_MAXIMO = 4000;
+    private static final long PIXELES_MAXIMOS = 12_000_000L;
+
+    // Corrección SonarQube java:S6218: clase en vez de record, porque un record con un arreglo
+    // compara y muestra la referencia del arreglo y no su contenido. Se entrega siempre una copia.
+    static final class Resultado {
+        private final String tipo;
+        private final byte[] contenido;
+
+<span class="fc" id="L33">        Resultado(String tipo, byte[] contenido) {</span>
+<span class="fc" id="L34">            this.tipo = tipo;</span>
+<span class="fc" id="L35">            this.contenido = contenido.clone();</span>
+<span class="fc" id="L36">        }</span>
+
+        String tipo() {
+<span class="fc" id="L39">            return tipo;</span>
+        }
+
+        byte[] contenido() {
+<span class="fc" id="L43">            return contenido.clone();</span>
+        }
+    }
+
+    private ImagenSegura() {
+    }
+
+    static Resultado validarYRecodificar(byte[] datos) {
+<span class="pc bpc" id="L51" title="1 of 4 branches missed.">        if (datos == null || datos.length == 0) {</span>
+<span class="fc" id="L52">            throw invalida(&quot;El archivo está vacío&quot;);</span>
+        }
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (datos.length &gt; EventoFoto.TAMANO_MAXIMO) {</span>
+<span class="nc" id="L55">            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, &quot;La imagen supera los 2 MB&quot;);</span>
+        }
+        String formato;
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (esJpeg(datos)) {</span>
+<span class="fc" id="L59">            formato = &quot;jpeg&quot;;</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        } else if (esPng(datos)) {</span>
+<span class="fc" id="L61">            formato = &quot;png&quot;;</span>
+        } else {
+<span class="fc" id="L63">            throw invalida(&quot;Solo se aceptan imágenes JPG o PNG&quot;);</span>
+        }
+<span class="fc" id="L65">        try (ImageInputStream in = ImageIO.createImageInputStream(new ByteArrayInputStream(datos))) {</span>
+<span class="fc" id="L66">            Iterator&lt;ImageReader&gt; lectores = ImageIO.getImageReadersByFormatName(formato);</span>
+<span class="pc bpc" id="L67" title="2 of 4 branches missed.">            if (in == null || !lectores.hasNext()) {</span>
+<span class="nc" id="L68">                throw invalida(&quot;Imagen no válida&quot;);</span>
+            }
+<span class="fc" id="L70">            ImageReader lector = lectores.next();</span>
+            try {
+<span class="fc" id="L72">                lector.setInput(in, true, true);</span>
+<span class="fc" id="L73">                int ancho = lector.getWidth(0);</span>
+<span class="fc" id="L74">                int alto = lector.getHeight(0);</span>
+<span class="pc bpc" id="L75" title="2 of 6 branches missed.">                if (ancho &gt; LADO_MAXIMO || alto &gt; LADO_MAXIMO || (long) ancho * alto &gt; PIXELES_MAXIMOS) {</span>
+<span class="fc" id="L76">                    throw invalida(&quot;La imagen es demasiado grande (máximo 4000 x 4000 píxeles)&quot;);</span>
+                }
+<span class="fc" id="L78">                return new Resultado(&quot;image/&quot; + formato, recodificar(lector.read(0), formato));</span>
+            } finally {
+<span class="fc" id="L80">                lector.dispose();</span>
+            }
+<span class="fc" id="L82">        } catch (IOException | RuntimeException e) {</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">            if (e instanceof ResponseStatusException rse) {</span>
+<span class="fc" id="L84">                throw rse;</span>
+            }
+<span class="fc" id="L86">            throw invalida(&quot;Imagen no válida&quot;);</span>
+        }
+    }
+
+    private static byte[] recodificar(BufferedImage imagen, String formato) throws IOException {
+<span class="fc" id="L91">        BufferedImage salida = imagen;</span>
+<span class="pc bpc" id="L92" title="1 of 4 branches missed.">        if (&quot;jpeg&quot;.equals(formato) &amp;&amp; imagen.getColorModel().hasAlpha()) {</span>
+<span class="nc" id="L93">            salida = new BufferedImage(imagen.getWidth(), imagen.getHeight(), BufferedImage.TYPE_INT_RGB);</span>
+<span class="nc" id="L94">            salida.createGraphics().drawImage(imagen, 0, 0, null);</span>
+        }
+<span class="fc" id="L96">        ByteArrayOutputStream out = new ByteArrayOutputStream();</span>
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">        if (!ImageIO.write(salida, formato, out)) {</span>
+<span class="nc" id="L98">            throw invalida(&quot;Imagen no válida&quot;);</span>
+        }
+<span class="fc" id="L100">        return out.toByteArray();</span>
+    }
+
+    private static boolean esJpeg(byte[] d) {
+<span class="pc bpc" id="L104" title="3 of 8 branches missed.">        return d.length &gt; 3 &amp;&amp; (d[0] &amp; 0xFF) == 0xFF &amp;&amp; (d[1] &amp; 0xFF) == 0xD8 &amp;&amp; (d[2] &amp; 0xFF) == 0xFF;</span>
+    }
+
+    private static boolean esPng(byte[] d) {
+<span class="fc" id="L108">        byte[] firma = {(byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'};</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">        if (d.length &lt; firma.length) {</span>
+<span class="nc" id="L110">            return false;</span>
+        }
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        for (int i = 0; i &lt; firma.length; i++) {</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">            if (d[i] != firma[i]) {</span>
+<span class="fc" id="L114">                return false;</span>
+            }
+        }
+<span class="fc" id="L117">        return true;</span>
+    }
+
+    private static ResponseStatusException invalida(String mensaje) {
+<span class="fc" id="L121">        return new ResponseStatusException(HttpStatus.BAD_REQUEST, mensaje);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

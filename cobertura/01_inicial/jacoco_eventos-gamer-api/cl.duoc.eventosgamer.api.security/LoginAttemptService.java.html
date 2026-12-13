@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginAttemptService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.security</a> &gt; <span class="el_source">LoginAttemptService.java</span></div><h1>LoginAttemptService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.security;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.springframework.stereotype.Service;
+
+// Bloqueo temporal tras varios intentos fallidos: mitiga ataques de fuerza bruta (OWASP A07).
+@Service
+<span class="fc" id="L12">public class LoginAttemptService {</span>
+
+    static final int MAX_INTENTOS = 5;
+<span class="fc" id="L15">    static final Duration BLOQUEO = Duration.ofMinutes(15);</span>
+
+<span class="fc" id="L17">    private record Estado(int fallidos, Instant bloqueadoHasta) {</span>
+    }
+
+<span class="fc" id="L20">    private final Map&lt;String, Estado&gt; intentos = new ConcurrentHashMap&lt;&gt;();</span>
+
+    public boolean bloqueado(String email) {
+<span class="fc" id="L23">        Estado estado = intentos.get(email);</span>
+<span class="pc bpc" id="L24" title="1 of 6 branches missed.">        return estado != null &amp;&amp; estado.bloqueadoHasta() != null &amp;&amp; Instant.now().isBefore(estado.bloqueadoHasta());</span>
+    }
+
+    public void fallido(String email) {
+<span class="fc" id="L28">        intentos.compute(email, (k, actual) -&gt; {</span>
+<span class="pc bpc" id="L29" title="1 of 4 branches missed.">            int fallidos = (actual == null || actual.bloqueadoHasta() != null ? 0 : actual.fallidos()) + 1;</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">            return fallidos &gt;= MAX_INTENTOS</span>
+<span class="fc" id="L31">                    ? new Estado(fallidos, Instant.now().plus(BLOQUEO))</span>
+<span class="fc" id="L32">                    : new Estado(fallidos, null);</span>
+        });
+<span class="fc" id="L34">    }</span>
+
+    public void exitoso(String email) {
+<span class="fc" id="L37">        intentos.remove(email);</span>
+<span class="fc" id="L38">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

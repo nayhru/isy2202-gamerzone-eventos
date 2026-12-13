@@ -1,0 +1,75 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 5
+  },
+  "analyses": [
+    {
+      "key": "236b10a1-0142-44a1-b4c5-362912382a79",
+      "date": "2026-11-23T00:19:36+0000",
+      "events": [
+        {
+          "key": "4562aeea-ea03-47ed-99d4-d1854428e094",
+          "category": "VERSION",
+          "name": "0.0.1-SNAPSHOT"
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "3f69e0d6-4f28-4446-a6b9-119bf9bafc69",
+      "date": "2026-11-23T00:13:23+0000",
+      "events": [
+        {
+          "key": "dd4eb96d-7af0-4548-bbb8-3df17a158164",
+          "category": "QUALITY_GATE",
+          "name": "Passed",
+          "description": ""
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "0e2f5097-2e26-4aeb-8580-2e706395925f",
+      "date": "2026-11-23T00:09:02+0000",
+      "events": [],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "6ceeb2d7-7681-4c54-8627-b9f951ac97df",
+      "date": "2026-11-23T00:02:42+0000",
+      "events": [
+        {
+          "key": "cf2982ea-9d1c-4cfe-b2e1-254da2052241",
+          "category": "QUALITY_GATE",
+          "name": "Failed",
+          "description": "New Issues > 0, Coverage on New Code < 80"
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "014610aa-ad9c-49f6-af14-1e65292a0bc6",
+      "date": "2026-11-22T23:36:01+0000",
+      "events": [
+        {
+          "key": "38b2a6ef-554f-4a8f-92cc-07c7fbb72ef4",
+          "category": "SQ_UPGRADE",
+          "name": "26.11.0.134175"
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    }
+  ]
+}

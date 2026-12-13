@@ -1,0 +1,347 @@
+# Ejecutado: 2026-11-22 21:18:55  carpeta: D:\Seguridad y calidad de software\eventos-gamer-api
+# Comando: .\mvnw.cmd -B clean org.jacoco:jacoco-maven-plugin:0.8.16:prepare-agent verify org.jacoco:jacoco-maven-plugin:0.8.16:report org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<TOKEN> -Dsonar.projectKey=eventos-gamer-api "-Dsonar.projectName=GamerZone Eventos - Backend API" -Dsonar.sources=src/main/java,src/main/resources,pom.xml,Dockerfile,db -Dsonar.qualitygate.wait=false
+[INFO] Scanning for projects...
+[INFO] Loaded 24571 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< cl.duoc:eventos-gamer-api >----------------------
+[INFO] Building eventos-gamer-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ eventos-gamer-api ---
+[INFO] Deleting D:\Seguridad y calidad de software\eventos-gamer-api\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ eventos-gamer-api ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer-api\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ eventos-gamer-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ eventos-gamer-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java: Some input files use or override a deprecated API.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ eventos-gamer-api ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ eventos-gamer-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ eventos-gamer-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+21:19:10.022 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:19:10.278 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+21:19:10.487 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:19:10.492 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-11-22T21:19:11.281-03:00  INFO 1076 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Starting EventosGamerApiApplicationTests using Java 21.0.8 with PID 1076 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer-api)
+2026-11-22T21:19:11.283-03:00  INFO 1076 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-11-22T21:19:12.640-03:00  INFO 1076 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T21:19:12.763-03:00  INFO 1076 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 105 ms. Found 8 JPA repository interfaces.
+2026-11-22T21:19:13.714-03:00  INFO 1076 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-22T21:19:13.821-03:00  INFO 1076 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-11-22T21:19:14.761-03:00  INFO 1076 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T21:19:14.831-03:00  INFO 1076 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-22T21:19:15.291-03:00  INFO 1076 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:pruebas user=SA
+2026-11-22T21:19:15.295-03:00  INFO 1076 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-22T21:19:15.437-03:00  INFO 1076 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pruebas]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: PRUEBAS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-22T21:19:18.394-03:00  INFO 1076 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-22T21:19:18.607-03:00  INFO 1076 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T21:19:18.754-03:00  INFO 1076 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T21:19:20.782-03:00  WARN 1076 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-22T21:19:20.973-03:00  WARN 1076 --- [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 9ced098e-f1ea-4680-9b7f-da6aff2530f5
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-22T21:19:20.995-03:00  INFO 1076 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-22T21:19:21.884-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:21.885-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:21.888-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-11-22T21:19:21.988-03:00  INFO 1076 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Started EventosGamerApiApplicationTests in 11.344 seconds (process running for 13.849)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-22T21:19:23.085-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:23.086-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:23.088-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-22T21:19:23.486-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:24.005-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 1 publicado por el usuario 1
+2026-11-22T21:19:24.277-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.277-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.278-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:24.358-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:24.405-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 2 publicado por el usuario 1
+2026-11-22T21:19:24.461-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.461-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.463-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-22T21:19:24.473-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.473-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.474-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:24.513-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.513-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.514-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-22T21:19:24.587-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:24.595-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 3 publicado por el usuario 1
+2026-11-22T21:19:24.731-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Foto 1 agregada al evento 3 por el usuario 1
+2026-11-22T21:19:24.760-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.760-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.761-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:24.840-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:24.850-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 4 publicado por el usuario 1
+2026-11-22T21:19:24.938-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Foto 2 agregada al evento 4 por el usuario 1
+2026-11-22T21:19:24.946-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.946-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.947-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:24.956-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.956-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.957-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:24.981-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:24.982-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:24.983-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:25.062-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:25.251-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login fallido: gamer1@eventosgamer.cl
+2026-11-22T21:19:25.259-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:25.259-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:25.261-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:25.408-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:19:25.485-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:19:25.561-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:19:25.645-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:19:25.725-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:19:25.728-03:00  WARN 1076 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: victima@eventosgamer.cl
+2026-11-22T21:19:25.735-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:25.736-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:25.737-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:25.816-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-11-22T21:19:25.890-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:25.898-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 5 publicado por el usuario 1
+2026-11-22T21:19:26.052-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.052-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.054-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-22T21:19:26.129-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.130-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.131-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:26.212-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:26.218-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 6 publicado por el usuario 1
+2026-11-22T21:19:26.324-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Video 1 agregado al evento 6 por el usuario 1
+2026-11-22T21:19:26.334-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Video 2 agregado al evento 6 por el usuario 1
+2026-11-22T21:19:26.344-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Video 3 agregado al evento 6 por el usuario 1
+2026-11-22T21:19:26.354-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Video 4 agregado al evento 6 por el usuario 1
+2026-11-22T21:19:26.363-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Video 5 agregado al evento 6 por el usuario 1
+2026-11-22T21:19:26.382-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.382-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.383-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:26.402-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.403-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.404-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:26.475-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:26.500-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 7 publicado por el usuario 1
+2026-11-22T21:19:26.600-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-11-22T21:19:26.640-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.640-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.641-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:26.716-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:26.798-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-11-22T21:19:26.818-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.818-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.820-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-22T21:19:26.835-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.835-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.836-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:26.845-03:00  INFO 1076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:19:26.845-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:19:26.846-03:00  INFO 1076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-22T21:19:26.928-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:19:27.000-03:00  INFO 1076 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-11-22T21:19:27.007-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Evento 8 publicado por el usuario 1
+2026-11-22T21:19:27.026-03:00  WARN 1076 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intentó agregar fotos o videos al evento 8 sin ser su autor
+2026-11-22T21:19:27.036-03:00  WARN 1076 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intentó agregar fotos o videos al evento 8 sin ser su autor
+2026-11-22T21:19:27.053-03:00  INFO 1076 --- [           main] c.d.e.api.service.ComunidadService       : Video 6 agregado al evento 8 por el usuario 1
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.50 s -- in cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+2026-11-22T21:19:27.261-03:00  INFO 1076 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ eventos-gamer-api ---
+[INFO] Building jar: D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ eventos-gamer-api ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ eventos-gamer-api ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer-api\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer-api' with 56 classes
+[INFO] 
+[INFO] ---------------------< cl.duoc:eventos-gamer-api >----------------------
+[INFO] Building eventos-gamer-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ eventos-gamer-api ---
+[INFO] Java 21.0.8 Oracle Corporation (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] Communicating with SonarQube Community Build 26.11.0.134175
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13 Eclipse Adoptium (64-bit)
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=151ms
+[INFO] Server id: 147B411E-AaIFl6KJX-eK26h8tN_5
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=128ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=12ms
+[INFO] Load project settings for component key: 'eventos-gamer-api'
+[INFO] Load project settings for component key: 'eventos-gamer-api' (done) | time=17ms
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=19ms
+[INFO] Project key: eventos-gamer-api
+[INFO] Base dir: D:\Seguridad y calidad de software\eventos-gamer-api
+[INFO] Working dir: D:\Seguridad y calidad de software\eventos-gamer-api\target\sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=53ms
+[WARNING] SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=224ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (3.7 kB) | time=27ms
+[INFO] Preprocessing files...
+[INFO] 3 languages detected in 47 preprocessed files (done) | time=82ms
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=12ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=249ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 47 files indexed (done) | time=20ms
+[INFO] Quality profile for docker: Sonar way core
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module GamerZone Eventos - Backend API
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=24ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=4ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 39 Main java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 39 files.
+[INFO] Using ECJ batch to parse 1 Test java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 1 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=3713ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=71ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor Java Config Sensor [iac] (done) | time=95ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=133ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [D:\Seguridad y calidad de software\eventos-gamer-api\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=84ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=148ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 6
+[INFO] Using 6 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[WARNING] Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO] Starting the text and secrets analysis
+[INFO] 42 source files to be analyzed for the text and secrets analysis
+[INFO] 42/42 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=747ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=24ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=0ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=52ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=1ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+[INFO] CPD Executor 15 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 24 files
+[INFO] CPD Executor CPD calculation finished (done) | time=45ms
+[INFO] Analysis report generated in 103ms, dir size=370.9 kB
+[INFO] Analysis report compressed in 816ms, zip size=139.2 kB
+[INFO] Analysis report uploaded in 41ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=eventos-gamer-api
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9000/api/ce/task?id=46a83a97-da26-4fde-b1d3-0f8457c70ce7
+[INFO] Analysis total time: 12.084 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  45.390 s
+[INFO] Finished at: 2026-11-22T21:19:45-03:00
+[INFO] ------------------------------------------------------------------------
+# Codigo de salida: 0

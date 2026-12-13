@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Perfil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.model</a> &gt; <span class="el_source">Perfil.java</span></div><h1>Perfil.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+<span class="nc" id="L10">public class Perfil {</span>
+
+    @NotBlank(message = &quot;El nombre de usuario es obligatorio&quot;)
+    @Pattern(regexp = &quot;^[A-Za-z0-9_]{3,20}$&quot;,
+            message = &quot;Usa entre 3 y 20 caracteres: letras, números o guion bajo&quot;)
+    private String nombreUsuario;
+
+    @NotBlank(message = &quot;Elige un avatar&quot;)
+    private String avatar;
+
+<span class="nc" id="L20">    @Size(max = 10, message = &quot;Puedes elegir hasta 10 juegos&quot;)</span>
+    private List&lt;String&gt; juegos = new ArrayList&lt;&gt;();
+
+    private boolean notificarCorreo;
+    private boolean notificarNuevosEventos;
+    private boolean notificarRecordatorios;
+
+    public String getNombreUsuario() {
+<span class="nc" id="L28">        return nombreUsuario;</span>
+    }
+
+    public void setNombreUsuario(String nombreUsuario) {
+<span class="nc" id="L32">        this.nombreUsuario = nombreUsuario;</span>
+<span class="nc" id="L33">    }</span>
+
+    public String getAvatar() {
+<span class="nc" id="L36">        return avatar;</span>
+    }
+
+    public void setAvatar(String avatar) {
+<span class="nc" id="L40">        this.avatar = avatar;</span>
+<span class="nc" id="L41">    }</span>
+
+    public List&lt;String&gt; getJuegos() {
+<span class="nc" id="L44">        return juegos;</span>
+    }
+
+    public void setJuegos(List&lt;String&gt; juegos) {
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        this.juegos = juegos == null ? new ArrayList&lt;&gt;() : juegos;</span>
+<span class="nc" id="L49">    }</span>
+
+    public boolean isNotificarCorreo() {
+<span class="nc" id="L52">        return notificarCorreo;</span>
+    }
+
+    public void setNotificarCorreo(boolean notificarCorreo) {
+<span class="nc" id="L56">        this.notificarCorreo = notificarCorreo;</span>
+<span class="nc" id="L57">    }</span>
+
+    public boolean isNotificarNuevosEventos() {
+<span class="nc" id="L60">        return notificarNuevosEventos;</span>
+    }
+
+    public void setNotificarNuevosEventos(boolean notificarNuevosEventos) {
+<span class="nc" id="L64">        this.notificarNuevosEventos = notificarNuevosEventos;</span>
+<span class="nc" id="L65">    }</span>
+
+    public boolean isNotificarRecordatorios() {
+<span class="nc" id="L68">        return notificarRecordatorios;</span>
+    }
+
+    public void setNotificarRecordatorios(boolean notificarRecordatorios) {
+<span class="nc" id="L72">        this.notificarRecordatorios = notificarRecordatorios;</span>
+<span class="nc" id="L73">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,68 @@
+# GamerZone Eventos: frontend (Thymeleaf), backend (API REST + JWT) y base de datos MySQL en contenedores aislados.
+# Uso: copiar .env.example a .env, compilar los JAR (mvnw package) y ejecutar: docker compose up -d --build
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: eventos-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: eventos_gamer
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    volumes:
+      - ./eventos-gamer-api/db:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
+    # Puerto publicado solo en la interfaz local (para revisar la BD); no queda expuesto a la red
+    ports:
+      - "127.0.0.1:3306:3306"
+    healthcheck:
+      # Por TCP (127.0.0.1): el servidor temporal de inicialización no acepta TCP, así que solo pasa con la BD lista
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [interna]
+
+  backend:
+    build: ./eventos-gamer-api
+    container_name: eventos-backend
+    restart: on-failure
+    environment:
+      DB_HOST: db
+      DB_USER: app_eventos
+      DB_PASSWORD: ${APP_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      SSL_KEYSTORE: file:/certs/eventos-gamer.p12
+      SSL_KEYSTORE_PASSWORD: ${SSL_KEYSTORE_PASSWORD}
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "8444:8444"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [interna]
+
+  frontend:
+    build: ./eventos-gamer
+    container_name: eventos-frontend
+    restart: on-failure
+    environment:
+      BACKEND_URL: https://backend:8444
+      SSL_KEYSTORE: file:/certs/eventos-gamer.p12
+      SSL_KEYSTORE_PASSWORD: ${SSL_KEYSTORE_PASSWORD}
+      TRUSTSTORE: file:/certs/truststore.p12
+      TRUSTSTORE_PASSWORD: ${TRUSTSTORE_PASSWORD}
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "8443:8443"
+    depends_on:
+      - backend
+    networks: [interna]
+
+volumes:
+  db-data:
+
+networks:
+  interna:

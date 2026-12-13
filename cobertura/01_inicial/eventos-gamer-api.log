@@ -1,0 +1,153 @@
+16:13:38.078 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:13:38.235 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+16:13:38.374 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:13:38.377 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-13T16:13:38.870-03:00  INFO 7228 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Starting EventosGamerApiApplicationTests using Java 21.0.8 with PID 7228 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer-api)
+2026-12-13T16:13:38.871-03:00  INFO 7228 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-13T16:13:40.051-03:00  INFO 7228 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13T16:13:40.136-03:00  INFO 7228 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 8 JPA repository interfaces.
+2026-12-13T16:13:40.741-03:00  INFO 7228 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-13T16:13:40.836-03:00  INFO 7228 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-13T16:13:41.474-03:00  INFO 7228 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-13T16:13:41.526-03:00  INFO 7228 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-13T16:13:41.857-03:00  INFO 7228 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:pruebas user=SA
+2026-12-13T16:13:41.860-03:00  INFO 7228 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-13T16:13:41.977-03:00  INFO 7228 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pruebas]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: PRUEBAS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-13T16:13:43.758-03:00  INFO 7228 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-13T16:13:43.857-03:00  INFO 7228 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T16:13:43.941-03:00  INFO 7228 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-13T16:13:45.352-03:00  WARN 7228 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-13T16:13:45.497-03:00  WARN 7228 --- [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 37286000-5360-49fb-8e16-f2fd7ac413e1
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-13T16:13:45.507-03:00  INFO 7228 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-13T16:13:46.078-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:46.078-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:46.081-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-13T16:13:46.161-03:00  INFO 7228 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Started EventosGamerApiApplicationTests in 7.688 seconds (process running for 9.49)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-13T16:13:46.948-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:46.948-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:46.949-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:47.205-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:47.549-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 1 publicado por el usuario 1
+2026-12-13T16:13:47.657-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:47.657-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:47.659-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-13T16:13:47.726-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:47.756-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 2 publicado por el usuario 1
+2026-12-13T16:13:47.803-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:47.803-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:47.804-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:47.812-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:47.813-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:47.813-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-13T16:13:47.848-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:47.848-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:47.849-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:47.914-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:47.921-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 3 publicado por el usuario 1
+2026-12-13T16:13:48.026-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Foto 1 agregada al evento 3 por el usuario 1
+2026-12-13T16:13:48.049-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:48.049-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:48.050-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:48.115-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:48.121-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 4 publicado por el usuario 1
+2026-12-13T16:13:48.198-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Foto 2 agregada al evento 4 por el usuario 1
+2026-12-13T16:13:48.205-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:48.205-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:48.206-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:48.212-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:48.212-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:48.213-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:48.231-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:48.231-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:48.232-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:48.297-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:48.436-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login fallido: gamer1@eventosgamer.cl
+2026-12-13T16:13:48.443-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:48.443-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:48.444-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:48.573-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-13T16:13:48.638-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-13T16:13:48.703-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-13T16:13:48.768-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-13T16:13:48.836-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-13T16:13:48.838-03:00  WARN 7228 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: victima@eventosgamer.cl
+2026-12-13T16:13:48.844-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:48.844-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:48.845-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-13T16:13:48.912-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-12-13T16:13:48.978-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:48.984-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 5 publicado por el usuario 1
+2026-12-13T16:13:49.088-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.088-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.089-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.144-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.144-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.145-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.211-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:49.217-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 6 publicado por el usuario 1
+2026-12-13T16:13:49.289-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Video 1 agregado al evento 6 por el usuario 1
+2026-12-13T16:13:49.296-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Video 2 agregado al evento 6 por el usuario 1
+2026-12-13T16:13:49.302-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Video 3 agregado al evento 6 por el usuario 1
+2026-12-13T16:13:49.310-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Video 4 agregado al evento 6 por el usuario 1
+2026-12-13T16:13:49.318-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Video 5 agregado al evento 6 por el usuario 1
+2026-12-13T16:13:49.329-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.330-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.331-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.340-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.340-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.341-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.408-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:49.424-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 7 publicado por el usuario 1
+2026-12-13T16:13:49.497-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-12-13T16:13:49.520-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.521-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.522-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.588-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:49.655-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-12-13T16:13:49.667-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.667-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.668-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.677-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.677-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.678-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.684-03:00  INFO 7228 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:13:49.684-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:13:49.685-03:00  INFO 7228 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T16:13:49.749-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-13T16:13:49.815-03:00  INFO 7228 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-12-13T16:13:49.821-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Evento 8 publicado por el usuario 1
+2026-12-13T16:13:49.832-03:00  WARN 7228 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intentó agregar fotos o videos al evento 8 sin ser su autor
+2026-12-13T16:13:49.840-03:00  WARN 7228 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intentó agregar fotos o videos al evento 8 sin ser su autor
+2026-12-13T16:13:49.853-03:00  INFO 7228 --- [           main] c.d.e.api.service.ComunidadService       : Video 6 agregado al evento 8 por el usuario 1

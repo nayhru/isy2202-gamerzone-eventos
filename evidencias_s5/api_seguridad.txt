@@ -1,0 +1,40 @@
+# Evidencia de seguridad de la API (Sumativa 2) - 22-11-2026 21:18
+# Backend: https://localhost:8444  (JWT con POST /api/auth/login; CSRF: cookie XSRF-TOKEN + header X-XSRF-TOKEN con el mismo valor)
+
+## 1. CSRF activo (corrección de SonarQube java:S4502)
+POST /api/auth/login SIN token CSRF                      -> HTTP 403  {"status":403,"error":"Forbidden","mensaje":"No tienes permisos para este recurso"}
+POST comentario con cookie y header CSRF distintos       -> HTTP 403  {"status":403,"error":"Forbidden","mensaje":"No tienes permisos para este recurso"}
+POST /api/auth/login CON token CSRF                      -> HTTP 200 (token JWT emitido; no se muestra)
+
+## 2. Publicar evento (privado y validado)
+POST /api/eventos sin JWT                                -> HTTP 401  {"status":401,"error":"Unauthorized","mensaje":"Token ausente, inválido o expirado"}
+POST /api/eventos con enlace javascript:                 -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}
+POST /api/eventos con JWT de gamer1                      -> HTTP 201  {"id":13,"nombre":"Evidencia API Sumativa 2","resumen":"Evento creado para la evidencia de seguridad ... (id 13)
+
+## 3. Control de acceso por objeto (IDOR): solo el autor o un ADMIN agrega fotos y videos
+POST /api/eventos/13/videos con JWT de gamer2 (no autor) -> HTTP 403  {"status":403,"error":"Forbidden","mensaje":"Solo quien publicó el evento puede agregar fotos y videos"}
+POST /api/eventos/13/videos con JWT de gamer1 (autor)    -> HTTP 201  {"youtubeId":"jNQXAC9IVRw","titulo":"Trailer"}
+
+## 4. Videos: solo enlaces https de YouTube (lista blanca)
+https://sitio-malicioso.example/watch?v=jNQXAC9IVRw       -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Solo se aceptan enlaces https de YouTube"}
+javascript:alert(1)                                       -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Solo se aceptan enlaces https de YouTube"}
+http://www.youtube.com/watch?v=jNQXAC9IVRw                -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Solo se aceptan enlaces https de YouTube"}
+https://www.youtube.com.evil.example/watch?v=jNQXAC9IVRw  -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Solo se aceptan enlaces https de YouTube"}
+
+## 5. Fotos: se valida el contenido real, el tamaño y las dimensiones
+script disfrazado (foto.png, image/png)                  -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Solo se aceptan imágenes JPG o PNG"}
+archivo de 3 MB                                          -> HTTP 413  {"status":413,"error":"Payload Too Large","mensaje":"El archivo supera el tamaño máximo permitido"}
+PNG real, subido por gamer2 (no autor)                   -> HTTP 403  {"status":403,"error":"Forbidden","mensaje":"Solo quien publicó el evento puede agregar fotos y videos"}
+PNG real, subido por gamer1 (autor)                      -> HTTP 201  {"id":4,"descripcion":"Evidencia"}
+
+## 6. Comentarios, valoraciones y compartir
+POST comentario sin JWT                                  -> HTTP 401  {"status":401,"error":"Unauthorized","mensaje":"Token ausente, inválido o expirado"}
+POST comentario de 501 caracteres                        -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}
+POST comentario válido                                   -> HTTP 201  
+PUT valoración con 6 estrellas                           -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}
+PUT valoración con 4 estrellas                           -> HTTP 204  
+POST compartir con destino no permitido (TELEGRAM)       -> HTTP 400  {"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}
+POST compartir en el sitio                               -> HTTP 201  
+
+## 7. Métodos HTTP no usados siguen rechazados (firewall de Spring Security)
+DELETE /api/eventos/13                                  -> HTTP 405  {"timestamp":"2026-11-23T00:18:31.064Z","status":405,"error":"Method Not Allowed","path":"/api/eventos/13"}

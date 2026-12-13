@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Buscar eventos')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('eventos')}"></header>
+
+<main class="contenedor">
+    <section class="seccion">
+        <h1>Buscar eventos</h1>
+        <p class="texto-suave">Filtra por nombre, categoría, juego, ubicación, fecha y modalidad.
+            <span sec:authorize="!isAuthenticated()">Para ver el detalle completo de un evento debes iniciar sesión.</span></p>
+
+        <form th:action="@{/eventos}" method="get" class="filtros filtros-6">
+            <div class="filtro">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="search" name="nombre" maxlength="60" th:value="${nombreSel}" placeholder="Ej: Valorant">
+            </div>
+            <div class="filtro">
+                <label for="categoria">Categoría</label>
+                <select id="categoria" name="categoria">
+                    <option value="">Todas</option>
+                    <option th:each="cat : ${filtros.categorias}" th:value="${cat.name()}" th:text="${cat.etiqueta}"
+                            th:selected="${cat == categoriaSel}">Categoría</option>
+                </select>
+            </div>
+            <div class="filtro">
+                <label for="juego">Juego</label>
+                <select id="juego" name="juego">
+                    <option value="">Todos</option>
+                    <option th:each="j : ${filtros.juegos}" th:value="${j}" th:text="${j}" th:selected="${j == juegoSel}">Juego</option>
+                </select>
+            </div>
+            <div class="filtro">
+                <label for="ciudad">Ubicación</label>
+                <select id="ciudad" name="ciudad">
+                    <option value="">Todas</option>
+                    <option th:each="c : ${filtros.ciudades}" th:value="${c}" th:text="${c}" th:selected="${c == ciudadSel}">Ciudad</option>
+                </select>
+            </div>
+            <div class="filtro">
+                <label for="desde">Desde la fecha</label>
+                <input id="desde" type="date" name="desde" th:value="${desdeSel}">
+            </div>
+            <div class="filtro">
+                <label for="modalidad">Modalidad</label>
+                <select id="modalidad" name="modalidad">
+                    <option value="">Todas</option>
+                    <option th:each="m : ${filtros.modalidades}" th:value="${m.name()}" th:text="${m.etiqueta}"
+                            th:selected="${m == modalidadSel}">Modalidad</option>
+                </select>
+            </div>
+            <div class="filtro filtro-acciones">
+                <button type="submit" class="btn btn-primary">Buscar</button>
+                <a class="btn btn-ghost" th:href="@{/eventos}">Limpiar</a>
+            </div>
+        </form>
+
+        <p class="resultado-conteo" th:text="${#lists.size(eventos)} + ' evento(s) encontrado(s)'">0 eventos</p>
+
+        <div class="vacio" th:if="${#lists.isEmpty(eventos)}">
+            <p>No hay eventos que coincidan con los filtros. Prueba con otra combinación.</p>
+        </div>
+
+        <div class="grid grid-3">
+            <article class="card" th:each="ev : ${eventos}">
+                <div class="card-banner" th:classappend="'cat-' + ${#strings.toLowerCase(ev.categoria.name())}">
+                    <span class="badge" th:text="${ev.categoria.etiqueta}">Categoría</span>
+                    <span class="badge" th:text="${ev.modalidad.etiqueta}">Presencial</span>
+                    <span class="badge badge-destacado" th:if="${ev.destacado}">Destacado</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-fecha" th:text="${#temporals.format(ev.fecha, 'dd MMM yyyy')} + ' · ' + ${#temporals.format(ev.hora, 'HH:mm')} + ' h'">fecha</p>
+                    <h3 th:text="${ev.nombre}">Evento</h3>
+                    <p class="card-text" th:text="${ev.resumen}">Resumen</p>
+                    <p class="card-lugar" th:text="'🎮 ' + ${ev.juego} + ' · 📍 ' + ${ev.ciudad}">Juego · Ciudad</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/eventos/{id}(id=${ev.id})}">
+                        <span sec:authorize="!isAuthenticated()">🔒 </span>Ver detalle</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

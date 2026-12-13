@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="Afiche LAN PARTY">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+  <rect width="400" height="520" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2">
+    <circle cx="330" cy="90" r="120"/><circle cx="60" cy="460" r="150"/><path d="M0 300 L400 220"/>
+  </g>
+  <text x="200" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="110" text-anchor="middle">🖥️</text>
+  <text x="200" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">LAN PARTY</text>
+  <text x="200" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#ffffff" fill-opacity=".85" text-anchor="middle">Trae tu equipo y conéctate</text>
+  <text x="200" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">GAMERZONE EVENTOS</text>
+</svg>

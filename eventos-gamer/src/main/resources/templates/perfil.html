@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mi perfil')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('perfil')}"></header>
+
+<main class="contenedor">
+    <section class="seccion perfil">
+        <h1 th:text="${tienePerfil} ? 'Mi perfil gamer' : 'Crea tu perfil gamer'">Mi perfil</h1>
+        <p class="texto-suave" th:if="${nombreUsuarioSesion != null}"
+           th:text="${nombreUsuarioSesion} + ' · ' + ${#authentication.name}">Nombre · correo</p>
+
+        <div th:if="${mensaje}" class="alerta alerta-ok" th:text="${mensaje}">Guardado</div>
+
+        <form th:action="@{/perfil}" th:object="${perfil}" method="post" class="formulario formulario-ancho" novalidate>
+            <div class="alerta alerta-error" th:if="${#fields.hasGlobalErrors()}" th:text="${#fields.globalErrors()[0]}">Error</div>
+            <label for="nombreUsuario">Nombre de usuario (gamertag)</label>
+            <input id="nombreUsuario" type="text" th:field="*{nombreUsuario}" maxlength="20" required
+                   th:classappend="${#fields.hasErrors('nombreUsuario')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('nombreUsuario')}" th:errors="*{nombreUsuario}">Error</p>
+
+            <fieldset>
+                <legend>Avatar</legend>
+                <div class="avatares">
+                    <label class="avatar-opcion" th:each="a : ${avatares}">
+                        <input type="radio" th:field="*{avatar}" th:value="${a.key}">
+                        <span class="avatar-grande" th:text="${a.value}">🐉</span>
+                        <span class="avatar-nombre" th:text="${a.key}">dragon</span>
+                    </label>
+                </div>
+                <p class="error-campo" th:if="${#fields.hasErrors('avatar')}" th:errors="*{avatar}">Error</p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Juegos de interés</legend>
+                <div class="checks">
+                    <label class="check" th:each="j : ${juegosDisponibles}">
+                        <input type="checkbox" th:field="*{juegos}" th:value="${j}">
+                        <span th:text="${j}">Juego</span>
+                    </label>
+                </div>
+                <p class="error-campo" th:if="${#fields.hasErrors('juegos')}" th:errors="*{juegos}">Error</p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Opciones de notificación</legend>
+                <label class="check"><input type="checkbox" th:field="*{notificarCorreo}"> Recibir novedades por correo</label>
+                <label class="check"><input type="checkbox" th:field="*{notificarNuevosEventos}"> Avisarme de nuevos eventos de mis juegos</label>
+                <label class="check"><input type="checkbox" th:field="*{notificarRecordatorios}"> Recordatorio un día antes de cada evento</label>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary">Guardar perfil</button>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${evento.nombre})}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('eventos')}"></header>
+
+<main class="contenedor">
+    <a class="link volver" th:href="@{/eventos}">&larr; Volver a eventos</a>
+
+    <div th:if="${mensaje}" class="alerta alerta-ok" th:text="${mensaje}">Listo</div>
+    <div th:if="${error}" class="alerta alerta-error" th:text="${error}">Error</div>
+    <!-- El enlace a la red social lo arma el servidor desde una lista cerrada (X, Facebook, WhatsApp) -->
+    <div th:if="${enlaceCompartir}" class="alerta alerta-ok">
+        <a class="btn btn-primary btn-sm" th:href="${enlaceCompartir}" target="_blank" rel="noopener noreferrer"
+           th:text="'Publicar en ' + ${redCompartir}">Publicar en X</a>
+    </div>
+
+    <section class="detalle">
+        <div class="detalle-banner" th:classappend="'cat-' + ${#strings.toLowerCase(evento.categoria.name())}">
+            <span class="badge" th:text="${evento.categoria.etiqueta}">Categoría</span>
+            <span class="badge" th:text="${evento.modalidad.etiqueta}">Modalidad</span>
+            <span class="badge badge-destacado" th:if="${evento.destacado}">Destacado</span>
+            <h1 th:text="${evento.nombre}">Nombre del evento</h1>
+            <p class="detalle-juego" th:text="${evento.juego}">Juego</p>
+            <p class="detalle-autor">
+                Publicado por <strong th:text="${evento.comunidad.publicadoPor}">GamerZone</strong>
+                &middot; <span th:text="${evento.comunidad.totalValoraciones > 0} ? '★ ' + ${#numbers.formatDecimal(evento.comunidad.promedioEstrellas, 1, 1)} + ' (' + ${evento.comunidad.totalValoraciones} + ' valoraciones)' : 'Sin valoraciones aún'">★ 4,5</span>
+                &middot; <span th:text="'Compartido ' + ${evento.comunidad.vecesCompartido} + ' veces'">Compartido 3 veces</span>
+            </p>
+        </div>
+
+        <div class="detalle-grid">
+            <div class="detalle-principal">
+                <h2>Descripción</h2>
+                <p th:text="${evento.descripcion}">Descripción</p>
+
+                <th:block th:unless="${#lists.isEmpty(evento.agenda)}">
+                <h2>Agenda y cronograma</h2>
+                <table class="tabla tabla-agenda">
+                    <thead>
+                    <tr><th>Horario</th><th>Actividad</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${evento.agenda}">
+                        <td th:text="${#temporals.format(item.horaInicio, 'HH:mm')} + ' – ' + ${#temporals.format(item.horaFin, 'HH:mm')}">15:00 – 18:00</td>
+                        <td th:text="${item.actividad}">Actividad</td>
+                    </tr>
+                    </tbody>
+                </table>
+                </th:block>
+
+                <h2 th:unless="${#lists.isEmpty(evento.requisitos)}">Requisitos de participación</h2>
+                <ul class="lista" th:unless="${#lists.isEmpty(evento.requisitos)}">
+                    <li th:each="req : ${evento.requisitos}" th:text="${req}">Requisito</li>
+                </ul>
+
+                <h2 th:unless="${#lists.isEmpty(evento.organizadores)}">Organizadores</h2>
+                <ul class="lista" th:unless="${#lists.isEmpty(evento.organizadores)}">
+                    <li th:each="org : ${evento.organizadores}" th:text="${org}">Organizador</li>
+                </ul>
+
+                <h2 th:unless="${#lists.isEmpty(evento.expositores)}">Principales expositores</h2>
+                <ul class="lista" th:unless="${#lists.isEmpty(evento.expositores)}">
+                    <li th:each="exp : ${evento.expositores}" th:text="${exp}">Expositor</li>
+                </ul>
+            </div>
+
+            <aside class="detalle-lateral">
+                <img class="afiche" th:src="@{/img/afiches/{archivo}(archivo=${evento.afiche})}"
+                     th:alt="'Afiche de ' + ${evento.nombre}" alt="Afiche del evento">
+
+                <div class="dato">
+                    <span class="dato-label">📅 Fecha</span>
+                    <span class="dato-valor" th:text="${#temporals.format(evento.fecha, 'EEEE dd ''de'' MMMM yyyy')}">fecha</span>
+                </div>
+                <div class="dato">
+                    <span class="dato-label">🕒 Hora</span>
+                    <span class="dato-valor" th:text="${#temporals.format(evento.hora, 'HH:mm')} + ' h'">hora</span>
+                </div>
+                <div class="dato" th:if="${evento.direccion != null}">
+                    <span class="dato-label">📍 Lugar</span>
+                    <span class="dato-valor" th:text="${evento.direccion}">dirección</span>
+                </div>
+                <!-- Solo enlaces https: evita que un valor como javascript: se convierta en XSS -->
+                <div class="dato" th:if="${evento.enlaceTransmision != null and #strings.startsWith(evento.enlaceTransmision, 'https://')}">
+                    <span class="dato-label">📺 Transmisión</span>
+                    <a class="dato-valor link" th:href="${evento.enlaceTransmision}" th:text="${evento.enlaceTransmision}"
+                       target="_blank" rel="noopener noreferrer">enlace</a>
+                </div>
+
+                <h3>Servicios disponibles</h3>
+                <ul class="servicios">
+                    <li th:each="s : ${todosServicios}"
+                        th:classappend="${evento.servicios.contains(s)} ? 'disponible' : 'no-disponible'">
+                        <span th:text="${s.icono}">🅿️</span>
+                        <span th:text="${s.etiqueta}">Servicio</span>
+                        <span class="estado" th:text="${evento.servicios.contains(s)} ? 'Sí' : 'No'">Sí</span>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ===== Fotos y videos ===== -->
+    <section class="seccion comunidad" th:with="c=${evento.comunidad}">
+        <h2>Fotos y videos</h2>
+        <p class="texto-suave" th:if="${#lists.isEmpty(c.fotos) and #lists.isEmpty(c.videos)}">Este evento todavía no tiene fotos ni videos.</p>
+        <div class="galeria" th:unless="${#lists.isEmpty(c.fotos)}">
+            <figure th:each="f : ${c.fotos}">
+                <img th:src="@{/eventos/{id}/fotos/{fotoId}(id=${evento.id}, fotoId=${f.id})}" th:alt="${f.descripcion}" alt="Foto del evento" loading="lazy">
+                <figcaption th:text="${f.descripcion}">Descripción</figcaption>
+            </figure>
+        </div>
+        <ul class="videos" th:unless="${#lists.isEmpty(c.videos)}">
+            <!-- Solo se guarda el id de YouTube (validado); la URL completa la arma la plantilla -->
+            <li th:each="v : ${c.videos}">
+                <a class="video-link" th:href="'https://www.youtube.com/watch?v=' + ${v.youtubeId}" target="_blank" rel="noopener noreferrer">
+                    <span class="video-icono">▶</span> <span th:text="${v.titulo}">Video</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="grid grid-2 medios-forms" th:if="${c.puedeAgregarMedios}">
+            <form th:action="@{/eventos/{id}/fotos(id=${evento.id})}" method="post" enctype="multipart/form-data" class="formulario caja">
+                <h3>Agregar foto</h3>
+                <label for="archivo">Imagen JPG o PNG (máximo 2 MB)</label>
+                <input id="archivo" type="file" name="archivo" accept="image/jpeg,image/png" required>
+                <label for="descripcionFoto">Descripción</label>
+                <input id="descripcionFoto" type="text" name="descripcion" maxlength="120" required>
+                <button type="submit" class="btn btn-primary">Subir foto</button>
+            </form>
+            <form th:action="@{/eventos/{id}/videos(id=${evento.id})}" method="post" class="formulario caja">
+                <h3>Agregar video</h3>
+                <label for="urlVideo">Enlace de YouTube</label>
+                <input id="urlVideo" type="url" name="url" maxlength="200" placeholder="https://www.youtube.com/watch?v=..." required>
+                <label for="tituloVideo">Título</label>
+                <input id="tituloVideo" type="text" name="titulo" maxlength="120" required>
+                <button type="submit" class="btn btn-primary">Agregar video</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Valorar y compartir ===== -->
+    <section class="seccion comunidad grid grid-2" th:with="c=${evento.comunidad}">
+        <form th:action="@{/eventos/{id}/valoracion(id=${evento.id})}" method="post" class="formulario caja">
+            <h2>Valora este evento</h2>
+            <p class="texto-suave" th:text="${c.miValoracion != null} ? 'Tu valoración actual: ' + ${c.miValoracion} + ' estrellas' : 'Todavía no lo valoras'">Tu valoración</p>
+            <div class="estrellas">
+                <label th:each="n : ${#numbers.sequence(1, 5)}" class="estrella">
+                    <input type="radio" name="estrellas" th:value="${n}" th:checked="${c.miValoracion == n}" required>
+                    <span th:text="${n} + ' ★'">1 ★</span>
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar valoración</button>
+        </form>
+
+        <div class="caja">
+            <h2>Compartir</h2>
+            <form th:action="@{/eventos/{id}/compartir(id=${evento.id})}" method="post" class="formulario">
+                <input type="hidden" name="destino" value="SITIO">
+                <label for="mensajeCompartir">Compártelo con la comunidad de GamerZone</label>
+                <input id="mensajeCompartir" type="text" name="mensaje" maxlength="200" placeholder="¿Quién se anima a ir?">
+                <button type="submit" class="btn btn-primary">Compartir en GamerZone</button>
+            </form>
+            <p class="texto-suave">O en redes sociales:</p>
+            <div class="redes">
+                <form th:each="red : ${redesSociales}" th:action="@{/eventos/{id}/compartir(id=${evento.id})}" method="post" class="inline">
+                    <input type="hidden" name="destino" th:value="${red}">
+                    <button type="submit" class="btn btn-ghost btn-sm" th:text="${red.etiqueta}">X</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Comentarios ===== -->
+    <section class="seccion comunidad" th:with="c=${evento.comunidad}">
+        <h2 th:text="'Comentarios (' + ${#lists.size(c.comentarios)} + ')'">Comentarios</h2>
+        <form th:action="@{/eventos/{id}/comentarios(id=${evento.id})}" method="post" class="formulario formulario-ancho">
+            <label for="texto">Escribe un comentario</label>
+            <textarea id="texto" name="texto" rows="3" minlength="2" maxlength="500" required></textarea>
+            <button type="submit" class="btn btn-primary">Comentar</button>
+        </form>
+        <!-- th:text escapa el contenido: un comentario con HTML o scripts se muestra como texto (sin XSS) -->
+        <ul class="comentarios">
+            <li th:each="com : ${c.comentarios}">
+                <p class="comentario-autor">
+                    <strong th:text="${com.autor}">Autor</strong>
+                    <span class="texto-suave" th:text="${#temporals.format(com.creadoLocal(), 'dd-MM-yyyy HH:mm')}">fecha</span>
+                </p>
+                <p th:text="${com.texto}">Comentario</p>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

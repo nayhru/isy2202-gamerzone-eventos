@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Destino.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.model</a> &gt; <span class="el_source">Destino.java</span></div><h1>Destino.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.model;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
+// Destinos para compartir un evento. Lista cerrada: las URL de las redes sociales las arma el servidor,
+// por lo que no se puede usar esta función para redirigir a un sitio arbitrario (open redirect).
+<span class="fc" id="L8">public enum Destino {</span>
+<span class="fc" id="L9">    SITIO(&quot;GamerZone&quot;, null),</span>
+<span class="fc" id="L10">    X(&quot;X&quot;, &quot;https://x.com/intent/post?text=%s&amp;url=%s&quot;),</span>
+<span class="fc" id="L11">    FACEBOOK(&quot;Facebook&quot;, &quot;https://www.facebook.com/sharer/sharer.php?u=%2$s&quot;),</span>
+<span class="fc" id="L12">    WHATSAPP(&quot;WhatsApp&quot;, &quot;https://wa.me/?text=%s%%20%s&quot;);</span>
+
+    private final String etiqueta;
+    private final String plantilla;
+
+<span class="fc" id="L17">    Destino(String etiqueta, String plantilla) {</span>
+<span class="fc" id="L18">        this.etiqueta = etiqueta;</span>
+<span class="fc" id="L19">        this.plantilla = plantilla;</span>
+<span class="fc" id="L20">    }</span>
+
+    public String getEtiqueta() {
+<span class="fc" id="L23">        return etiqueta;</span>
+    }
+
+    public boolean esRedSocial() {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        return plantilla != null;</span>
+    }
+
+    public String enlace(String texto, String urlEvento) {
+<span class="pc bpc" id="L31" title="1 of 2 branches missed.">        if (plantilla == null) {</span>
+<span class="nc" id="L32">            return null;</span>
+        }
+<span class="fc" id="L34">        return plantilla.formatted(URLEncoder.encode(texto, StandardCharsets.UTF_8),</span>
+<span class="fc" id="L35">                URLEncoder.encode(urlEvento, StandardCharsets.UTF_8));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

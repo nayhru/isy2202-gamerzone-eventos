@@ -1,0 +1,27 @@
+# Evidencia de instalacion de SonarQube - 2026-11-22 20:39:37
+
+> docker version --format '{{.Server.Version}}'
+25.0.3
+
+> docker images sonarqube
+REPOSITORY   TAG         IMAGE ID       CREATED      SIZE
+sonarqube    community   10e7572fa0b7   2 days ago   1.41GB
+
+> docker compose -f sonar/docker-compose.sonar.yml ps
+NAME        IMAGE                 COMMAND                  SERVICE     CREATED          STATUS          PORTS
+sonarqube   sonarqube:community   "/opt/sonarqube/dock…"   sonarqube   11 minutes ago   Up 11 minutes   127.0.0.1:9000->9000/tcp
+
+> docker volume ls --filter name=sonarqube_
+DRIVER    VOLUME NAME
+local     sonarqube_data
+local     sonarqube_extensions
+local     sonarqube_logs
+
+> curl http://localhost:9000/api/server/version
+26.11.0.134175
+
+
+> curl http://localhost:9000/api/system/status
+{"id":"147B411E-AaIFl6KJX-eK26h8tN_5","version":"26.11.0.134175","status":"UP"}
+
+

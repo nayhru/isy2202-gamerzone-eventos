@@ -1,0 +1,28 @@
+16:14:05.657 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.EventosGamerApplicationTests]: EventosGamerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:14:05.789 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.EventosGamerApplicationTests
+16:14:05.895 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.EventosGamerApplicationTests]: EventosGamerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:14:05.899 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.EventosGamerApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-13T16:14:06.274-03:00  INFO 19524 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplicationTests       : Starting EventosGamerApplicationTests using Java 21.0.8 with PID 19524 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer)
+2026-12-13T16:14:06.276-03:00  INFO 19524 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplicationTests       : No active profile set, falling back to 1 default profile: "default"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-13T16:14:08.345-03:00  INFO 19524 --- [eventos-gamer] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name backendAuthenticationProvider
+2026-12-13T16:14:09.030-03:00  INFO 19524 --- [eventos-gamer] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T16:14:09.031-03:00  INFO 19524 --- [eventos-gamer] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T16:14:09.034-03:00  INFO 19524 --- [eventos-gamer] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-13T16:14:09.163-03:00  INFO 19524 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplicationTests       : Started EventosGamerApplicationTests in 3.202 seconds (process running for 7.344)
+2026-12-13T16:14:10.330-03:00  WARN 19524 --- [eventos-gamer] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'destino': Failed to convert value of type 'java.lang.String' to required type 'cl.duoc.eventosgamer.model.Destino'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam cl.duoc.eventosgamer.model.Destino] for value [https://sitio-malicioso.example]]

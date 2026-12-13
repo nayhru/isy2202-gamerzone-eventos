@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | GamerZone Eventos'">GamerZone Eventos</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<header th:fragment="nav(activo)" class="nav">
+    <div class="nav-inner">
+        <a class="logo" th:href="@{/home}"><span class="logo-icon">🎮</span> GamerZone <span class="logo-accent">Eventos</span></a>
+        <nav class="nav-links">
+            <a th:href="@{/home}" th:classappend="${activo == 'home'} ? 'activo'">Inicio</a>
+            <a th:href="@{/eventos}" th:classappend="${activo == 'eventos'} ? 'activo'">Buscar eventos</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/eventos/nuevo}" th:classappend="${activo == 'publicar'} ? 'activo'">Publicar evento</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/perfil}" th:classappend="${activo == 'perfil'} ? 'activo'">Mi perfil</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/usuarios}" th:classappend="${activo == 'admin'} ? 'activo'">Administración</a>
+        </nav>
+        <div class="nav-user">
+            <th:block sec:authorize="!isAuthenticated()">
+                <a class="btn btn-ghost" th:href="@{/login}">Iniciar sesión</a>
+                <a class="btn btn-primary" th:href="@{/registro}">Registrarse</a>
+            </th:block>
+            <th:block sec:authorize="isAuthenticated()">
+                <span class="usuario-chip"><span class="avatar-mini" th:text="${avatarActual}">🎮</span> <span sec:authentication="name">usuario</span></span>
+                <form th:action="@{/logout}" method="post" class="inline">
+                    <button type="submit" class="btn btn-ghost">Cerrar sesión</button>
+                </form>
+            </th:block>
+        </div>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <p>GamerZone Eventos &middot; La comunidad gamer de Chile en un solo lugar</p>
+    <p class="footer-sub">Proyecto académico &middot; Seguridad y calidad en el desarrollo de software (ISY2202)</p>
+</footer>
+
+</body>
+</html>

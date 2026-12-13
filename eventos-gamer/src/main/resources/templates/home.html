@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Inicio')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('home')}"></header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-kicker">Torneos &middot; LAN parties &middot; Convenciones &middot; Online</p>
+            <h1>Todos los eventos gamer de Chile, en un solo lugar</h1>
+            <p class="hero-text">Descubre dónde se juega, quién organiza y cómo participar. Inicia sesión para ver la agenda completa, los requisitos y los afiches de cada evento.</p>
+            <div class="hero-actions">
+                <a sec:authorize="!isAuthenticated()" class="btn btn-primary btn-lg" th:href="@{/login}">Iniciar sesión</a>
+                <a class="btn btn-ghost btn-lg" th:href="@{/eventos}">Buscar eventos</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="contenedor">
+        <section class="seccion">
+            <div class="seccion-header">
+                <h2>Eventos más recientes</h2>
+                <a class="link" th:href="@{/eventos}">Ver todos &rarr;</a>
+            </div>
+            <div class="grid grid-4">
+                <article class="card" th:each="ev : ${recientes}">
+                    <div class="card-banner" th:classappend="'cat-' + ${#strings.toLowerCase(ev.categoria.name())}">
+                        <span class="badge" th:text="${ev.categoria.etiqueta}">eSports</span>
+                        <span class="badge" th:text="${ev.modalidad.etiqueta}">Presencial</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-fecha" th:text="${#temporals.format(ev.fecha, 'dd MMM yyyy')} + ' · ' + ${ev.ciudad}">14 nov 2026 · Santiago</p>
+                        <h3 th:text="${ev.nombre}">Nombre del evento</h3>
+                        <p class="card-text" th:text="${ev.resumen}">Resumen</p>
+                        <a class="link" th:href="@{/eventos/{id}(id=${ev.id})}">Ver detalle &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion" sec:authorize="isAuthenticated()" th:if="${!#lists.isEmpty(compartidos)}">
+            <div class="seccion-header">
+                <h2>Compartidos por la comunidad</h2>
+                <a class="link" th:href="@{/eventos/nuevo}">Publicar un evento &rarr;</a>
+            </div>
+            <div class="grid grid-3">
+                <article class="card compartido" th:each="c : ${compartidos}">
+                    <div class="card-body">
+                        <p class="card-fecha" th:text="${c.autor} + ' compartió'">Camila compartió</p>
+                        <h3 th:text="${c.evento}">Evento</h3>
+                        <p class="card-text" th:if="${c.mensaje != null}" th:text="'“' + ${c.mensaje} + '”'">Mensaje</p>
+                        <a class="link" th:href="@{/eventos/{id}(id=${c.eventoId})}">Ver evento &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-header">
+                <h2>Los más populares</h2>
+            </div>
+            <div class="grid grid-2">
+                <article class="card card-horizontal" th:each="ev, it : ${populares}">
+                    <div class="card-banner card-banner-side" th:classappend="'cat-' + ${#strings.toLowerCase(ev.categoria.name())}">
+                        <span class="badge badge-destacado" th:text="'#' + ${it.count}">#1</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-fecha" th:text="${#temporals.format(ev.fecha, 'dd MMM yyyy')} + ' · ' + ${ev.juego}">fecha</p>
+                        <h3 th:text="${ev.nombre}">Evento</h3>
+                        <p class="card-text" th:text="${ev.popularidad} + ' gamers interesados'">980 gamers interesados</p>
+                        <a class="link" th:href="@{/eventos/{id}(id=${ev.id})}">Ver detalle &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-header">
+                <h2>Marcas asociadas</h2>
+                <span class="texto-suave">Publicidad</span>
+            </div>
+            <div class="grid grid-3">
+                <div class="publicidad pub-1">
+                    <p class="pub-marca">NovaGear</p>
+                    <p class="pub-texto">Periféricos para competir: teclados mecánicos y mouse de 26.000 DPI.</p>
+                    <span class="pub-cta">20% dcto. con el código GAMERZONE</span>
+                </div>
+                <div class="publicidad pub-2">
+                    <p class="pub-marca">PixelFuel</p>
+                    <p class="pub-texto">La bebida oficial de las LAN parties. Energía sin azúcar para jugar toda la noche.</p>
+                    <span class="pub-cta">Encuéntrala en cada evento</span>
+                </div>
+                <div class="publicidad pub-3">
+                    <p class="pub-marca">ByteNet Fibra</p>
+                    <p class="pub-texto">Internet de 1 Gbps simétrico con baja latencia para tus partidas online.</p>
+                    <span class="pub-cta">Primer mes gratis</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

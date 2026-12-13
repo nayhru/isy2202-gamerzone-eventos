@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Dtos.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.dto</a> &gt; <span class="el_source">Dtos.java</span></div><h1>Dtos.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.dto;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.Set;
+
+import cl.duoc.eventosgamer.api.model.Categoria;
+import cl.duoc.eventosgamer.api.model.Compartido;
+import cl.duoc.eventosgamer.api.model.Evento;
+import cl.duoc.eventosgamer.api.model.Modalidad;
+import cl.duoc.eventosgamer.api.model.Servicio;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+// Objetos de entrada y salida de la API: nunca se exponen las entidades JPA directamente.
+public final class Dtos {
+
+    private Dtos() {
+    }
+
+<span class="fc" id="L29">    public record LoginRequest(</span>
+            @NotBlank @Email @Size(max = 100) String email,
+            @NotBlank @Size(max = 64) String password) {
+    }
+
+<span class="fc" id="L34">    public record LoginResponse(String token, String tipo, long expiraEnSegundos, String email, String nombre, List&lt;String&gt; roles) {</span>
+    }
+
+<span class="fc" id="L37">    public record RegistroRequest(</span>
+            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = &quot;^[\\p{L} '.-]+$&quot;) String nombre,
+            @NotBlank @Email @Size(max = 100) String email,
+            @NotBlank @Size(min = 8, max = 64) @Pattern(regexp = &quot;^(?=.*[A-Za-z])(?=.*\\d).+$&quot;) String password) {
+    }
+
+<span class="fc" id="L43">    public record UsuarioDto(Long id, String nombre, String email, String rol) {</span>
+    }
+
+<span class="fc" id="L46">    public record EventoResumen(Long id, String nombre, String resumen, Categoria categoria, String juego,</span>
+                                Modalidad modalidad, LocalDate fecha, LocalTime hora, String ciudad,
+                                String afiche, int popularidad, boolean destacado) {
+
+        public static EventoResumen de(Evento e) {
+<span class="fc" id="L51">            return new EventoResumen(e.getId(), e.getNombre(), e.getResumen(), e.getCategoria(), e.getJuego(),</span>
+<span class="fc" id="L52">                    e.getModalidad(), e.getFecha(), e.getHora(), e.getCiudad(), e.getAfiche(),</span>
+<span class="fc" id="L53">                    e.getPopularidad(), e.isDestacado());</span>
+        }
+    }
+
+<span class="nc" id="L57">    public record ItemAgendaDto(LocalTime horaInicio, LocalTime horaFin, String actividad) {</span>
+    }
+
+<span class="fc" id="L60">    public record EventoDetalle(Long id, String nombre, String resumen, String descripcion, Categoria categoria,</span>
+                                String juego, Modalidad modalidad, LocalDate fecha, LocalTime hora, String ciudad,
+                                String direccion, String enlaceTransmision, String afiche, boolean destacado,
+                                List&lt;String&gt; organizadores, List&lt;String&gt; expositores, List&lt;String&gt; requisitos,
+                                Set&lt;Servicio&gt; servicios, List&lt;ItemAgendaDto&gt; agenda, ComunidadDto comunidad) {
+
+        public static EventoDetalle de(Evento e, ComunidadDto comunidad) {
+<span class="fc" id="L67">            return new EventoDetalle(e.getId(), e.getNombre(), e.getResumen(), e.getDescripcion(), e.getCategoria(),</span>
+<span class="fc" id="L68">                    e.getJuego(), e.getModalidad(), e.getFecha(), e.getHora(), e.getCiudad(), e.getDireccion(),</span>
+<span class="fc" id="L69">                    e.getEnlaceTransmision(), e.getAfiche(), e.isDestacado(), List.copyOf(e.getOrganizadores()),</span>
+<span class="fc" id="L70">                    List.copyOf(e.getExpositores()), List.copyOf(e.getRequisitos()), Set.copyOf(e.getServicios()),</span>
+<span class="fc" id="L71">                    e.getAgenda().stream()</span>
+<span class="pc" id="L72">                            .map(a -&gt; new ItemAgendaDto(a.getHoraInicio(), a.getHoraFin(), a.getActividad()))</span>
+<span class="fc" id="L73">                            .toList(),</span>
+                    comunidad);
+        }
+    }
+
+    // ---- Sumativa 2: publicar eventos, fotos y videos, compartir, comentar y valorar ----
+
+<span class="fc" id="L80">    public record EventoNuevoRequest(</span>
+            @NotBlank @Size(min = 5, max = 120) String nombre,
+            @NotBlank @Size(min = 10, max = 255) String resumen,
+            @NotBlank @Size(min = 20, max = 2000) String descripcion,
+            @NotNull Categoria categoria,
+            @NotBlank @Size(max = 60) String juego,
+            @NotNull Modalidad modalidad,
+            @NotNull @FutureOrPresent LocalDate fecha,
+            @NotNull LocalTime hora,
+            @NotBlank @Size(max = 60) @Pattern(regexp = &quot;^[\\p{L} .'-]+$&quot;) String ciudad,
+            @Size(max = 200) String direccion,
+            @Size(max = 200) @Pattern(regexp = &quot;^https://[^\\s&lt;&gt;\&quot;']+$&quot;) String enlaceTransmision) {
+    }
+
+<span class="fc" id="L94">    public record FotoDto(Long id, String descripcion) {</span>
+    }
+
+<span class="fc" id="L97">    public record VideoDto(String youtubeId, String titulo) {</span>
+    }
+
+<span class="fc" id="L100">    public record ComentarioDto(String autor, String texto, Instant creado) {</span>
+    }
+
+<span class="fc" id="L103">    public record ComunidadDto(String publicadoPor, boolean puedeAgregarMedios, List&lt;FotoDto&gt; fotos,</span>
+                               List&lt;VideoDto&gt; videos, double promedioEstrellas, long totalValoraciones,
+                               Integer miValoracion, List&lt;ComentarioDto&gt; comentarios, long vecesCompartido) {
+    }
+
+<span class="fc" id="L108">    public record VideoRequest(</span>
+            @NotBlank @Size(max = 200) String url,
+            @NotBlank @Size(min = 3, max = 120) String titulo) {
+    }
+
+<span class="fc" id="L113">    public record ComentarioRequest(@NotBlank @Size(min = 2, max = 500) String texto) {</span>
+    }
+
+<span class="fc" id="L116">    public record ValoracionRequest(@NotNull @Min(1) @Max(5) Integer estrellas) {</span>
+    }
+
+<span class="fc" id="L119">    public record CompartirRequest(@NotNull Compartido.Destino destino, @Size(max = 200) String mensaje) {</span>
+    }
+
+<span class="fc" id="L122">    public record CompartidoDto(Long eventoId, String evento, String autor, String mensaje, Instant creado) {</span>
+    }
+
+<span class="fc" id="L125">    public record InicioDto(List&lt;EventoResumen&gt; recientes, List&lt;EventoResumen&gt; populares, List&lt;EventoResumen&gt; destacados) {</span>
+    }
+
+<span class="fc" id="L128">    public record FiltrosDto(List&lt;Categoria&gt; categorias, List&lt;String&gt; juegos, List&lt;String&gt; ciudades, List&lt;Modalidad&gt; modalidades) {</span>
+    }
+
+<span class="nc" id="L131">    public record PerfilDto(</span>
+            @NotBlank @Pattern(regexp = &quot;^[A-Za-z0-9_]{3,20}$&quot;) String gamertag,
+            @NotBlank @Size(max = 20) String avatar,
+            @NotNull @Size(max = 10) List&lt;@NotBlank @Size(max = 60) String&gt; juegos,
+            boolean notificarCorreo,
+            boolean notificarNuevosEventos,
+            boolean notificarRecordatorios) {
+    }
+
+<span class="fc" id="L140">    public record ErrorDto(int status, String error, String mensaje) {</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

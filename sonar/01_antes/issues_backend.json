@@ -1,0 +1,169 @@
+{
+  "project": "eventos-gamer-api",
+  "exportedAt": "2026-11-22T20:39:17",
+  "total": 2,
+  "issues": [
+    {
+      "key": "ad300a21-7a14-4b06-a4e4-f4678e1e8e3a",
+      "rule": "java:S4502",
+      "severity": "CRITICAL",
+      "component": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "project": "eventos-gamer-api",
+      "line": 36,
+      "hash": "a6c4d18dbd47ffaf8188f3ce45188aa6",
+      "textRange": {
+        "startLine": 36,
+        "endLine": 36,
+        "startOffset": 35,
+        "endOffset": 42
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure disabling Spring Security's CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "spring",
+        "former-hotspot"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:36:01-03:00",
+      "updateDate": "2026-11-22T20:36:01-03:00",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "179aa1a2-3513-4ad3-b6b2-5720f41ee3e8",
+      "rule": "java:S8786",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-api:src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "project": "eventos-gamer-api",
+      "line": 48,
+      "hash": "c1410856e7e799042166ab3396984619",
+      "textRange": {
+        "startLine": 48,
+        "endLine": 48,
+        "startOffset": 20,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:36:01-03:00",
+      "updateDate": "2026-11-22T20:36:01-03:00",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "EFFICIENT",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "rules": [
+    {
+      "key": "java:S4502",
+      "name": "CSRF protections should not be disabled",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    },
+    {
+      "key": "java:S8786",
+      "name": "Regular expressions should not cause non-linear backtracking",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    }
+  ],
+  "components": [
+    {
+      "key": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "SecurityConfig.java",
+      "longName": "src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "path": "src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java"
+    },
+    {
+      "key": "eventos-gamer-api:src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "EventosGamerApiApplicationTests.java",
+      "longName": "src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "path": "src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java"
+    },
+    {
+      "key": "eventos-gamer-api",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "GamerZone Eventos - Backend API",
+      "longName": "GamerZone Eventos - Backend API"
+    }
+  ]
+}

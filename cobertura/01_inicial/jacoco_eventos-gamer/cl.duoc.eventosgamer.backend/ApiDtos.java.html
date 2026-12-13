@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiDtos.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.backend</a> &gt; <span class="el_source">ApiDtos.java</span></div><h1>ApiDtos.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.backend;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.Set;
+
+import cl.duoc.eventosgamer.model.Categoria;
+import cl.duoc.eventosgamer.model.Destino;
+import cl.duoc.eventosgamer.model.Modalidad;
+import cl.duoc.eventosgamer.model.Servicio;
+
+// Contratos JSON de la API backend (eventos-gamer-api).
+public final class ApiDtos {
+
+    private ApiDtos() {
+    }
+
+<span class="fc" id="L20">    public record LoginRequest(String email, String password) {</span>
+    }
+
+<span class="fc" id="L23">    public record LoginResponse(String token, String tipo, long expiraEnSegundos, String email, String nombre, List&lt;String&gt; roles) {</span>
+    }
+
+<span class="fc" id="L26">    public record RegistroRequest(String nombre, String email, String password) {</span>
+    }
+
+<span class="fc" id="L29">    public record UsuarioDto(Long id, String nombre, String email, String rol) {</span>
+    }
+
+<span class="fc" id="L32">    public record EventoResumen(Long id, String nombre, String resumen, Categoria categoria, String juego,</span>
+                                Modalidad modalidad, LocalDate fecha, LocalTime hora, String ciudad,
+                                String afiche, int popularidad, boolean destacado) {
+    }
+
+<span class="nc" id="L37">    public record ItemAgenda(LocalTime horaInicio, LocalTime horaFin, String actividad) {</span>
+    }
+
+<span class="fc" id="L40">    public record EventoDetalle(Long id, String nombre, String resumen, String descripcion, Categoria categoria,</span>
+                                String juego, Modalidad modalidad, LocalDate fecha, LocalTime hora, String ciudad,
+                                String direccion, String enlaceTransmision, String afiche, boolean destacado,
+                                List&lt;String&gt; organizadores, List&lt;String&gt; expositores, List&lt;String&gt; requisitos,
+                                Set&lt;Servicio&gt; servicios, List&lt;ItemAgenda&gt; agenda, Comunidad comunidad) {
+    }
+
+    // ---- Sumativa 2: publicar eventos, fotos y videos, compartir, comentar y valorar ----
+
+<span class="fc" id="L49">    public record EventoNuevo(String nombre, String resumen, String descripcion, Categoria categoria, String juego,</span>
+                              Modalidad modalidad, LocalDate fecha, LocalTime hora, String ciudad,
+                              String direccion, String enlaceTransmision) {
+    }
+
+<span class="fc" id="L54">    public record Foto(Long id, String descripcion) {</span>
+    }
+
+<span class="fc" id="L57">    public record Video(String youtubeId, String titulo) {</span>
+    }
+
+<span class="fc" id="L60">    public record Comentario(String autor, String texto, Instant creado) {</span>
+
+        public java.time.LocalDateTime creadoLocal() {
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">            return creado == null ? null : java.time.LocalDateTime.ofInstant(creado, java.time.ZoneId.of(&quot;America/Santiago&quot;));</span>
+        }
+    }
+
+<span class="fc" id="L67">    public record Comunidad(String publicadoPor, boolean puedeAgregarMedios, List&lt;Foto&gt; fotos, List&lt;Video&gt; videos,</span>
+                            double promedioEstrellas, long totalValoraciones, Integer miValoracion,
+                            List&lt;Comentario&gt; comentarios, long vecesCompartido) {
+    }
+
+<span class="fc" id="L72">    public record VideoRequest(String url, String titulo) {</span>
+    }
+
+<span class="fc" id="L75">    public record ComentarioRequest(String texto) {</span>
+    }
+
+<span class="fc" id="L78">    public record ValoracionRequest(int estrellas) {</span>
+    }
+
+<span class="fc" id="L81">    public record CompartirRequest(Destino destino, String mensaje) {</span>
+    }
+
+<span class="fc" id="L84">    public record Compartido(Long eventoId, String evento, String autor, String mensaje, Instant creado) {</span>
+    }
+
+<span class="fc" id="L87">    public record Inicio(List&lt;EventoResumen&gt; recientes, List&lt;EventoResumen&gt; populares, List&lt;EventoResumen&gt; destacados) {</span>
+    }
+
+<span class="fc" id="L90">    public record Filtros(List&lt;Categoria&gt; categorias, List&lt;String&gt; juegos, List&lt;String&gt; ciudades, List&lt;Modalidad&gt; modalidades) {</span>
+    }
+
+<span class="fc" id="L93">    public record PerfilDto(String gamertag, String avatar, List&lt;String&gt; juegos, boolean notificarCorreo,</span>
+                            boolean notificarNuevosEventos, boolean notificarRecordatorios) {
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnlaceYoutube.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">EnlaceYoutube.java</span></div><h1>EnlaceYoutube.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.Optional;
+import java.util.Set;
+
+// Extrae el identificador de un video de YouTube a partir de una URL.
+// Solo se aceptan https y dominios de YouTube (lista blanca): así no se puede guardar un enlace a un sitio
+// malicioso ni un esquema peligroso como javascript:. El sistema guarda solo el id de 11 caracteres.
+final class EnlaceYoutube {
+
+<span class="fc" id="L13">    private static final Set&lt;String&gt; HOSTS = Set.of(&quot;youtube.com&quot;, &quot;www.youtube.com&quot;, &quot;m.youtube.com&quot;);</span>
+    private static final String HOST_CORTO = &quot;youtu.be&quot;;
+
+    private EnlaceYoutube() {
+    }
+
+    static Optional&lt;String&gt; extraerId(String url) {
+        URI uri;
+        try {
+<span class="fc" id="L22">            uri = new URI(url.strip());</span>
+<span class="fc" id="L23">        } catch (URISyntaxException e) {</span>
+<span class="fc" id="L24">            return Optional.empty();</span>
+<span class="fc" id="L25">        }</span>
+<span class="pc bpc" id="L26" title="1 of 6 branches missed.">        if (!&quot;https&quot;.equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null) {</span>
+<span class="fc" id="L27">            return Optional.empty();</span>
+        }
+<span class="fc" id="L29">        String host = uri.getHost().toLowerCase(java.util.Locale.ROOT);</span>
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">        String ruta = uri.getPath() == null ? &quot;&quot; : uri.getPath();</span>
+<span class="fc" id="L31">        String id = null;</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (HOST_CORTO.equals(host)) {</span>
+<span class="pc bpc" id="L33" title="1 of 2 branches missed.">            id = ruta.startsWith(&quot;/&quot;) ? ruta.substring(1) : ruta;</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        } else if (HOSTS.contains(host)) {</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">            if (&quot;/watch&quot;.equals(ruta)) {</span>
+<span class="fc" id="L36">                id = parametro(uri.getRawQuery(), &quot;v&quot;);</span>
+<span class="pc bpc" id="L37" title="1 of 6 branches missed.">            } else if (ruta.startsWith(&quot;/shorts/&quot;) || ruta.startsWith(&quot;/embed/&quot;) || ruta.startsWith(&quot;/live/&quot;)) {</span>
+<span class="fc" id="L38">                id = ruta.substring(ruta.indexOf('/', 1) + 1);</span>
+            }
+        }
+<span class="fc" id="L41">        return Optional.ofNullable(id).filter(EnlaceYoutube::idValido);</span>
+    }
+
+    static boolean idValido(String id) {
+<span class="pc bpc" id="L45" title="1 of 4 branches missed.">        if (id == null || id.length() != 11) {</span>
+<span class="fc" id="L46">            return false;</span>
+        }
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        for (char c : id.toCharArray()) {</span>
+<span class="pc bpc" id="L49" title="7 of 16 branches missed.">            boolean permitido = (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') || (c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= '0' &amp;&amp; c &lt;= '9') || c == '_' || c == '-';</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">            if (!permitido) {</span>
+<span class="nc" id="L51">                return false;</span>
+            }
+        }
+<span class="fc" id="L54">        return true;</span>
+    }
+
+    private static String parametro(String query, String nombre) {
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        if (query == null) {</span>
+<span class="nc" id="L59">            return null;</span>
+        }
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        for (String par : query.split(&quot;&amp;&quot;)) {</span>
+<span class="fc" id="L62">            int igual = par.indexOf('=');</span>
+<span class="pc bpc" id="L63" title="1 of 4 branches missed.">            if (igual &gt; 0 &amp;&amp; par.substring(0, igual).equals(nombre)) {</span>
+<span class="fc" id="L64">                return par.substring(igual + 1);</span>
+            }
+        }
+<span class="fc" id="L67">        return null;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

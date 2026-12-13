@@ -1,0 +1,23 @@
+### Contraseñas almacenadas como hash BCrypt con sal única por usuario (nunca texto plano)
+id	email	rol	hash_bcrypt_inicio
+1	admin@eventosgamer.cl	ADMIN	$2a$10$4d.JF328RdpOXCuz5G2qre
+2	gamer1@eventosgamer.cl	USER	$2a$10$rLk4X3YLb8KN99SD2V2eAO
+3	gamer2@eventosgamer.cl	USER	$2a$10$lILRj9sJmFwovuoOc2kdhO
+4	valentina@correo.cl	USER	$2a$10$Z2ZzfYQepQ9bSvuK1sLMp.
+5	bloqueo@correo.cl	USER	$2a$10$iAbNqW/CPzyk9Dh26ZrI4e
+
+### Privilegios del usuario de la aplicación (mínimos, sin DDL)
+Grants for app_eventos@%
+GRANT USAGE ON *.* TO `app_eventos`@`%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `eventos_gamer`.* TO `app_eventos`@`%`
+
+### Tablas del esquema
+Tables_in_eventos_gamer
+agenda_item
+evento
+evento_expositor
+evento_organizador
+evento_requisito
+evento_servicio
+perfil
+usuario

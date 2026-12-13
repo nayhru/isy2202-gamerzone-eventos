@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Perfil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.model</a> &gt; <span class="el_source">Perfil.java</span></div><h1>Perfil.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.model;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = &quot;perfil&quot;)
+public class Perfil {
+
+    // Un perfil por usuario: la llave es el id del usuario dueño.
+    @Id
+    @Column(name = &quot;usuario_id&quot;)
+    private Long usuarioId;
+
+    @Column(nullable = false, unique = true, length = 20)
+    private String gamertag;
+
+    @Column(nullable = false, length = 20)
+    private String avatar;
+
+    // Juegos separados por ';' (valores validados contra una lista blanca).
+    @Column(nullable = false, length = 500)
+    private String juegos;
+
+    @Column(name = &quot;notificar_correo&quot;, nullable = false)
+    private boolean notificarCorreo;
+
+    @Column(name = &quot;notificar_nuevos_eventos&quot;, nullable = false)
+    private boolean notificarNuevosEventos;
+
+    @Column(name = &quot;notificar_recordatorios&quot;, nullable = false)
+    private boolean notificarRecordatorios;
+
+<span class="nc" id="L40">    protected Perfil() {</span>
+<span class="nc" id="L41">    }</span>
+
+<span class="nc" id="L43">    public Perfil(Long usuarioId) {</span>
+<span class="nc" id="L44">        this.usuarioId = usuarioId;</span>
+<span class="nc" id="L45">    }</span>
+
+    public Long getUsuarioId() {
+<span class="nc" id="L48">        return usuarioId;</span>
+    }
+
+    public String getGamertag() {
+<span class="nc" id="L52">        return gamertag;</span>
+    }
+
+    public void setGamertag(String gamertag) {
+<span class="nc" id="L56">        this.gamertag = gamertag;</span>
+<span class="nc" id="L57">    }</span>
+
+    public String getAvatar() {
+<span class="nc" id="L60">        return avatar;</span>
+    }
+
+    public void setAvatar(String avatar) {
+<span class="nc" id="L64">        this.avatar = avatar;</span>
+<span class="nc" id="L65">    }</span>
+
+    public List&lt;String&gt; getJuegos() {
+<span class="nc bnc" id="L68" title="All 4 branches missed.">        return juegos == null || juegos.isBlank() ? new ArrayList&lt;&gt;() : new ArrayList&lt;&gt;(Arrays.asList(juegos.split(&quot;;&quot;)));</span>
+    }
+
+    public void setJuegos(List&lt;String&gt; juegos) {
+<span class="nc" id="L72">        this.juegos = String.join(&quot;;&quot;, juegos);</span>
+<span class="nc" id="L73">    }</span>
+
+    public boolean isNotificarCorreo() {
+<span class="nc" id="L76">        return notificarCorreo;</span>
+    }
+
+    public void setNotificarCorreo(boolean notificarCorreo) {
+<span class="nc" id="L80">        this.notificarCorreo = notificarCorreo;</span>
+<span class="nc" id="L81">    }</span>
+
+    public boolean isNotificarNuevosEventos() {
+<span class="nc" id="L84">        return notificarNuevosEventos;</span>
+    }
+
+    public void setNotificarNuevosEventos(boolean notificarNuevosEventos) {
+<span class="nc" id="L88">        this.notificarNuevosEventos = notificarNuevosEventos;</span>
+<span class="nc" id="L89">    }</span>
+
+    public boolean isNotificarRecordatorios() {
+<span class="nc" id="L92">        return notificarRecordatorios;</span>
+    }
+
+    public void setNotificarRecordatorios(boolean notificarRecordatorios) {
+<span class="nc" id="L96">        this.notificarRecordatorios = notificarRecordatorios;</span>
+<span class="nc" id="L97">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

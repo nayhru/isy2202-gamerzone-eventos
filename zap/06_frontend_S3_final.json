@@ -1,0 +1,627 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Mon, 9 Nov 2026 19:47:33",
+	"created": "2026-11-09T19:47:33.944398675Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "12"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://frontend:8443",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "65"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "9"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "https://frontend:8443",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "24"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "4"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "34"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "91"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "23"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://frontend:8443",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "4"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "https://frontend:8443",
+			"@host": "frontend",
+			"@port": "8443",
+			"@ssl": "true",
+			"alerts": [ 
+				{
+					"pluginid": "40038",
+					"alertRef": "40038",
+					"alert": "Bypassing 403",
+					"name": "Bypassing 403",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Bypassing 403 endpoints may be possible, the scan rule sent a payload that caused the response to be accessible (status code 200).</p>",
+					"instances":[ 
+						{
+							"id": "253",
+							"uri": "https://frontend:8443/login%20/",
+							"nodeName": "https:\/\/frontend:8443\/login \/",
+							"method": "GET",
+							"param": "",
+							"attack": "/login%20/",
+							"evidence": "",
+							"otherinfo": "https://frontend:8443/login"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "<p>https://frontend:8443/login</p>",
+					"reference": "<p>https://www.acunetix.com/blog/articles/a-fresh-look-on-reverse-proxy-related-attacks/</p><p>https://i.blackhat.com/us-18/Wed-August-8/us-18-Orange-Tsai-Breaking-Parser-Logic-Take-Your-Path-Normalization-Off-And-Pop-0days-Out-2.pdf</p><p>https://seclists.org/fulldisclosure/2011/Oct/273</p>",
+					"cweid": "348",
+					"wascid": "0",
+					"sourceid": "6819"
+				},
+				{
+					"pluginid": "40025",
+					"alertRef": "40025-2",
+					"alert": "Proxy Disclosure",
+					"name": "Proxy Disclosure",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>1 proxy server(s) were detected or fingerprinted. This information helps a potential attacker to determine</p><p>- A list of targets for an attack against the application.</p><p> - Potential vulnerabilities on the proxy servers that service the application.</p><p> - The presence or absence of any proxy-based components that might cause attacks against the application to be detected, prevented, or mitigated.</p>",
+					"instances":[ 
+						{
+							"id": "232",
+							"uri": "https://frontend:8443",
+							"nodeName": "https:\/\/frontend:8443",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- Unknown\nThe following web/application server has been identified:\n- Unknown\n"
+						},
+						{
+							"id": "231",
+							"uri": "https://frontend:8443/css",
+							"nodeName": "https:\/\/frontend:8443\/css",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- Unknown\nThe following web/application server has been identified:\n- Unknown\n"
+						},
+						{
+							"id": "233",
+							"uri": "https://frontend:8443/eventos",
+							"nodeName": "https:\/\/frontend:8443\/eventos",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- Unknown\nThe following web/application server has been identified:\n- Unknown\n"
+						},
+						{
+							"id": "234",
+							"uri": "https://frontend:8443/eventos/1",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/1",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- Unknown\nThe following web/application server has been identified:\n- Unknown\n"
+						},
+						{
+							"id": "230",
+							"uri": "https://frontend:8443/eventos/4",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/4",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- Unknown\nThe following web/application server has been identified:\n- Unknown\n"
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Disable the 'TRACE' method on the proxy servers, as well as the origin web/application server.</p><p>Disable the 'OPTIONS' method on the proxy servers, as well as the origin web/application server, if it is not required for other purposes, such as 'CORS' (Cross Origin Resource Sharing).</p><p>Configure the web and application servers with custom error pages, to prevent 'fingerprintable' product-specific error pages being leaked to the user in the event of HTTP errors, such as 'TRACK' requests for non-existent pages.</p><p>Configure all proxies, application servers, and web servers to prevent disclosure of the technology and version information in the 'Server' and 'X-Powered-By' HTTP response headers.</p><p></p>",
+					"otherinfo": "<p>Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:</p><p>- Unknown</p><p>The following web/application server has been identified:</p><p>- Unknown</p><p></p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7231#section-5.1.2</p>",
+					"cweid": "204",
+					"wascid": "45",
+					"sourceid": "6639"
+				},
+				{
+					"pluginid": "90027",
+					"alertRef": "90027",
+					"alert": "Cookie Slack Detector",
+					"name": "Cookie Slack Detector",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>Repeated GET requests: drop a different cookie each time, followed by normal request with all cookies to stabilize session, compare responses against original baseline GET. This can reveal areas where cookie based authentication/attributes are not actually enforced.</p>",
+					"instances":[ 
+						{
+							"id": "258",
+							"uri": "https://frontend:8443/css",
+							"nodeName": "https:\/\/frontend:8443\/css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "NOTE: Because of its name this cookie may be important, but dropping it appears to have no effect: [JSESSIONID]\nCookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: JSESSIONID\n"
+						},
+						{
+							"id": "255",
+							"uri": "https://frontend:8443/css/styles.css",
+							"nodeName": "https:\/\/frontend:8443\/css\/styles.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "NOTE: Because of its name this cookie may be important, but dropping it appears to have no effect: [JSESSIONID]\nCookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: JSESSIONID\n"
+						},
+						{
+							"id": "254",
+							"uri": "https://frontend:8443/eventos/1",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "NOTE: Because of its name this cookie may be important, but dropping it appears to have no effect: [JSESSIONID]\nCookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: JSESSIONID\n"
+						},
+						{
+							"id": "257",
+							"uri": "https://frontend:8443/eventos/10",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "NOTE: Because of its name this cookie may be important, but dropping it appears to have no effect: [JSESSIONID]\nCookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: JSESSIONID\n"
+						},
+						{
+							"id": "256",
+							"uri": "https://frontend:8443/eventos/3",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/3",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "NOTE: Because of its name this cookie may be important, but dropping it appears to have no effect: [JSESSIONID]\nCookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: JSESSIONID\n"
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "<p>NOTE: Because of its name this cookie may be important, but dropping it appears to have no effect: [JSESSIONID]</p><p>Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.</p><p>These cookies affected the response: </p><p>These cookies did NOT affect the response: JSESSIONID</p><p></p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/205.html</p>",
+					"cweid": "205",
+					"wascid": "45",
+					"sourceid": "7061"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "16",
+							"uri": "https://frontend:8443/login",
+							"nodeName": "https:\/\/frontend:8443\/login ()(_csrf,password,username)",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=foo-bar@example.com\npasswordParam=password\nreferer=https://frontend:8443/login\ncsrfToken=_csrf"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=username</p><p>userValue=foo-bar@example.com</p><p>passwordParam=password</p><p>referer=https://frontend:8443/login</p><p>csrfToken=_csrf</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "35"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "https://frontend:8443/",
+							"nodeName": "https:\/\/frontend:8443\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "https://frontend:8443/home",
+							"nodeName": "https:\/\/frontend:8443\/home",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "https://frontend:8443/login",
+							"nodeName": "https:\/\/frontend:8443\/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "https://frontend:8443/robots.txt",
+							"nodeName": "https:\/\/frontend:8443\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "https://frontend:8443/sitemap.xml",
+							"nodeName": "https:\/\/frontend:8443\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "9",
+							"uri": "https://frontend:8443",
+							"nodeName": "https:\/\/frontend:8443",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "0",
+							"uri": "https://frontend:8443/",
+							"nodeName": "https:\/\/frontend:8443\/",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "4",
+							"uri": "https://frontend:8443/sitemap.xml",
+							"nodeName": "https:\/\/frontend:8443\/sitemap.xml",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "2",
+							"uri": "https://frontend:8443/sitemap.xml",
+							"nodeName": "https:\/\/frontend:8443\/sitemap.xml",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:JSESSIONID</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "15"
+				},
+				{
+					"pluginid": "10104",
+					"alertRef": "10104",
+					"alert": "User Agent Fuzzer",
+					"name": "User Agent Fuzzer",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>",
+					"instances":[ 
+						{
+							"id": "27",
+							"uri": "https://frontend:8443/css",
+							"nodeName": "https:\/\/frontend:8443\/css",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "https://frontend:8443/eventos/1",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/1",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "https://frontend:8443/eventos/4",
+							"nodeName": "https:\/\/frontend:8443\/eventos\/4",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "https://frontend:8443/login",
+							"nodeName": "https:\/\/frontend:8443\/login ()(_csrf,password,username)",
+							"method": "POST",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "https://frontend:8443/registro",
+							"nodeName": "https:\/\/frontend:8443\/registro ()(_csrf,confirmarPassword,correo,nombre,password)",
+							"method": "POST",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/</p>",
+					"cweid": "0",
+					"wascid": "0",
+					"sourceid": "4819"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "21",
+							"uri": "https://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre",
+							"nodeName": "https:\/\/frontend:8443\/eventos (categoria,ciudad,desde,juego,modalidad,nombre)",
+							"method": "GET",
+							"param": "categoria",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ncategoria=ESPORTS\n\nThe user-controlled value was:\nesports"
+						},
+						{
+							"id": "23",
+							"uri": "https://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre",
+							"nodeName": "https:\/\/frontend:8443\/eventos (categoria,ciudad,desde,juego,modalidad,nombre)",
+							"method": "GET",
+							"param": "ciudad",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nciudad=Antofagasta\n\nThe user-controlled value was:\nantofagasta"
+						},
+						{
+							"id": "24",
+							"uri": "https://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre",
+							"nodeName": "https:\/\/frontend:8443\/eventos (categoria,ciudad,desde,juego,modalidad,nombre)",
+							"method": "GET",
+							"param": "desde",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\ndesde=2026-11-09\n\nThe user-controlled value was:\n2026-11-09"
+						},
+						{
+							"id": "22",
+							"uri": "https://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre",
+							"nodeName": "https:\/\/frontend:8443\/eventos (categoria,ciudad,desde,juego,modalidad,nombre)",
+							"method": "GET",
+							"param": "juego",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\njuego=Counter-Strike 2\n\nThe user-controlled value was:\ncounter-strike 2"
+						},
+						{
+							"id": "25",
+							"uri": "https://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre",
+							"nodeName": "https:\/\/frontend:8443\/eventos (categoria,ciudad,desde,juego,modalidad,nombre)",
+							"method": "GET",
+							"param": "modalidad",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nmodalidad=PRESENCIAL\n\nThe user-controlled value was:\npresencial"
+						},
+						{
+							"id": "17",
+							"uri": "https://frontend:8443/registro",
+							"nodeName": "https:\/\/frontend:8443\/registro ()(_csrf,confirmarPassword,correo,nombre,password)",
+							"method": "POST",
+							"param": "confirmarPassword",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/registro\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nconfirmarPassword=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "20",
+							"uri": "https://frontend:8443/registro",
+							"nodeName": "https:\/\/frontend:8443\/registro ()(_csrf,confirmarPassword,correo,nombre,password)",
+							"method": "POST",
+							"param": "correo",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/registro\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\ncorreo=foo-bar@example.com\n\nThe user-controlled value was:\nfoo-bar@example.com"
+						},
+						{
+							"id": "18",
+							"uri": "https://frontend:8443/registro",
+							"nodeName": "https:\/\/frontend:8443\/registro ()(_csrf,confirmarPassword,correo,nombre,password)",
+							"method": "POST",
+							"param": "nombre",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/registro\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nnombre=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "19",
+							"uri": "https://frontend:8443/registro",
+							"nodeName": "https:\/\/frontend:8443\/registro ()(_csrf,confirmarPassword,correo,nombre,password)",
+							"method": "POST",
+							"param": "password",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://frontend:8443/registro\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword=ZAP\n\nThe user-controlled value was:\nzap"
+						}
+					],
+					"count": "9",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>https://frontend:8443/eventos?categoria=ESPORTS&ciudad=Antofagasta&desde=2026-11-09&juego=Counter-Strike+2&modalidad=PRESENCIAL&nombre</p><p></p><p>appears to include user input in:</p><p>a(n) [option] tag [value] attribute</p><p></p><p>The user input found was:</p><p>categoria=ESPORTS</p><p></p><p>The user-controlled value was:</p><p>esports</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "48"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

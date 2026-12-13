@@ -1,0 +1,35 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "GamerZone Eventos API", "version": "1.0.0" },
+  "servers": [ { "url": "https://host.docker.internal:8444" } ],
+  "components": {
+    "securitySchemes": { "bearer": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" } },
+    "schemas": {
+      "Login": { "type": "object", "properties": { "email": { "type": "string", "example": "gamer1@eventosgamer.cl" }, "password": { "type": "string", "example": "Gamer2026" } } },
+      "Registro": { "type": "object", "properties": { "nombre": { "type": "string", "example": "Prueba Zap" }, "email": { "type": "string", "example": "zap@correo.cl" }, "password": { "type": "string", "example": "Clave2026" } } },
+      "Perfil": { "type": "object", "properties": { "gamertag": { "type": "string", "example": "ZapTester" }, "avatar": { "type": "string", "example": "robot" }, "juegos": { "type": "array", "items": { "type": "string" }, "example": ["Valorant"] }, "notificarCorreo": { "type": "boolean" }, "notificarNuevosEventos": { "type": "boolean" }, "notificarRecordatorios": { "type": "boolean" } } }
+    }
+  },
+  "paths": {
+    "/api/auth/login": { "post": { "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Login" } } } }, "responses": { "200": { "description": "JWT" } } } },
+    "/api/auth/registro": { "post": { "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Registro" } } } }, "responses": { "201": { "description": "Creado" } } } },
+    "/api/eventos/inicio": { "get": { "responses": { "200": { "description": "Inicio" } } } },
+    "/api/eventos/filtros": { "get": { "responses": { "200": { "description": "Filtros" } } } },
+    "/api/eventos": { "get": {
+      "parameters": [
+        { "name": "nombre", "in": "query", "schema": { "type": "string", "example": "Valorant" } },
+        { "name": "categoria", "in": "query", "schema": { "type": "string", "example": "ESPORTS" } },
+        { "name": "juego", "in": "query", "schema": { "type": "string", "example": "Valorant" } },
+        { "name": "ciudad", "in": "query", "schema": { "type": "string", "example": "Santiago" } },
+        { "name": "modalidad", "in": "query", "schema": { "type": "string", "example": "PRESENCIAL" } },
+        { "name": "desde", "in": "query", "schema": { "type": "string", "example": "2026-11-01" } }
+      ],
+      "responses": { "200": { "description": "Resultados" } } } },
+    "/api/eventos/{id}": { "get": { "security": [ { "bearer": [] } ], "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "example": 1 } } ], "responses": { "200": { "description": "Detalle" } } } },
+    "/api/perfil": {
+      "get": { "security": [ { "bearer": [] } ], "responses": { "200": { "description": "Perfil" } } },
+      "put": { "security": [ { "bearer": [] } ], "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Perfil" } } } }, "responses": { "200": { "description": "Guardado" } } }
+    },
+    "/api/admin/usuarios": { "get": { "security": [ { "bearer": [] } ], "responses": { "200": { "description": "Usuarios" } } } }
+  }
+}

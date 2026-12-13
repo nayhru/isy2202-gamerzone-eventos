@@ -1,0 +1,240 @@
+# Ejecutado: 2026-11-22 21:02:59  carpeta: D:\Seguridad y calidad de software\eventos-gamer
+# Comando: .\mvnw.cmd -B clean org.jacoco:jacoco-maven-plugin:0.8.16:prepare-agent verify org.jacoco:jacoco-maven-plugin:0.8.16:report org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<TOKEN> -Dsonar.projectKey=eventos-gamer-frontend "-Dsonar.projectName=GamerZone Eventos - Frontend" -Dsonar.sources=src/main/java,src/main/resources,pom.xml,Dockerfile -Dsonar.qualitygate.wait=false
+[INFO] Scanning for projects...
+[INFO] Loaded 24571 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< cl.duoc:eventos-gamer >------------------------
+[INFO] Building eventos-gamer 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ eventos-gamer ---
+[INFO] Deleting D:\Seguridad y calidad de software\eventos-gamer\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ eventos-gamer ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ eventos-gamer ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 16 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ eventos-gamer ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer/src/main/java/cl/duoc/eventosgamer/controller/GlobalModelAdvice.java: D:\Seguridad y calidad de software\eventos-gamer\src\main\java\cl\duoc\eventosgamer\controller\GlobalModelAdvice.java uses or overrides a deprecated API.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer/src/main/java/cl/duoc/eventosgamer/controller/GlobalModelAdvice.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ eventos-gamer ---
+[INFO] skip non existing resourceDirectory D:\Seguridad y calidad de software\eventos-gamer\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ eventos-gamer ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ eventos-gamer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cl.duoc.eventosgamer.EventosGamerApplicationTests
+21:03:17.805 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.EventosGamerApplicationTests]: EventosGamerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:03:18.081 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.EventosGamerApplicationTests
+21:03:18.302 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.EventosGamerApplicationTests]: EventosGamerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:03:18.308 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.EventosGamerApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-11-22T21:03:19.128-03:00  INFO 4728 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplicationTests       : Starting EventosGamerApplicationTests using Java 21.0.8 with PID 4728 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer)
+2026-11-22T21:03:19.131-03:00  INFO 4728 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplicationTests       : No active profile set, falling back to 1 default profile: "default"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-22T21:03:25.516-03:00  INFO 4728 --- [eventos-gamer] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name backendAuthenticationProvider
+2026-11-22T21:03:26.711-03:00  INFO 4728 --- [eventos-gamer] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:03:26.712-03:00  INFO 4728 --- [eventos-gamer] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:03:26.715-03:00  INFO 4728 --- [eventos-gamer] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-11-22T21:03:26.895-03:00  INFO 4728 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplicationTests       : Started EventosGamerApplicationTests in 8.438 seconds (process running for 11.032)
+2026-11-22T21:03:29.158-03:00  WARN 4728 --- [eventos-gamer] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'destino': Failed to convert value of type 'java.lang.String' to required type 'cl.duoc.eventosgamer.model.Destino'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam cl.duoc.eventosgamer.model.Destino] for value [https://sitio-malicioso.example]]
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.72 s -- in cl.duoc.eventosgamer.EventosGamerApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ eventos-gamer ---
+[INFO] Building jar: D:\Seguridad y calidad de software\eventos-gamer\target\eventos-gamer-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ eventos-gamer ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact D:\Seguridad y calidad de software\eventos-gamer\target\eventos-gamer-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\Seguridad y calidad de software\eventos-gamer\target\eventos-gamer-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ eventos-gamer ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer' with 47 classes
+[INFO] 
+[INFO] -----------------------< cl.duoc:eventos-gamer >------------------------
+[INFO] Building eventos-gamer 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ eventos-gamer ---
+[INFO] Java 21.0.8 Oracle Corporation (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] Communicating with SonarQube Community Build 26.11.0.134175
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13 Eclipse Adoptium (64-bit)
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=173ms
+[INFO] Server id: 147B411E-AaIFl6KJX-eK26h8tN_5
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=109ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=16ms
+[INFO] Load project settings for component key: 'eventos-gamer-frontend'
+[INFO] Load project settings for component key: 'eventos-gamer-frontend' (done) | time=25ms
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=40ms
+[INFO] Project key: eventos-gamer-frontend
+[INFO] Base dir: D:\Seguridad y calidad de software\eventos-gamer
+[INFO] Working dir: D:\Seguridad y calidad de software\eventos-gamer\target\sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=61ms
+[WARNING] SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=297ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (3.4 kB) | time=51ms
+[INFO] Preprocessing files...
+[INFO] 5 languages detected in 43 preprocessed files (done) | time=84ms
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=26ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=217ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 43 files indexed (done) | time=19ms
+[INFO] Quality profile for css: Sonar way core
+[INFO] Quality profile for docker: Sonar way core
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for web: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module GamerZone Eventos - Frontend
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=107ms
+[INFO] Reflections took 85 ms to scan 1 urls, producing 30 keys and 313 values
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 23 Main java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 23 files.
+[INFO] Using ECJ batch to parse 1 Test java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 1 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=4246ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=4ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [D:\Seguridad y calidad de software\eventos-gamer\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=377ms
+[INFO] Sensor HTML [web]
+[INFO] Sensor HTML [web] (done) | time=344ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=217ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=88ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=4ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor Java Config Sensor [iac] (done) | time=128ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=134ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 6
+[INFO] Using 6 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[WARNING] Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO] Starting the text and secrets analysis
+[INFO] 37 source files to be analyzed for the text and secrets analysis
+[INFO] 37/37 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=2094ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[INFO] Detected os: Windows 11 arch: amd64 alpine: false. Platform: WIN_X64
+[INFO] Deploy location C:\Users\Mari\.sonar\js\node-runtime, tagetRuntime: C:\Users\Mari\.sonar\js\node-runtime\node.exe,  version: C:\Users\Mari\.sonar\js\node-runtime\version.txt
+[INFO] Using embedded Node.js runtime.
+[INFO] Using Node.js executable: 'C:\Users\Mari\.sonar\js\node-runtime\node.exe'.
+[INFO] Memory configuration: OS (32709 MB), Node.js (4288 MB).
+[INFO] gRPC analyze-project server listening on 127.0.0.1:61564
+[INFO] Plugin version: [14.3.0.46350]
+[INFO] Found 0 tsconfig.json file(s): []
+[INFO] 11 source files to be analyzed
+[INFO] 11/11 source files have been analyzed
+[INFO] Hit the cache for 0 out of 10
+[INFO] Miss the cache for 10 out of 10: ANALYSIS_MODE_INELIGIBLE [10/10]
+[INFO] Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=17969ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=2ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=20ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=2ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=45ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=2ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+[INFO] CPD Executor 9 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 25 files
+[INFO] CPD Executor CPD calculation finished (done) | time=19ms
+[INFO] Analysis report generated in 132ms, dir size=401.5 kB
+[INFO] Analysis report compressed in 3743ms, zip size=139.5 kB
+[INFO] Analysis report uploaded in 57ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=eventos-gamer-frontend
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9000/api/ce/task?id=3372beec-34f1-43f6-bdb8-6efadbfa495e
+[INFO] Analysis total time: 37.346 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:06 min
+[INFO] Finished at: 2026-11-22T21:04:13-03:00
+[INFO] ------------------------------------------------------------------------
+# Codigo de salida: 0

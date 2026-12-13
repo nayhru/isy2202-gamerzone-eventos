@@ -1,0 +1,276 @@
+# Ejecutado: 2026-11-22 21:01:50  carpeta: D:\Seguridad y calidad de software\eventos-gamer-api
+# Comando: .\mvnw.cmd -B clean org.jacoco:jacoco-maven-plugin:0.8.16:prepare-agent verify org.jacoco:jacoco-maven-plugin:0.8.16:report org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<TOKEN> -Dsonar.projectKey=eventos-gamer-api "-Dsonar.projectName=GamerZone Eventos - Backend API" -Dsonar.sources=src/main/java,src/main/resources,pom.xml,Dockerfile,db -Dsonar.qualitygate.wait=false
+[INFO] Scanning for projects...
+[INFO] Loaded 24571 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< cl.duoc:eventos-gamer-api >----------------------
+[INFO] Building eventos-gamer-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ eventos-gamer-api ---
+[INFO] Deleting D:\Seguridad y calidad de software\eventos-gamer-api\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ eventos-gamer-api ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer-api\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ eventos-gamer-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ eventos-gamer-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java: Some input files use or override a deprecated API.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ eventos-gamer-api ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ eventos-gamer-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ eventos-gamer-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+21:02:09.296 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:02:09.590 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+21:02:09.821 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:02:09.827 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-11-22T21:02:10.914-03:00  INFO 20608 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Starting EventosGamerApiApplicationTests using Java 21.0.8 with PID 20608 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer-api)
+2026-11-22T21:02:10.919-03:00  INFO 20608 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-11-22T21:02:13.046-03:00  INFO 20608 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T21:02:13.177-03:00  INFO 20608 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 114 ms. Found 8 JPA repository interfaces.
+2026-11-22T21:02:14.272-03:00  INFO 20608 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-22T21:02:14.369-03:00  INFO 20608 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-11-22T21:02:15.412-03:00  INFO 20608 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T21:02:15.528-03:00  INFO 20608 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-22T21:02:16.053-03:00  INFO 20608 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:pruebas user=SA
+2026-11-22T21:02:16.056-03:00  INFO 20608 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-22T21:02:16.202-03:00  INFO 20608 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pruebas]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: PRUEBAS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-22T21:02:19.082-03:00  INFO 20608 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-22T21:02:19.380-03:00  INFO 20608 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T21:02:19.510-03:00  INFO 20608 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T21:02:21.708-03:00  WARN 20608 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-22T21:02:21.904-03:00  WARN 20608 --- [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: cd37206a-bb80-4327-9ee6-ed0d4ea3ecda
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-22T21:02:21.932-03:00  INFO 20608 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-22T21:02:22.898-03:00  INFO 20608 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T21:02:22.898-03:00  INFO 20608 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T21:02:22.902-03:00  INFO 20608 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-11-22T21:02:23.025-03:00  INFO 20608 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Started EventosGamerApiApplicationTests in 13.038 seconds (process running for 16.145)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-22T21:02:24.704-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:25.435-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Evento 1 publicado por el usuario 1
+2026-11-22T21:02:25.759-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:25.770-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Evento 2 publicado por el usuario 1
+2026-11-22T21:02:25.924-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Foto 1 agregada al evento 2 por el usuario 1
+2026-11-22T21:02:26.086-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:26.094-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Evento 3 publicado por el usuario 1
+2026-11-22T21:02:26.197-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:26.391-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login fallido: gamer1@eventosgamer.cl
+2026-11-22T21:02:26.569-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:02:26.643-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:02:26.882-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:02:26.969-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:02:27.056-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-11-22T21:02:27.062-03:00  WARN 20608 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: victima@eventosgamer.cl
+2026-11-22T21:02:27.173-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-11-22T21:02:27.248-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:27.264-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Evento 4 publicado por el usuario 1
+2026-11-22T21:02:27.599-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:27.677-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-11-22T21:02:27.786-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-11-22T21:02:27.861-03:00  INFO 20608 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-11-22T21:02:27.870-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Evento 5 publicado por el usuario 1
+2026-11-22T21:02:27.896-03:00  WARN 20608 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intentó agregar fotos o videos al evento 5 sin ser su autor
+2026-11-22T21:02:27.907-03:00  WARN 20608 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intentó agregar fotos o videos al evento 5 sin ser su autor
+2026-11-22T21:02:27.930-03:00  INFO 20608 --- [           main] c.d.e.api.service.ComunidadService       : Video 1 agregado al evento 5 por el usuario 1
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.23 s -- in cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ eventos-gamer-api ---
+[INFO] Building jar: D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ eventos-gamer-api ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ eventos-gamer-api ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer-api\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer-api' with 56 classes
+[INFO] 
+[INFO] ---------------------< cl.duoc:eventos-gamer-api >----------------------
+[INFO] Building eventos-gamer-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ eventos-gamer-api ---
+[INFO] Java 21.0.8 Oracle Corporation (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] Communicating with SonarQube Community Build 26.11.0.134175
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13 Eclipse Adoptium (64-bit)
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=311ms
+[INFO] Server id: 147B411E-AaIFl6KJX-eK26h8tN_5
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=33ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=20ms
+[INFO] Load project settings for component key: 'eventos-gamer-api'
+[INFO] Load project settings for component key: 'eventos-gamer-api' (done) | time=49ms
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=32ms
+[INFO] Project key: eventos-gamer-api
+[INFO] Base dir: D:\Seguridad y calidad de software\eventos-gamer-api
+[INFO] Working dir: D:\Seguridad y calidad de software\eventos-gamer-api\target\sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=82ms
+[WARNING] SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=319ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (2.9 kB) | time=52ms
+[INFO] Preprocessing files...
+[INFO] 3 languages detected in 47 preprocessed files (done) | time=121ms
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=19ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=193ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 47 files indexed (done) | time=35ms
+[INFO] Quality profile for docker: Sonar way core
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module GamerZone Eventos - Backend API
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=66ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=8ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 39 Main java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 39 files.
+[INFO] Using ECJ batch to parse 1 Test java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 1 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=4410ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=267ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor Java Config Sensor [iac] (done) | time=157ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=188ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [D:\Seguridad y calidad de software\eventos-gamer-api\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=121ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=360ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 6
+[INFO] Using 6 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[WARNING] Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO] Starting the text and secrets analysis
+[INFO] 42 source files to be analyzed for the text and secrets analysis
+[INFO] 42/42 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=1539ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=2ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=24ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=1ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=57ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=2ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+[INFO] CPD Executor 15 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 24 files
+[INFO] CPD Executor CPD calculation finished (done) | time=18ms
+[INFO] Analysis report generated in 138ms, dir size=358.7 kB
+[INFO] Analysis report compressed in 5540ms, zip size=136.4 kB
+[INFO] Analysis report uploaded in 121ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=eventos-gamer-api
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9000/api/ce/task?id=3f185798-fa44-4a8f-bb10-c274a37eaa86
+[INFO] Analysis total time: 22.326 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:01 min
+[INFO] Finished at: 2026-11-22T21:02:58-03:00
+[INFO] ------------------------------------------------------------------------
+# Codigo de salida: 0

@@ -1,0 +1,631 @@
+{
+  "project": "eventos-gamer-frontend",
+  "exportedAt": "2026-11-22T20:39:08",
+  "total": 9,
+  "issues": [
+    {
+      "key": "ec52bdf9-8f2a-4300-a7e7-d7ec3d6f8a28",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/login.html",
+      "project": "eventos-gamer-frontend",
+      "line": 3,
+      "hash": "1211e20a32b53e6af2abace2289129af",
+      "textRange": {
+        "startLine": 3,
+        "endLine": 3,
+        "startOffset": 0,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d93f11f3-c967-481d-95a7-e78c384af072",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/evento-detalle.html",
+      "project": "eventos-gamer-frontend",
+      "line": 3,
+      "hash": "93f8ae698fcbd56244990f0122d41c45",
+      "textRange": {
+        "startLine": 3,
+        "endLine": 3,
+        "startOffset": 0,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d03aec9c-1663-4a1f-a2b7-7cf51f2e2d13",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/home.html",
+      "project": "eventos-gamer-frontend",
+      "line": 4,
+      "hash": "a0fe8c6f0927d8ac61063787c501e815",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 0,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "896d5124-2ac3-4115-8e5d-4f27d05862b8",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/perfil.html",
+      "project": "eventos-gamer-frontend",
+      "line": 3,
+      "hash": "591b36f16ce0a471066e21c5603f4d13",
+      "textRange": {
+        "startLine": 3,
+        "endLine": 3,
+        "startOffset": 0,
+        "endOffset": 60
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "60eeb434-9af5-4872-9975-2d7cc4e41800",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/admin-usuarios.html",
+      "project": "eventos-gamer-frontend",
+      "line": 3,
+      "hash": "32eef6026810881af5c68f3b170983a5",
+      "textRange": {
+        "startLine": 3,
+        "endLine": 3,
+        "startOffset": 0,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "42852ba8-748e-45ff-8574-8c2c27622ff2",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/error.html",
+      "project": "eventos-gamer-frontend",
+      "line": 3,
+      "hash": "ca6a72c783b7aa7f639299703f3ad45a",
+      "textRange": {
+        "startLine": 3,
+        "endLine": 3,
+        "startOffset": 0,
+        "endOffset": 56
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2f06cfb2-1ea0-4abe-91e6-859c1c855da5",
+      "rule": "Web:S9379",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/login.html",
+      "project": "eventos-gamer-frontend",
+      "line": 20,
+      "hash": "c9f1f230de4af6dfd95ed77e319bb16e",
+      "textRange": {
+        "startLine": 20,
+        "endLine": 20,
+        "startOffset": 12,
+        "endOffset": 105
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Remove this \"autofocus\" attribute, as it can reduce usability and accessibility for users.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "accessibility"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "02e5d5a1-008f-4d59-ae5b-16ad06c870db",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/eventos.html",
+      "project": "eventos-gamer-frontend",
+      "line": 4,
+      "hash": "9c1e262ce66dce2d2c61a82e553ccb2f",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 0,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "01589ca6-0975-4605-84c5-2415e1da85ee",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-frontend:src/main/resources/templates/registro.html",
+      "project": "eventos-gamer-frontend",
+      "line": 3,
+      "hash": "e08f64d3b263a571a65c221f5e5fc5b4",
+      "textRange": {
+        "startLine": 3,
+        "endLine": 3,
+        "startOffset": 0,
+        "endOffset": 59
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "transitions": [
+        "accept",
+        "falsepositive",
+        "confirm",
+        "resolve",
+        "wontfix"
+      ],
+      "actions": [
+        "set_type",
+        "set_tags",
+        "comment",
+        "set_severity",
+        "assign"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T20:38:20-03:00",
+      "updateDate": "2026-11-22T20:38:20-03:00",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "rules": [
+    {
+      "key": "Web:PageWithoutTitleCheck",
+      "name": "\"<title>\" should be present in all pages",
+      "lang": "web",
+      "status": "READY",
+      "langName": "HTML"
+    },
+    {
+      "key": "Web:S9379",
+      "name": "DOM elements should not use the \"autofocus\" attribute",
+      "lang": "web",
+      "status": "READY",
+      "langName": "HTML"
+    }
+  ],
+  "components": [
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/perfil.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "perfil.html",
+      "longName": "src/main/resources/templates/perfil.html",
+      "path": "src/main/resources/templates/perfil.html"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/admin-usuarios.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "admin-usuarios.html",
+      "longName": "src/main/resources/templates/admin-usuarios.html",
+      "path": "src/main/resources/templates/admin-usuarios.html"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/evento-detalle.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "evento-detalle.html",
+      "longName": "src/main/resources/templates/evento-detalle.html",
+      "path": "src/main/resources/templates/evento-detalle.html"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/registro.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "registro.html",
+      "longName": "src/main/resources/templates/registro.html",
+      "path": "src/main/resources/templates/registro.html"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/eventos.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "eventos.html",
+      "longName": "src/main/resources/templates/eventos.html",
+      "path": "src/main/resources/templates/eventos.html"
+    },
+    {
+      "key": "eventos-gamer-frontend",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "GamerZone Eventos - Frontend",
+      "longName": "GamerZone Eventos - Frontend"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/home.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "home.html",
+      "longName": "src/main/resources/templates/home.html",
+      "path": "src/main/resources/templates/home.html"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/error.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "error.html",
+      "longName": "src/main/resources/templates/error.html",
+      "path": "src/main/resources/templates/error.html"
+    },
+    {
+      "key": "eventos-gamer-frontend:src/main/resources/templates/login.html",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "login.html",
+      "longName": "src/main/resources/templates/login.html",
+      "path": "src/main/resources/templates/login.html"
+    }
+  ]
+}

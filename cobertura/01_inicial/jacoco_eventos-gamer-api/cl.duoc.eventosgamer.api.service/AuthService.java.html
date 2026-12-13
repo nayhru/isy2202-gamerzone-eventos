@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">AuthService.java</span></div><h1>AuthService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.LoginRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.LoginResponse;
+import cl.duoc.eventosgamer.api.dto.Dtos.RegistroRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.UsuarioDto;
+import cl.duoc.eventosgamer.api.model.Rol;
+import cl.duoc.eventosgamer.api.model.Usuario;
+import cl.duoc.eventosgamer.api.repository.UsuarioRepository;
+import cl.duoc.eventosgamer.api.security.JwtService;
+import cl.duoc.eventosgamer.api.security.LoginAttemptService;
+
+@Service
+public class AuthService {
+
+<span class="fc" id="L28">    private static final Logger log = LoggerFactory.getLogger(AuthService.class);</span>
+    // Hash de relleno: se compara aunque el usuario no exista para no revelar qué correos están registrados.
+    private static final String HASH_RELLENO = &quot;$2a$10$dBtBt2z4VeTEaMO6KPgJGeul7LLgib9tmAOBE7vRgbWq13MKm71Fe&quot;;
+
+    private final UsuarioRepository usuarios;
+    private final PasswordEncoder encoder;
+    private final JwtService jwtService;
+    private final LoginAttemptService intentos;
+
+    public AuthService(UsuarioRepository usuarios, PasswordEncoder encoder, JwtService jwtService,
+<span class="fc" id="L38">                       LoginAttemptService intentos) {</span>
+<span class="fc" id="L39">        this.usuarios = usuarios;</span>
+<span class="fc" id="L40">        this.encoder = encoder;</span>
+<span class="fc" id="L41">        this.jwtService = jwtService;</span>
+<span class="fc" id="L42">        this.intentos = intentos;</span>
+<span class="fc" id="L43">    }</span>
+
+    @Transactional(readOnly = true)
+    public LoginResponse login(LoginRequest req) {
+<span class="fc" id="L47">        String email = normalizar(req.email());</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (intentos.bloqueado(email)) {</span>
+<span class="fc" id="L49">            log.warn(&quot;Login rechazado por bloqueo temporal: {}&quot;, email);</span>
+<span class="fc" id="L50">            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, &quot;Demasiados intentos fallidos. Intenta más tarde&quot;);</span>
+        }
+<span class="fc" id="L52">        Optional&lt;Usuario&gt; usuario = usuarios.findByEmail(email);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        boolean ok = encoder.matches(req.password(), usuario.map(Usuario::getPasswordHash).orElse(HASH_RELLENO))</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">                &amp;&amp; usuario.isPresent();</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (!ok) {</span>
+<span class="fc" id="L56">            intentos.fallido(email);</span>
+<span class="fc" id="L57">            log.warn(&quot;Login fallido: {}&quot;, email);</span>
+<span class="fc" id="L58">            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;Credenciales inválidas&quot;);</span>
+        }
+<span class="fc" id="L60">        intentos.exitoso(email);</span>
+<span class="fc" id="L61">        Usuario u = usuario.get();</span>
+<span class="fc" id="L62">        List&lt;String&gt; roles = roles(u);</span>
+<span class="fc" id="L63">        log.info(&quot;Login exitoso: {}&quot;, email);</span>
+<span class="fc" id="L64">        return new LoginResponse(jwtService.generar(u.getEmail(), u.getNombre(), roles), &quot;Bearer&quot;,</span>
+<span class="fc" id="L65">                jwtService.expiracionEnSegundos(), u.getEmail(), u.getNombre(), roles);</span>
+    }
+
+    @Transactional
+    public UsuarioDto registrar(RegistroRequest req) {
+<span class="fc" id="L70">        String email = normalizar(req.email());</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (usuarios.existsByEmail(email)) {</span>
+<span class="fc" id="L72">            throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;Ya existe una cuenta con ese correo&quot;);</span>
+        }
+<span class="nc" id="L74">        Usuario u = usuarios.save(new Usuario(email, req.nombre().trim(), encoder.encode(req.password()), Rol.USER));</span>
+<span class="nc" id="L75">        log.info(&quot;Usuario registrado: {}&quot;, email);</span>
+<span class="nc" id="L76">        return new UsuarioDto(u.getId(), u.getNombre(), u.getEmail(), u.getRol().name());</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;UsuarioDto&gt; listar() {
+<span class="fc" id="L81">        return usuarios.findAllByOrderByEmailAsc().stream()</span>
+<span class="fc" id="L82">                .map(u -&gt; new UsuarioDto(u.getId(), u.getNombre(), u.getEmail(), u.getRol().name()))</span>
+<span class="fc" id="L83">                .toList();</span>
+    }
+
+    static List&lt;String&gt; roles(Usuario u) {
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        return u.getRol() == Rol.ADMIN ? List.of(&quot;ADMIN&quot;, &quot;USER&quot;) : List.of(&quot;USER&quot;);</span>
+    }
+
+    static String normalizar(String email) {
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        return email == null ? &quot;&quot; : email.trim().toLowerCase(Locale.ROOT);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

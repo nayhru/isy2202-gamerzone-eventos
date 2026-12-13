@@ -1,0 +1,89 @@
+Evidencia generada contra el despliegue con docker compose (09-11-2026 16:31)
+
+### 1. Login en la API: devuelve JWT (token recortado)
+{
+ "token": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJldmVudG9...",
+ "tipo": "Bearer",
+ "expiraEnSegundos": 1800,
+ "email": "gamer1@eventosgamer.cl",
+ "nombre": "Camila Rojas",
+ "roles": [
+  "USER"
+ ]
+}
+
+### 2. Endpoint privado sin token -> 401
+{"status":401,"error":"Unauthorized","mensaje":"Token ausente, inválido o expirado"}
+HTTP 401
+
+### 3. Token falsificado (firma inválida) -> 401
+{"status":401,"error":"Unauthorized","mensaje":"Token ausente, inválido o expirado"}
+HTTP 401
+
+### 4. Usuario USER en endpoint ADMIN -> 403
+{"status":403,"error":"Forbidden","mensaje":"No tienes permisos para este recurso"}
+HTTP 403
+
+### 5. Intento de inyección SQL en búsqueda pública -> sin efecto (consulta parametrizada)
+[]
+HTTP 200
+
+### 6. Entradas inválidas -> 400 genérico, sin traza (correcciones ZAP 5.1)
+{"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}  HTTP 400
+{"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}  HTTP 400
+{"status":400,"error":"Bad Request","mensaje":"Datos de entrada inválidos"}  HTTP 400
+
+### 7. Métodos HTTP no usados -> 405 (corrección ZAP 5.3)
+OPTIONS frontend -> HTTP 405
+OPTIONS api      -> HTTP 405
+TRACE frontend -> HTTP 405
+TRACE api      -> HTTP 405
+
+### 8. Bypass de rutas privadas sin sesión -> siempre al login (verificación ZAP 5.4)
+GET /eventos/1%20/ -> HTTP 302 https://localhost:8443/login
+GET /admin/usuarios%20/ -> HTTP 302 https://localhost:8443/login
+GET /perfil%20/ -> HTTP 302 https://localhost:8443/login
+GET /%2e/perfil -> HTTP 302 https://localhost:8443/login
+GET /PERFIL -> HTTP 302 https://localhost:8443/login
+GET /perfil;x -> HTTP 405 
+
+### 9. Cabeceras de seguridad de la API
+HTTP/1.1 401 
+X-Content-Type-Options: nosniff
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+
+### 10. Cabeceras de seguridad del frontend
+HTTP/1.1 200 
+Set-Cookie: JSESSIONID=B0835407048E93826A3D76E0E0915E3C; Path=/; Secure; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+
+### 11. HTTP plano no aceptado (solo HTTPS)
+http://localhost:8443 -> HTTP 400/n
+### 12. Contenedores en ejecución (usuario no root)
+eventos-backend  seguridadycalidaddesoftware-backend  Up 2 minutes  0.0.0.0:8444->8444/tcp
+eventos-db  mysql:8.4  Up 12 minutes (healthy)  127.0.0.1:3306->3306/tcp, 33060/tcp
+eventos-frontend  seguridadycalidaddesoftware-frontend  Up 2 minutes  0.0.0.0:8443->8443/tcp
+uid=100(app) gid=101(app) groups=101(app)
+uid=100(app) gid=101(app) groups=101(app)
+
+### 13. Respuesta completa a TRACE/OPTIONS/TRACK tras la corrección final (sin cabecera Allow)
+--- TRACE https://localhost:8443/ (Max-Forwards: 0)
+HTTP/1.1 405 
+--- OPTIONS https://localhost:8443/ (Max-Forwards: 0)
+HTTP/1.1 405 
+--- TRACK https://localhost:8443/ (Max-Forwards: 0)
+HTTP/1.1 405 

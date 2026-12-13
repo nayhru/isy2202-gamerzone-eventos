@@ -1,0 +1,365 @@
+{
+  "total": 5,
+  "issues": [
+    {
+      "key": "ae10360c-889b-429d-98d9-20ad9adc0925",
+      "rule": "java:S8745",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-api:src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "project": "eventos-gamer-api",
+      "hash": "051dc509b54c0d88dcb4c7bd0431edbd",
+      "textRange": {
+        "startLine": 49,
+        "endLine": 49,
+        "startOffset": 9,
+        "endOffset": 23
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "eventos-gamer-api:src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+              "textRange": {
+                "startLine": 64,
+                "endLine": 64,
+                "startOffset": 9,
+                "endOffset": 17
+              },
+              "msg": "same annotation",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Only one method in a class should be annotated @BeforeEach.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "junit",
+        "tests"
+      ],
+      "transitions": [],
+      "actions": [
+        "set_tags",
+        "comment"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-23T00:09:02+0000",
+      "updateDate": "2026-11-23T00:13:23+0000",
+      "closeDate": "2026-11-23T00:13:23+0000",
+      "type": "BUG",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8e508057-7a53-4cb1-ab0a-15898c0c790f",
+      "rule": "java:S4502",
+      "severity": "CRITICAL",
+      "component": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "project": "eventos-gamer-api",
+      "hash": "3cbdfdd07aee6062e002f392dee8231d",
+      "textRange": {
+        "startLine": 41,
+        "endLine": 41,
+        "startOffset": 35,
+        "endOffset": 63
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling Spring Security's CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "spring",
+        "former-hotspot"
+      ],
+      "transitions": [],
+      "actions": [
+        "set_tags",
+        "comment"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-23T00:02:42+0000",
+      "updateDate": "2026-11-23T00:09:02+0000",
+      "closeDate": "2026-11-23T00:09:02+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3e22d618-f24f-43d1-8c22-3a3aecdf9635",
+      "rule": "java:S6218",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/service/ImagenSegura.java",
+      "project": "eventos-gamer-api",
+      "hash": "ed7a842ead8fb56d1845758aa7281a82",
+      "textRange": {
+        "startLine": 27,
+        "endLine": 27,
+        "startOffset": 11,
+        "endOffset": 20
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/service/ImagenSegura.java",
+              "textRange": {
+                "startLine": 27,
+                "endLine": 27,
+                "startOffset": 34,
+                "endOffset": 50
+              },
+              "msg": "Array",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Override equals, hashCode and toString to consider array's content in the method",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "java16"
+      ],
+      "transitions": [],
+      "actions": [
+        "set_tags",
+        "comment"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-23T00:02:42+0000",
+      "updateDate": "2026-11-23T00:09:02+0000",
+      "closeDate": "2026-11-23T00:09:02+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ad300a21-7a14-4b06-a4e4-f4678e1e8e3a",
+      "rule": "java:S4502",
+      "severity": "CRITICAL",
+      "component": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "project": "eventos-gamer-api",
+      "hash": "a6c4d18dbd47ffaf8188f3ce45188aa6",
+      "textRange": {
+        "startLine": 36,
+        "endLine": 36,
+        "startOffset": 35,
+        "endOffset": 42
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling Spring Security's CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "spring",
+        "former-hotspot"
+      ],
+      "transitions": [],
+      "actions": [
+        "set_tags",
+        "comment"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T23:36:01+0000",
+      "updateDate": "2026-11-23T00:02:42+0000",
+      "closeDate": "2026-11-23T00:02:42+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "179aa1a2-3513-4ad3-b6b2-5720f41ee3e8",
+      "rule": "java:S8786",
+      "severity": "MAJOR",
+      "component": "eventos-gamer-api:src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "project": "eventos-gamer-api",
+      "hash": "c1410856e7e799042166ab3396984619",
+      "textRange": {
+        "startLine": 48,
+        "endLine": 48,
+        "startOffset": 20,
+        "endOffset": 30
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "transitions": [],
+      "actions": [
+        "set_tags",
+        "comment"
+      ],
+      "comments": [],
+      "creationDate": "2026-11-22T23:36:01+0000",
+      "updateDate": "2026-11-23T00:02:42+0000",
+      "closeDate": "2026-11-23T00:02:42+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "EFFICIENT",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "rules": [
+    {
+      "key": "java:S4502",
+      "name": "CSRF protections should not be disabled",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    },
+    {
+      "key": "java:S6218",
+      "name": "Equals method should be overridden in records containing array fields",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    },
+    {
+      "key": "java:S8745",
+      "name": "Test classes should not contain multiple lifecycle methods of the same type",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    },
+    {
+      "key": "java:S8786",
+      "name": "Regular expressions should not cause non-linear backtracking",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    }
+  ],
+  "components": [
+    {
+      "key": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "SecurityConfig.java",
+      "longName": "src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java",
+      "path": "src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java"
+    },
+    {
+      "key": "eventos-gamer-api:src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "EventosGamerApiApplicationTests.java",
+      "longName": "src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java",
+      "path": "src/test/java/cl/duoc/eventosgamer/api/EventosGamerApiApplicationTests.java"
+    },
+    {
+      "key": "eventos-gamer-api:src/main/java/cl/duoc/eventosgamer/api/service/ImagenSegura.java",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "ImagenSegura.java",
+      "longName": "src/main/java/cl/duoc/eventosgamer/api/service/ImagenSegura.java",
+      "path": "src/main/java/cl/duoc/eventosgamer/api/service/ImagenSegura.java"
+    },
+    {
+      "key": "eventos-gamer-api",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "GamerZone Eventos - Backend API",
+      "longName": "GamerZone Eventos - Backend API"
+    }
+  ]
+}

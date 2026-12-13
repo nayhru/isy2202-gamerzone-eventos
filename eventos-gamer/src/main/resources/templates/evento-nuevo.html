@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Publicar evento')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('publicar')}"></header>
+
+<main class="contenedor">
+    <section class="seccion">
+        <h1>Publicar un evento</h1>
+        <p class="texto-suave">Comparte tu torneo, LAN party o convención con la comunidad. Después podrás agregarle fotos y videos.</p>
+
+        <!-- th:action agrega el token CSRF; los datos se validan aquí y de nuevo en la API -->
+        <form th:action="@{/eventos/nuevo}" th:object="${evento}" method="post" class="formulario formulario-ancho" novalidate>
+            <div class="alerta alerta-error" th:if="${#fields.hasGlobalErrors()}" th:text="${#fields.globalErrors()[0]}">Error</div>
+
+            <label for="nombre">Nombre del evento</label>
+            <input id="nombre" type="text" th:field="*{nombre}" maxlength="120" required
+                   th:classappend="${#fields.hasErrors('nombre')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</p>
+
+            <label for="resumen">Resumen (aparece en las tarjetas)</label>
+            <input id="resumen" type="text" th:field="*{resumen}" maxlength="255" required
+                   th:classappend="${#fields.hasErrors('resumen')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('resumen')}" th:errors="*{resumen}">Error</p>
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" th:field="*{descripcion}" rows="5" maxlength="2000" required
+                      th:classappend="${#fields.hasErrors('descripcion')} ? 'invalido'"></textarea>
+            <p class="error-campo" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error</p>
+
+            <div class="campos-3">
+                <div>
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria" th:field="*{categoria}">
+                        <option value="">Elige…</option>
+                        <option th:each="c : ${categorias}" th:value="${c}" th:text="${c.etiqueta}">eSports</option>
+                    </select>
+                    <p class="error-campo" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}">Error</p>
+                </div>
+                <div>
+                    <label for="juego">Juego</label>
+                    <select id="juego" th:field="*{juego}">
+                        <option value="">Elige…</option>
+                        <option th:each="j : ${juegos}" th:value="${j}" th:text="${j}">Valorant</option>
+                    </select>
+                    <p class="error-campo" th:if="${#fields.hasErrors('juego')}" th:errors="*{juego}">Error</p>
+                </div>
+                <div>
+                    <label for="modalidad">Modalidad</label>
+                    <select id="modalidad" th:field="*{modalidad}">
+                        <option value="">Elige…</option>
+                        <option th:each="m : ${modalidades}" th:value="${m}" th:text="${m.etiqueta}">Presencial</option>
+                    </select>
+                    <p class="error-campo" th:if="${#fields.hasErrors('modalidad')}" th:errors="*{modalidad}">Error</p>
+                </div>
+            </div>
+
+            <div class="campos-3">
+                <div>
+                    <label for="fecha">Fecha</label>
+                    <input id="fecha" type="date" th:field="*{fecha}" required>
+                    <p class="error-campo" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error</p>
+                </div>
+                <div>
+                    <label for="hora">Hora</label>
+                    <input id="hora" type="time" th:field="*{hora}" required>
+                    <p class="error-campo" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}">Error</p>
+                </div>
+                <div>
+                    <label for="ciudad">Ciudad</label>
+                    <input id="ciudad" type="text" th:field="*{ciudad}" maxlength="60" required>
+                    <p class="error-campo" th:if="${#fields.hasErrors('ciudad')}" th:errors="*{ciudad}">Error</p>
+                </div>
+            </div>
+
+            <label for="direccion">Dirección (eventos presenciales)</label>
+            <input id="direccion" type="text" th:field="*{direccion}" maxlength="200">
+            <p class="error-campo" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}">Error</p>
+
+            <label for="enlaceTransmision">Enlace de transmisión (eventos online, debe comenzar con https://)</label>
+            <input id="enlaceTransmision" type="url" th:field="*{enlaceTransmision}" maxlength="200" placeholder="https://twitch.tv/...">
+            <p class="error-campo" th:if="${#fields.hasErrors('enlaceTransmision')}" th:errors="*{enlaceTransmision}">Error</p>
+
+            <button type="submit" class="btn btn-primary btn-block">Publicar evento</button>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

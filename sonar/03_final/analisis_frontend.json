@@ -1,0 +1,74 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 5
+  },
+  "analyses": [
+    {
+      "key": "2c592272-51a5-4004-8ebe-f2f6cc92e848",
+      "date": "2026-11-23T00:18:31+0000",
+      "events": [
+        {
+          "key": "ccb2a4c2-451d-40bc-a2b8-b4ab22fc122c",
+          "category": "QUALITY_GATE",
+          "name": "Passed",
+          "description": ""
+        },
+        {
+          "key": "1c7feba1-8f80-4540-9cd0-0d55007dd834",
+          "category": "VERSION",
+          "name": "0.0.1-SNAPSHOT"
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "c1596a5f-45db-484d-a917-4cdf44c8b8eb",
+      "date": "2026-11-23T00:14:04+0000",
+      "events": [],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "c53efaba-3917-4c51-a71c-67c06e8ff8de",
+      "date": "2026-11-23T00:09:49+0000",
+      "events": [],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "ae01fd3d-502c-4d96-ae93-30c04187ba58",
+      "date": "2026-11-23T00:03:40+0000",
+      "events": [
+        {
+          "key": "d14878fd-cdc9-45a1-88e4-68cc5f78fc73",
+          "category": "QUALITY_GATE",
+          "name": "Failed",
+          "description": "Coverage on New Code < 80"
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "ddcd92d6-f961-4095-9f13-aec4511f4bdb",
+      "date": "2026-11-22T23:38:20+0000",
+      "events": [
+        {
+          "key": "ba65073b-6b13-4f34-b7ae-339d4855bfc7",
+          "category": "SQ_UPGRADE",
+          "name": "26.11.0.134175"
+        }
+      ],
+      "projectVersion": "0.0.1-SNAPSHOT",
+      "manualNewCodePeriodBaseline": false,
+      "detectedCI": "undetected"
+    }
+  ]
+}

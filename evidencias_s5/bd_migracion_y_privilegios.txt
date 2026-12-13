@@ -1,0 +1,44 @@
+# Base de datos: migración de la Sumativa 2 (eventos-gamer-api/db/04_sumativa2.sql) - 22-11-2026 21:18
+# Aplicada sobre la base existente, sin borrar datos:
+#   Get-Content eventos-gamer-api\db\04_sumativa2.sql -Raw | docker exec -i eventos-db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"'
+# El usuario de la aplicación (app_eventos) sigue sin permisos de DDL: solo SELECT, INSERT, UPDATE y DELETE.
+
+Tables_in_eventos_gamer
+agenda_item
+comentario
+compartido
+evento
+evento_expositor
+evento_foto
+evento_organizador
+evento_requisito
+evento_servicio
+evento_video
+perfil
+usuario
+valoracion
+tabla	filas_aprox
+comentario	2
+compartido	3
+evento_foto	1
+evento_video	1
+valoracion	2
+*************************** 1. row ***************************
+       Table: evento_video
+Create Table: CREATE TABLE `evento_video` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `evento_id` bigint NOT NULL,
+  `youtube_id` char(11) NOT NULL,
+  `titulo` varchar(120) NOT NULL,
+  `subido_por` bigint NOT NULL,
+  `creado` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `fk_video_evento` (`evento_id`),
+  KEY `fk_video_usuario` (`subido_por`),
+  CONSTRAINT `fk_video_evento` FOREIGN KEY (`evento_id`) REFERENCES `evento` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_video_usuario` FOREIGN KEY (`subido_por`) REFERENCES `usuario` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `ck_video_id` CHECK (regexp_like(`youtube_id`,_utf8mb4'^[A-Za-z0-9_-]{11}$',_utf8mb4'c'))
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+Grants for app_eventos@%
+GRANT USAGE ON *.* TO `app_eventos`@`%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `eventos_gamer`.* TO `app_eventos`@`%`

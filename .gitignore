@@ -1,0 +1,26 @@
+# Compilados y herramientas
+target/
+node_modules/
+.idea/
+.vscode/
+*.iml
+
+# Secretos locales: nunca se versionan
+.env
+sonar/.sonar-local.txt
+
+# Material del curso, entregas y grabaciones (no son parte del código)
+S1/
+S2 y S3/
+documentos s4 y 5/
+semana 6 7 8/
+informe ejemplo/
+entrega/
+entrega_s3/
+entrega_s5/
+entrega_s8/
+evidencias_s5/_tmp/
+sonar/dc_update*.log
+*.mp4
+*.mkv
+*.wav

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EventoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.controller</a> &gt; <span class="el_source">EventoController.java</span></div><h1>EventoController.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.controller;
+
+import java.io.IOException;
+import java.security.Principal;
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.CacheControl;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.ComentarioRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.CompartidoDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.CompartirRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.EventoDetalle;
+import cl.duoc.eventosgamer.api.dto.Dtos.EventoNuevoRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.EventoResumen;
+import cl.duoc.eventosgamer.api.dto.Dtos.FiltrosDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.FotoDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.InicioDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.ValoracionRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.VideoDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.VideoRequest;
+import cl.duoc.eventosgamer.api.model.Categoria;
+import cl.duoc.eventosgamer.api.model.EventoFoto;
+import cl.duoc.eventosgamer.api.model.Modalidad;
+import cl.duoc.eventosgamer.api.service.ComunidadService;
+import cl.duoc.eventosgamer.api.service.EventoService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+@RestController
+@Validated
+@RequestMapping(&quot;/api/eventos&quot;)
+public class EventoController {
+
+    private final EventoService eventoService;
+    private final ComunidadService comunidad;
+
+<span class="fc" id="L56">    public EventoController(EventoService eventoService, ComunidadService comunidad) {</span>
+<span class="fc" id="L57">        this.eventoService = eventoService;</span>
+<span class="fc" id="L58">        this.comunidad = comunidad;</span>
+<span class="fc" id="L59">    }</span>
+
+    // Pública: recientes, populares y destacados para la página de inicio.
+    @GetMapping(&quot;/inicio&quot;)
+    public InicioDto inicio() {
+<span class="fc" id="L64">        return eventoService.inicio();</span>
+    }
+
+    // Pública: valores disponibles para los filtros de búsqueda.
+    @GetMapping(&quot;/filtros&quot;)
+    public FiltrosDto filtros() {
+<span class="fc" id="L70">        return eventoService.filtros();</span>
+    }
+
+    // Pública: búsqueda por nombre, categoría, juego, ubicación, modalidad y fecha (solo datos de resumen).
+    @GetMapping
+    public List&lt;EventoResumen&gt; buscar(@RequestParam(required = false) @Size(max = 60) String nombre,
+                                      @RequestParam(required = false) Categoria categoria,
+                                      @RequestParam(required = false) @Size(max = 60) String juego,
+                                      @RequestParam(required = false) @Size(max = 60) String ciudad,
+                                      @RequestParam(required = false) Modalidad modalidad,
+                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde) {
+<span class="fc" id="L81">        return eventoService.buscar(nombre, categoria, juego, ciudad, modalidad, desde);</span>
+    }
+
+    // Privada (requiere JWT): detalle completo con agenda, requisitos, lugar o transmisión, afiche,
+    // fotos, videos, valoraciones y comentarios.
+    @GetMapping(&quot;/{id}&quot;)
+    public EventoDetalle detalle(@PathVariable @Positive long id, Principal principal) {
+<span class="fc" id="L88">        return comunidad.detalle(id, principal.getName());</span>
+    }
+
+    // Privada: publicar un evento. El autor es el dueño del token.
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public EventoDetalle publicar(@Valid @RequestBody EventoNuevoRequest evento, Principal principal) {
+<span class="fc" id="L95">        return comunidad.publicar(evento, principal.getName());</span>
+    }
+
+    // Privada: agregar una foto (JPG o PNG, máximo 2 MB). Solo el autor del evento o un ADMIN.
+    @PostMapping(path = &quot;/{id}/fotos&quot;, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public FotoDto agregarFoto(@PathVariable @Positive long id, @RequestPart(&quot;archivo&quot;) MultipartFile archivo,
+                               @RequestParam(&quot;descripcion&quot;) @Size(max = 120) String descripcion,
+                               Principal principal) throws IOException {
+<span class="fc" id="L104">        return comunidad.agregarFoto(id, archivo.getBytes(), descripcion, principal.getName());</span>
+    }
+
+    // Privada: la foto se entrega con su tipo real y nosniff, para que el navegador no la interprete como otra cosa.
+    @GetMapping(&quot;/{id}/fotos/{fotoId}&quot;)
+    public ResponseEntity&lt;byte[]&gt; foto(@PathVariable @Positive long id, @PathVariable @Positive long fotoId) {
+<span class="fc" id="L110">        EventoFoto foto = comunidad.foto(id, fotoId);</span>
+<span class="fc" id="L111">        return ResponseEntity.ok()</span>
+<span class="fc" id="L112">                .contentType(MediaType.parseMediaType(foto.getTipo()))</span>
+<span class="fc" id="L113">                .header(HttpHeaders.CONTENT_DISPOSITION, &quot;inline&quot;)</span>
+<span class="fc" id="L114">                .cacheControl(CacheControl.noStore())</span>
+<span class="fc" id="L115">                .body(foto.getContenido());</span>
+    }
+
+    // Privada: agregar un video de YouTube. Solo el autor del evento o un ADMIN.
+    @PostMapping(&quot;/{id}/videos&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public VideoDto agregarVideo(@PathVariable @Positive long id, @Valid @RequestBody VideoRequest video, Principal principal) {
+<span class="fc" id="L122">        return comunidad.agregarVideo(id, video, principal.getName());</span>
+    }
+
+    // Privada: comentar un evento.
+    @PostMapping(&quot;/{id}/comentarios&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public void comentar(@PathVariable @Positive long id, @Valid @RequestBody ComentarioRequest comentario, Principal principal) {
+<span class="fc" id="L129">        comunidad.comentar(id, comentario, principal.getName());</span>
+<span class="fc" id="L130">    }</span>
+
+    // Privada: valorar un evento de 1 a 5 estrellas (una valoración por usuario; si repite, se actualiza).
+    @PutMapping(&quot;/{id}/valoracion&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void valorar(@PathVariable @Positive long id, @Valid @RequestBody ValoracionRequest valoracion, Principal principal) {
+<span class="fc" id="L136">        comunidad.valorar(id, valoracion.estrellas(), principal.getName());</span>
+<span class="fc" id="L137">    }</span>
+
+    // Privada: registrar que el usuario compartió el evento en el sitio o en una red social.
+    @PostMapping(&quot;/{id}/compartir&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public void compartir(@PathVariable @Positive long id, @Valid @RequestBody CompartirRequest compartir, Principal principal) {
+<span class="fc" id="L143">        comunidad.compartir(id, compartir, principal.getName());</span>
+<span class="fc" id="L144">    }</span>
+
+    // Privada: lo último que la comunidad compartió en el sitio.
+    @GetMapping(&quot;/compartidos&quot;)
+    public List&lt;CompartidoDto&gt; compartidos() {
+<span class="fc" id="L149">        return comunidad.compartidosRecientes();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
