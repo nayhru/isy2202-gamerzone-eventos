@@ -49,7 +49,8 @@ class EventosGamerApplicationTest {
         String[] args = {
                 "--server.port=0",
                 "--server.ssl.enabled=false",
-                "--backend.truststore-password=EventosGamer.Trust2026"
+                "--backend.truststore=file:src/test/resources/tls/prueba-truststore.p12",
+                "--backend.truststore-password=solo-para-pruebas"
         };
         SpringApplicationRunListener capturar = new SpringApplicationRunListener() {
             @Override

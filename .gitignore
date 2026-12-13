@@ -24,3 +24,8 @@ sonar/dc_update*.log
 *.mp4
 *.mkv
 *.wav
+
+# Certificados TLS: cada entorno los genera con certs/generar_certificados.sh (claves en .env)
+certs/*.p12
+certs/*.crt
+_respaldo_certs_antiguos/

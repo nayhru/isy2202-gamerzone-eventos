@@ -53,15 +53,16 @@ import cl.duoc.eventosgamer.model.Categoria;
 import cl.duoc.eventosgamer.model.Destino;
 import cl.duoc.eventosgamer.model.Modalidad;
 
-// Prueba el cliente HTTPS real contra una API simulada local (HttpsServer del JDK) que usa el certificado de
-// desarrollo del proyecto. Así se verifica TLS con truststore propio, el token JWT, el CSRF "double submit"
+// Prueba el cliente HTTPS real contra una API simulada local (HttpsServer del JDK) que usa un certificado
+// exclusivo de las pruebas (no el del sitio). Así se verifica TLS con truststore propio, el token JWT, el CSRF "double submit"
 // y la traducción de errores HTTP a mensajes genéricos, sin levantar el backend ni el contexto de Spring.
 class BackendClientTest {
 
-    private static final String KEYSTORE = "../certs/eventos-gamer.p12";
-    private static final String KEYSTORE_PASSWORD = "EventosGamer.Certs2026";
-    private static final String TRUSTSTORE = "../certs/truststore.p12";
-    private static final String TRUSTSTORE_PASSWORD = "EventosGamer.Trust2026";
+    // Certificado exclusivo de las pruebas (src/test/resources/tls), distinto del certificado real del sitio.
+    // Su contraseña no protege nada fuera de las pruebas; la del certificado real vive solo en el archivo .env.
+    private static final String KEYSTORE = "src/test/resources/tls/prueba-keystore.p12";
+    private static final String TRUSTSTORE = "src/test/resources/tls/prueba-truststore.p12";
+    private static final String CLAVE_SOLO_PRUEBAS = "solo-para-pruebas";
     private static final String TOKEN = "jwt-de-prueba";
     private static final String JSON = "application/json";
 
@@ -115,10 +116,10 @@ class BackendClientTest {
     static void iniciarApiSimulada() throws Exception {
         KeyStore ks = KeyStore.getInstance("PKCS12");
         try (InputStream in = new FileSystemResource(KEYSTORE).getInputStream()) {
-            ks.load(in, KEYSTORE_PASSWORD.toCharArray());
+            ks.load(in, CLAVE_SOLO_PRUEBAS.toCharArray());
         }
         KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-        kmf.init(ks, KEYSTORE_PASSWORD.toCharArray());
+        kmf.init(ks, CLAVE_SOLO_PRUEBAS.toCharArray());
         SSLContext tls = SSLContext.getInstance("TLS");
         tls.init(kmf.getKeyManagers(), null, null);
 
@@ -128,7 +129,7 @@ class BackendClientTest {
         hilos = Executors.newFixedThreadPool(2);
         servidor.setExecutor(hilos);
         servidor.start();
-        // El certificado de desarrollo incluye 127.0.0.1 en su SAN, así que la validación del nombre se cumple.
+        // El certificado de pruebas incluye 127.0.0.1 en su SAN, así que la validación del nombre se cumple.
         baseUrl = "https://127.0.0.1:" + servidor.getAddress().getPort();
     }
 
@@ -146,7 +147,7 @@ class BackendClientTest {
     }
 
     private static BackendClient nuevoCliente(String url) throws Exception {
-        return new BackendClient(url, new FileSystemResource(TRUSTSTORE), TRUSTSTORE_PASSWORD);
+        return new BackendClient(url, new FileSystemResource(TRUSTSTORE), CLAVE_SOLO_PRUEBAS);
     }
 
     private static void atender(HttpExchange intercambio) throws IOException {
