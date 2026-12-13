@@ -418,3 +418,15 @@ legend { font-weight: 700; padding: 0 .4rem; }
 @media (max-width: 640px) {
     .campos-3 { grid-template-columns: 1fr; }
 }
+
+/* ===== Experiencia 3: administración y moderación ===== */
+.pestanas { display: flex; gap: .5rem; border-bottom: 1px solid var(--borde); margin-bottom: 1.2rem; }
+.pestanas a { padding: .6rem 1rem; color: var(--texto-suave); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
+.pestanas a.activo, .pestanas a:hover { color: var(--texto); border-bottom-color: var(--primario); }
+.acciones { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.fila-inactiva td { opacity: .55; }
+.badge-alerta { background: #f43f5e; color: #fff; }
+.comentario-oculto { border-color: rgba(244, 63, 94, .6) !important; }
+.moderar { display: flex; gap: .5rem; margin-top: .5rem; flex-wrap: wrap; }
+.moderar input[type="text"] { flex: 1; min-width: 200px; background: var(--bg); border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: .4rem .7rem; }
+.reportar { margin-top: .3rem; }

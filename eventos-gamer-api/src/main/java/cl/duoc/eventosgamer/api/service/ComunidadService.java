@@ -29,11 +29,13 @@ import cl.duoc.eventosgamer.api.model.EventoVideo;
 import cl.duoc.eventosgamer.api.model.Modalidad;
 import cl.duoc.eventosgamer.api.model.Rol;
 import cl.duoc.eventosgamer.api.model.Usuario;
+import cl.duoc.eventosgamer.api.model.ReporteComentario;
 import cl.duoc.eventosgamer.api.model.Valoracion;
 import cl.duoc.eventosgamer.api.repository.ComentarioRepository;
 import cl.duoc.eventosgamer.api.repository.CompartidoRepository;
 import cl.duoc.eventosgamer.api.repository.EventoRepository;
 import cl.duoc.eventosgamer.api.repository.FotoRepository;
+import cl.duoc.eventosgamer.api.repository.ReporteComentarioRepository;
 import cl.duoc.eventosgamer.api.repository.UsuarioRepository;
 import cl.duoc.eventosgamer.api.repository.ValoracionRepository;
 import cl.duoc.eventosgamer.api.repository.VideoRepository;
@@ -46,6 +48,7 @@ public class ComunidadService {
 
     static final int MAX_FOTOS = 8;
     static final int MAX_VIDEOS = 5;
+    static final int UMBRAL_REPORTES = 3;
     private static final int MAX_COMENTARIOS = 50;
     private static final Set<String> JUEGOS_EXTRA = Set.of("Varios");
     private static final Logger log = LoggerFactory.getLogger(ComunidadService.class);
@@ -57,11 +60,14 @@ public class ComunidadService {
     private final ComentarioRepository comentarios;
     private final ValoracionRepository valoraciones;
     private final CompartidoRepository compartidos;
+    private final ReporteComentarioRepository reportes;
+    private final ModeracionService moderacion;
 
     @SuppressWarnings("java:S107") // un repositorio por tabla de la comunidad
     public ComunidadService(EventoRepository eventos, UsuarioRepository usuarios, FotoRepository fotos,
                             VideoRepository videos, ComentarioRepository comentarios,
-                            ValoracionRepository valoraciones, CompartidoRepository compartidos) {
+                            ValoracionRepository valoraciones, CompartidoRepository compartidos,
+                            ReporteComentarioRepository reportes, ModeracionService moderacion) {
         this.eventos = eventos;
         this.usuarios = usuarios;
         this.fotos = fotos;
@@ -69,6 +75,8 @@ public class ComunidadService {
         this.comentarios = comentarios;
         this.valoraciones = valoraciones;
         this.compartidos = compartidos;
+        this.reportes = reportes;
+        this.moderacion = moderacion;
     }
 
     // ---------- Publicar eventos ----------
@@ -114,7 +122,8 @@ public class ComunidadService {
                 valoraciones.total(id),
                 mia,
                 comentarios.listar(id, PageRequest.of(0, MAX_COMENTARIOS)).stream()
-                        .map(c -> new ComentarioDto(c.getUsuario().getNombre(), c.getTexto(), c.getCreado())).toList(),
+                        .map(c -> new ComentarioDto(c.getId(), c.getUsuario().getNombre(), c.getTexto(), c.getCreado(),
+                                c.getUsuario().getId().equals(u.getId()))).toList(),
                 compartidos.countByEventoId(id));
     }
 
@@ -159,9 +168,43 @@ public class ComunidadService {
 
     // ---------- Comentar y valorar (cualquier usuario autenticado) ----------
 
+    // El filtro de moderación se aplica antes de guardar y a todos los roles por igual.
     public void comentar(long eventoId, ComentarioRequest r, String email) {
         Usuario u = usuario(email);
-        comentarios.save(new Comentario(evento(eventoId), u, r.texto().strip()));
+        String texto = r.texto().strip();
+        exigirTextoPermitido(texto, u);
+        comentarios.save(new Comentario(evento(eventoId), u, texto));
+    }
+
+    // Reporte de la comunidad: uno por usuario; al llegar a 3 reportes el comentario se oculta
+    // hasta que un administrador lo revise. Nadie puede reportar su propio comentario.
+    public void reportar(long eventoId, long comentarioId, String email) {
+        Usuario u = usuario(email);
+        Comentario c = comentarios.findById(comentarioId)
+                .filter(x -> x.getEvento().getId() == eventoId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Comentario no encontrado"));
+        if (c.getUsuario().getId().equals(u.getId())) {
+            throw invalido("No puedes reportar tu propio comentario");
+        }
+        ReporteComentario.Clave clave = new ReporteComentario.Clave(comentarioId, u.getId());
+        if (reportes.existsById(clave)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya reportaste este comentario");
+        }
+        reportes.save(new ReporteComentario(comentarioId, u.getId()));
+        c.sumarReporte();
+        if (c.getReportes() >= UMBRAL_REPORTES && c.getEstado() == Comentario.Estado.PUBLICADO) {
+            c.moderar(Comentario.Estado.OCULTO, "Ocultado automáticamente por " + UMBRAL_REPORTES + " reportes, pendiente de revisión");
+            log.info("Comentario {} ocultado automáticamente por reportes", comentarioId);
+        }
+        comentarios.save(c);
+    }
+
+    private void exigirTextoPermitido(String texto, Usuario u) {
+        ModeracionService.Resultado r = moderacion.revisar(texto);
+        if (!r.permitido()) {
+            log.info("Texto rechazado por moderación ({}) del usuario {}", r.categoria(), u.getId());
+            throw invalido(r.mensaje());
+        }
     }
 
     public void valorar(long eventoId, int estrellas, String email) {
@@ -178,6 +221,9 @@ public class ComunidadService {
     public void compartir(long eventoId, CompartirRequest r, String email) {
         Usuario u = usuario(email);
         String mensaje = vacioANulo(r.mensaje());
+        if (mensaje != null) {
+            exigirTextoPermitido(mensaje, u);
+        }
         compartidos.save(new Compartido(evento(eventoId), u, r.destino(), mensaje));
     }
 
@@ -210,7 +256,9 @@ public class ComunidadService {
     }
 
     private Usuario usuario(String email) {
+        // Una cuenta desactivada por un administrador no puede seguir usando la API aunque su token no haya expirado.
         return usuarios.findByEmail(email)
+                .filter(Usuario::isActivo)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no válido"));
     }
 

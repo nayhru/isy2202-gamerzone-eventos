@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Set;
 
 import cl.duoc.eventosgamer.api.model.Categoria;
+import cl.duoc.eventosgamer.api.model.Comentario;
+import cl.duoc.eventosgamer.api.model.Rol;
 import cl.duoc.eventosgamer.api.model.Compartido;
 import cl.duoc.eventosgamer.api.model.Evento;
 import cl.duoc.eventosgamer.api.model.Modalidad;
@@ -40,7 +42,29 @@ public final class Dtos {
             @NotBlank @Size(min = 8, max = 64) @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$") String password) {
     }
 
-    public record UsuarioDto(Long id, String nombre, String email, String rol) {
+    public record UsuarioDto(Long id, String nombre, String email, String rol, boolean activo) {
+    }
+
+    // ---- Experiencia 3: gestión de usuarios (S6) y moderación de comentarios (S7) ----
+
+    public record CrearUsuarioRequest(
+            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = "^[\\p{L} '.-]+$") String nombre,
+            @NotBlank @Email @Size(max = 100) String email,
+            @NotBlank @Size(min = 8, max = 64) @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$") String password,
+            @NotNull Rol rol) {
+    }
+
+    public record CambioRolRequest(@NotNull Rol rol) {
+    }
+
+    public record CambioEstadoRequest(@NotNull Boolean activo) {
+    }
+
+    public record ModerarRequest(@NotNull Comentario.Estado estado, @Size(max = 200) String motivo) {
+    }
+
+    public record ComentarioModeracionDto(Long id, Long eventoId, String evento, String autor, String texto,
+                                          String estado, String motivo, int reportes, Instant creado) {
     }
 
     public record EventoResumen(Long id, String nombre, String resumen, Categoria categoria, String juego,
@@ -97,7 +121,7 @@ public final class Dtos {
     public record VideoDto(String youtubeId, String titulo) {
     }
 
-    public record ComentarioDto(String autor, String texto, Instant creado) {
+    public record ComentarioDto(Long id, String autor, String texto, Instant creado, boolean propio) {
     }
 
     public record ComunidadDto(String publicadoPor, boolean puedeAgregarMedios, List<FotoDto> fotos,

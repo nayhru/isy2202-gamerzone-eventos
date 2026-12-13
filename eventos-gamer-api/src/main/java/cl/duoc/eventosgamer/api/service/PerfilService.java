@@ -63,6 +63,7 @@ public class PerfilService {
 
     private Usuario usuario(String email) {
         return usuarios.findByEmail(email)
+                .filter(Usuario::isActivo)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no válido"));
     }
 

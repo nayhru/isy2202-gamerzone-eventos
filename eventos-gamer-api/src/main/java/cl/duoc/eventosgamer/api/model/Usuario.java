@@ -31,6 +31,10 @@ public class Usuario {
     @Column(nullable = false, length = 10)
     private Rol rol;
 
+    // Cuentas desactivadas por un administrador (S6): no se borran, solo dejan de poder entrar.
+    @Column(nullable = false)
+    private boolean activo = true;
+
     protected Usuario() {
     }
 
@@ -59,5 +63,17 @@ public class Usuario {
 
     public Rol getRol() {
         return rol;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 }

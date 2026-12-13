@@ -1,13 +1,23 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments :: head('Administración')}"><title>GamerZone Eventos</title></head>
 <body>
 <header th:replace="~{fragments :: nav('admin')}"></header>
 
 <main class="contenedor">
     <section class="seccion">
-        <h1>Usuarios registrados</h1>
-        <p class="texto-suave">Vista exclusiva del rol ADMIN, con datos obtenidos de la API. Las contraseñas no se muestran: en la base de datos solo existe su hash BCrypt.</p>
+        <nav class="pestanas" aria-label="Administración">
+            <a class="activo" th:href="@{/admin/usuarios}">Usuarios</a>
+            <a th:href="@{/admin/comentarios}">Moderación de comentarios</a>
+        </nav>
+
+        <h1>Gestión de usuarios</h1>
+        <p class="texto-suave">Vista exclusiva del rol ADMIN. Las cuentas no se borran: se desactivan, y pueden volver a activarse.
+            Las contraseñas no se muestran: en la base de datos solo existe su hash BCrypt.</p>
+
+        <div th:if="${mensaje}" class="alerta alerta-ok" th:text="${mensaje}">Listo</div>
+        <div th:if="${error}" class="alerta alerta-error" th:text="${error}">Error</div>
 
         <div class="tabla-wrap">
             <table class="tabla">
@@ -16,17 +26,67 @@
                     <th>Nombre</th>
                     <th>Correo</th>
                     <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="u : ${usuarios}">
+                <tr th:each="u : ${usuarios}" th:classappend="${!u.activo} ? 'fila-inactiva'">
                     <td th:text="${u.nombre}">Nombre</td>
                     <td th:text="${u.email}">correo</td>
                     <td><span class="badge" th:text="${u.rol}" th:classappend="${u.rol == 'ADMIN'} ? 'badge-destacado'">USER</span></td>
+                    <td th:text="${u.activo} ? 'Activa' : 'Desactivada'">Activa</td>
+                    <td class="acciones">
+                        <!-- Un administrador no puede cambiarse a sí mismo (también lo valida la API) -->
+                        <th:block th:unless="${u.email == #authentication.name}">
+                            <form th:action="@{/admin/usuarios/{id}/rol(id=${u.id})}" method="post" class="inline">
+                                <input type="hidden" name="rol" th:value="${u.rol == 'ADMIN'} ? 'USER' : 'ADMIN'">
+                                <button type="submit" class="btn btn-ghost btn-sm"
+                                        th:text="${u.rol == 'ADMIN'} ? 'Quitar admin' : 'Hacer admin'">Hacer admin</button>
+                            </form>
+                            <form th:action="@{/admin/usuarios/{id}/estado(id=${u.id})}" method="post" class="inline">
+                                <input type="hidden" name="activo" th:value="${!u.activo}">
+                                <button type="submit" class="btn btn-ghost btn-sm"
+                                        th:text="${u.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                            </form>
+                        </th:block>
+                        <span class="texto-suave" th:if="${u.email == #authentication.name}">Tu cuenta</span>
+                    </td>
                 </tr>
                 </tbody>
             </table>
         </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Crear cuenta</h2>
+        <form th:action="@{/admin/usuarios}" th:object="${nuevo}" method="post" class="formulario formulario-ancho" novalidate>
+            <div class="alerta alerta-error" th:if="${#fields.hasGlobalErrors()}" th:text="${#fields.globalErrors()[0]}">Error</div>
+            <div class="campos-3">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}" maxlength="60" required>
+                    <p class="error-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</p>
+                </div>
+                <div>
+                    <label for="email">Correo</label>
+                    <input id="email" type="email" th:field="*{email}" maxlength="100" required>
+                    <p class="error-campo" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Error</p>
+                </div>
+                <div>
+                    <label for="rol">Rol</label>
+                    <select id="rol" th:field="*{rol}">
+                        <option value="USER">USER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                    <p class="error-campo" th:if="${#fields.hasErrors('rol')}" th:errors="*{rol}">Error</p>
+                </div>
+            </div>
+            <label for="password">Contraseña inicial (mínimo 8 caracteres, con letras y números)</label>
+            <input id="password" type="password" th:field="*{password}" maxlength="64" autocomplete="new-password" required>
+            <p class="error-campo" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error</p>
+            <button type="submit" class="btn btn-primary">Crear cuenta</button>
+        </form>
     </section>
 </main>
 

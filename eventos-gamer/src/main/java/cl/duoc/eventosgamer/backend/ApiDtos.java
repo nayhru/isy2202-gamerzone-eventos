@@ -26,7 +26,25 @@ public final class ApiDtos {
     public record RegistroRequest(String nombre, String email, String password) {
     }
 
-    public record UsuarioDto(Long id, String nombre, String email, String rol) {
+    public record UsuarioDto(Long id, String nombre, String email, String rol, boolean activo) {
+    }
+
+    // ---- Experiencia 3: gestión de usuarios (S6) y moderación de comentarios (S7) ----
+
+    public record CrearUsuarioRequest(String nombre, String email, String password, String rol) {
+    }
+
+    public record CambioRolRequest(String rol) {
+    }
+
+    public record CambioEstadoRequest(boolean activo) {
+    }
+
+    public record ModerarRequest(String estado, String motivo) {
+    }
+
+    public record ComentarioModeracion(Long id, Long eventoId, String evento, String autor, String texto,
+                                       String estado, String motivo, int reportes, Instant creado) {
     }
 
     public record EventoResumen(Long id, String nombre, String resumen, Categoria categoria, String juego,
@@ -57,7 +75,7 @@ public final class ApiDtos {
     public record Video(String youtubeId, String titulo) {
     }
 
-    public record Comentario(String autor, String texto, Instant creado) {
+    public record Comentario(Long id, String autor, String texto, Instant creado, boolean propio) {
 
         public java.time.LocalDateTime creadoLocal() {
             return creado == null ? null : java.time.LocalDateTime.ofInstant(creado, java.time.ZoneId.of("America/Santiago"));

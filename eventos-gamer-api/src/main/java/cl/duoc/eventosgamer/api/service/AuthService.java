@@ -50,8 +50,10 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Demasiados intentos fallidos. Intenta más tarde");
         }
         Optional<Usuario> usuario = usuarios.findByEmail(email);
+        // Una cuenta desactivada recibe la misma respuesta genérica que una contraseña incorrecta:
+        // así no se revela qué cuentas existen ni cuáles fueron desactivadas.
         boolean ok = encoder.matches(req.password(), usuario.map(Usuario::getPasswordHash).orElse(HASH_RELLENO))
-                && usuario.isPresent();
+                && usuario.isPresent() && usuario.get().isActivo();
         if (!ok) {
             intentos.fallido(email);
             log.warn("Login fallido: {}", email);
@@ -73,14 +75,18 @@ public class AuthService {
         }
         Usuario u = usuarios.save(new Usuario(email, req.nombre().trim(), encoder.encode(req.password()), Rol.USER));
         log.info("Usuario registrado: {}", email);
-        return new UsuarioDto(u.getId(), u.getNombre(), u.getEmail(), u.getRol().name());
+        return aDto(u);
     }
 
     @Transactional(readOnly = true)
     public List<UsuarioDto> listar() {
         return usuarios.findAllByOrderByEmailAsc().stream()
-                .map(u -> new UsuarioDto(u.getId(), u.getNombre(), u.getEmail(), u.getRol().name()))
+                .map(AuthService::aDto)
                 .toList();
+    }
+
+    static UsuarioDto aDto(Usuario u) {
+        return new UsuarioDto(u.getId(), u.getNombre(), u.getEmail(), u.getRol().name(), u.isActivo());
     }
 
     static List<String> roles(Usuario u) {

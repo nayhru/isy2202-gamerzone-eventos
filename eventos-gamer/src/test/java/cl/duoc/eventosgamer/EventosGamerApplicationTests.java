@@ -180,7 +180,7 @@ class EventosGamerApplicationTests {
 
     private static EventoDetalle eventoDePrueba(String comentario) {
         Comunidad comunidad = new Comunidad("Camila Rojas", true, List.of(), List.of(new Video("dQw4w9WgXcQ", "Tráiler")),
-                4.5, 2, null, List.of(new Comentario("Diego", comentario, java.time.Instant.parse("2026-11-22T20:00:00Z"))), 1);
+                4.5, 2, null, List.of(new Comentario(7L, "Diego", comentario, java.time.Instant.parse("2026-11-22T20:00:00Z"), false)), 1);
         return new EventoDetalle(1L, "Liga Andina", "Resumen", "Descripción", Categoria.ESPORTS, "Valorant",
                 Modalidad.PRESENCIAL, LocalDate.of(2026, 12, 14), LocalTime.of(15, 0), "Santiago", "Movistar Arena",
                 null, "esports.svg", false, List.of(), List.of(), List.of(), Set.of(), List.of(), comunidad);

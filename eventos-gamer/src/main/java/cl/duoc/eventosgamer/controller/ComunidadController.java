@@ -140,6 +140,13 @@ public class ComunidadController {
                 () -> backend.comentar(id, limpio, SesionBackend.tokenActual()));
     }
 
+    // S7: reportar un comentario ofensivo o ilegal. Con 3 reportes se oculta hasta que un administrador lo revise.
+    @PostMapping("/eventos/{id}/comentarios/{comentarioId}/reporte")
+    public String reportar(@PathVariable long id, @PathVariable long comentarioId, RedirectAttributes redirect) {
+        return ejecutar(id, redirect, "Gracias, el comentario fue reportado para revisión",
+                () -> backend.reportarComentario(id, comentarioId, SesionBackend.tokenActual()));
+    }
+
     @PostMapping("/eventos/{id}/valoracion")
     public String valorar(@PathVariable long id, @RequestParam("estrellas") int estrellas, RedirectAttributes redirect) {
         if (estrellas < 1 || estrellas > 5) {

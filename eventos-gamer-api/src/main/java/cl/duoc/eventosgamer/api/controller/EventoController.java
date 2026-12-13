@@ -129,6 +129,13 @@ public class EventoController {
         comunidad.comentar(id, comentario, principal.getName());
     }
 
+    // Privada: reportar un comentario ofensivo o ilegal (S7). Con 3 reportes se oculta hasta revisión.
+    @PostMapping("/{id}/comentarios/{comentarioId}/reporte")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void reportar(@PathVariable @Positive long id, @PathVariable @Positive long comentarioId, Principal principal) {
+        comunidad.reportar(id, comentarioId, principal.getName());
+    }
+
     // Privada: valorar un evento de 1 a 5 estrellas (una valoración por usuario; si repite, se actualiza).
     @PutMapping("/{id}/valoracion")
     @ResponseStatus(HttpStatus.NO_CONTENT)

@@ -239,7 +239,7 @@ class BackendClientTest {
 
     @Test
     void registrarCreaElUsuario() {
-        responder(201, "{\"id\":5,\"nombre\":\"Ana\",\"email\":\"ana@gamerzone.cl\",\"rol\":\"USER\"}");
+        responder(201, "{\"id\":5,\"nombre\":\"Ana\",\"email\":\"ana@gamerzone.cl\",\"rol\":\"USER\",\"activo\":true}");
 
         UsuarioDto u = cliente.registrar("Ana", "ana@gamerzone.cl", "Clave.Segura1");
 
@@ -384,8 +384,8 @@ class BackendClientTest {
     @Test
     void usuariosDevuelveLaListaDelAdministrador() {
         responder(200, """
-                [{"id":1,"nombre":"Admin","email":"admin@gamerzone.cl","rol":"ADMIN"},
-                 {"id":2,"nombre":"Ana","email":"ana@gamerzone.cl","rol":"USER"}]""");
+                [{"id":1,"nombre":"Admin","email":"admin@gamerzone.cl","rol":"ADMIN","activo":true},
+                 {"id":2,"nombre":"Ana","email":"ana@gamerzone.cl","rol":"USER","activo":true}]""");
 
         List<UsuarioDto> usuarios = cliente.usuarios(TOKEN);
 
@@ -500,7 +500,6 @@ class BackendClientTest {
             401 | Credenciales inválidas o sesión expirada
             403 | No tienes permisos para este recurso
             404 | Recurso no encontrado
-            409 | El dato ya existe
             429 | Demasiados intentos fallidos. Intenta de nuevo en 15 minutos
             500 | Ocurrió un error al comunicarse con el servicio
             """)
@@ -517,7 +516,7 @@ class BackendClientTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"400", "413"})
+    @CsvSource({"400", "409", "413"})
     void erroresDeValidacionMuestranElMotivoDeLaApi(int status) {
         responder(status, "{\"status\":" + status
                 + ",\"error\":\"Bad Request\",\"mensaje\":\"Solo se aceptan imágenes JPG o PNG\"}");

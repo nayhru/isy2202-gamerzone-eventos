@@ -6,6 +6,8 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -37,7 +39,45 @@ public class Comentario {
     @Column(nullable = false, updatable = false)
     private Instant creado;
 
+    // Moderación (S7): los comentarios no se borran, se ocultan con un motivo visible para el administrador.
+    public enum Estado { PUBLICADO, OCULTO }
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 12)
+    private Estado estado = Estado.PUBLICADO;
+
+    @Column(name = "motivo_moderacion", length = 200)
+    private String motivoModeracion;
+
+    @Column(nullable = false)
+    private int reportes;
+
     protected Comentario() {
+    }
+
+    public Evento getEvento() {
+        return evento;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
+    public String getMotivoModeracion() {
+        return motivoModeracion;
+    }
+
+    public int getReportes() {
+        return reportes;
+    }
+
+    public void moderar(Estado nuevoEstado, String motivo) {
+        this.estado = nuevoEstado;
+        this.motivoModeracion = motivo;
+    }
+
+    public void sumarReporte() {
+        this.reportes++;
     }
 
     public Comentario(Evento evento, Usuario usuario, String texto) {

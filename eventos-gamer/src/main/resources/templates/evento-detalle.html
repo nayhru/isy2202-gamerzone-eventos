@@ -188,6 +188,11 @@
                     <span class="texto-suave" th:text="${#temporals.format(com.creadoLocal(), 'dd-MM-yyyy HH:mm')}">fecha</span>
                 </p>
                 <p th:text="${com.texto}">Comentario</p>
+                <!-- S7: cualquier usuario puede reportar un comentario ajeno; con 3 reportes se oculta hasta revisión -->
+                <form th:unless="${com.propio}" th:action="@{/eventos/{id}/comentarios/{cid}/reporte(id=${evento.id}, cid=${com.id})}"
+                      method="post" class="inline reportar">
+                    <button type="submit" class="btn btn-ghost btn-sm">Reportar</button>
+                </form>
             </li>
         </ul>
     </section>

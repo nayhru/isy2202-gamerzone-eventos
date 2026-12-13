@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Moderación de comentarios')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('admin')}"></header>
+
+<main class="contenedor">
+    <section class="seccion">
+        <nav class="pestanas" aria-label="Administración">
+            <a th:href="@{/admin/usuarios}">Usuarios</a>
+            <a class="activo" th:href="@{/admin/comentarios}">Moderación de comentarios</a>
+        </nav>
+
+        <h1>Moderación de comentarios</h1>
+        <p class="texto-suave">Los comentarios con lenguaje ofensivo, discriminación, amenazas o contenido ilegal se rechazan
+            automáticamente al publicarse. Los que la comunidad reporta 3 veces se ocultan hasta tu revisión.
+            Los comentarios no se borran: se ocultan con un motivo y pueden volver a publicarse.</p>
+
+        <div th:if="${mensaje}" class="alerta alerta-ok" th:text="${mensaje}">Listo</div>
+        <div th:if="${error}" class="alerta alerta-error" th:text="${error}">Error</div>
+
+        <p class="texto-suave" th:if="${#lists.isEmpty(comentarios)}">No hay comentarios para revisar.</p>
+        <ul class="comentarios" th:unless="${#lists.isEmpty(comentarios)}">
+            <li th:each="c : ${comentarios}" th:classappend="${c.estado == 'OCULTO'} ? 'comentario-oculto'">
+                <p class="comentario-autor">
+                    <span><strong th:text="${c.autor}">Autor</strong> en
+                        <a class="link" th:href="@{/eventos/{id}(id=${c.eventoId})}" th:text="${c.evento}">Evento</a></span>
+                    <span>
+                        <span class="badge" th:text="${c.estado}" th:classappend="${c.estado == 'OCULTO'} ? 'badge-alerta'">PUBLICADO</span>
+                        <span class="texto-suave" th:text="${c.reportes} + ' reportes'">0 reportes</span>
+                    </span>
+                </p>
+                <!-- th:text escapa el contenido: el texto reportado se muestra tal cual, sin ejecutarse -->
+                <p th:text="${c.texto}">Comentario</p>
+                <p class="texto-suave" th:if="${c.motivo != null}" th:text="'Motivo: ' + ${c.motivo}">Motivo</p>
+                <form th:action="@{/admin/comentarios/{id}(id=${c.id})}" method="post" class="moderar">
+                    <th:block th:if="${c.estado == 'PUBLICADO'}">
+                        <input type="hidden" name="estado" value="OCULTO">
+                        <input type="text" name="motivo" maxlength="200" placeholder="Motivo (opcional)">
+                        <button type="submit" class="btn btn-ghost btn-sm">Ocultar</button>
+                    </th:block>
+                    <th:block th:if="${c.estado == 'OCULTO'}">
+                        <input type="hidden" name="estado" value="PUBLICADO">
+                        <button type="submit" class="btn btn-primary btn-sm">Publicar de nuevo</button>
+                    </th:block>
+                </form>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

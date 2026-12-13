@@ -33,7 +33,12 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriBuilder;
 
+import cl.duoc.eventosgamer.backend.ApiDtos.CambioEstadoRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.CambioRolRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.ComentarioModeracion;
 import cl.duoc.eventosgamer.backend.ApiDtos.ComentarioRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.CrearUsuarioRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.ModerarRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.Compartido;
 import cl.duoc.eventosgamer.backend.ApiDtos.CompartirRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.EventoDetalle;
@@ -236,6 +241,52 @@ public class BackendClient {
                 .retrieve().body(new ParameterizedTypeReference<List<Compartido>>() { }));
     }
 
+    // ---- Experiencia 3 ----
+
+    public void reportarComentario(long eventoId, long comentarioId, String token) {
+        llamar(() -> http.post().uri("/api/eventos/{id}/comentarios/{cid}/reporte", eventoId, comentarioId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .retrieve().toBodilessEntity());
+    }
+
+    public UsuarioDto crearUsuario(CrearUsuarioRequest usuario, String token) {
+        return llamar(() -> http.post().uri("/api/admin/usuarios")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(usuario)
+                .retrieve().body(UsuarioDto.class));
+    }
+
+    public UsuarioDto cambiarRol(long id, String rol, String token) {
+        return llamar(() -> http.put().uri("/api/admin/usuarios/{id}/rol", id)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new CambioRolRequest(rol))
+                .retrieve().body(UsuarioDto.class));
+    }
+
+    public UsuarioDto cambiarEstado(long id, boolean activo, String token) {
+        return llamar(() -> http.put().uri("/api/admin/usuarios/{id}/estado", id)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new CambioEstadoRequest(activo))
+                .retrieve().body(UsuarioDto.class));
+    }
+
+    public List<ComentarioModeracion> comentariosParaModerar(String token) {
+        return llamar(() -> http.get().uri("/api/admin/comentarios")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .retrieve().body(new ParameterizedTypeReference<List<ComentarioModeracion>>() { }));
+    }
+
+    public ComentarioModeracion moderar(long id, String estado, String motivo, String token) {
+        return llamar(() -> http.put().uri("/api/admin/comentarios/{id}", id)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new ModerarRequest(estado, motivo))
+                .retrieve().body(ComentarioModeracion.class));
+    }
+
     // Parte de archivo del multipart: el nombre es fijo, el original del usuario no se reenvía.
     private static final class ArchivoSubido extends ByteArrayResource {
 
@@ -278,11 +329,11 @@ public class BackendClient {
     private record ErrorApi(int status, String error, String mensaje) {
     }
 
-    // En errores de validación (400 y 413) se muestra el motivo que da la API (textos fijos escritos por nosotros,
+    // En errores de validación o conflicto (400, 409 y 413) se muestra el motivo que da la API (textos fijos escritos por nosotros,
     // nunca trazas). Para el resto de los errores se usa un mensaje genérico.
     private static Optional<String> mensajeDeValidacion(HttpStatusCodeException e) {
         int status = e.getStatusCode().value();
-        if (status != 400 && status != 413) {
+        if (status != 400 && status != 409 && status != 413) {
             return Optional.empty();
         }
         try {
