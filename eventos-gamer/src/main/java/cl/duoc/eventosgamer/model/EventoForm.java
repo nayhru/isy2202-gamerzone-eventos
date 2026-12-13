@@ -46,7 +46,7 @@ public class EventoForm {
 
     @NotBlank(message = "Ingresa la ciudad")
     @Size(max = 60, message = "Máximo 60 caracteres")
-    @Pattern(regexp = "^[\\p{L} .'-]*$", message = "La ciudad solo puede tener letras")
+    @Pattern(regexp = "^[\\p{L} .'’-]*$", message = "La ciudad solo puede tener letras")
     private String ciudad;
 
     @Size(max = 200, message = "Máximo 200 caracteres")

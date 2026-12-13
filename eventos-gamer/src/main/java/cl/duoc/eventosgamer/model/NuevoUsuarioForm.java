@@ -11,7 +11,7 @@ public class NuevoUsuarioForm {
 
     @NotBlank(message = "Ingresa el nombre")
     @Size(min = 2, max = 60, message = "El nombre debe tener entre 2 y 60 caracteres")
-    @Pattern(regexp = "^[\\p{L} '.-]*$", message = "El nombre solo puede tener letras, espacios, apóstrofos, puntos y guiones")
+    @Pattern(regexp = "^[\\p{L} '’.-]*$", message = "El nombre solo puede tener letras, espacios, apóstrofos, puntos y guiones")
     private String nombre;
 
     @NotBlank(message = "Ingresa el correo")

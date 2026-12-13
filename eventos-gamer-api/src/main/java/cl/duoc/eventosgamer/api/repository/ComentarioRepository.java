@@ -15,6 +15,6 @@ public interface ComentarioRepository extends JpaRepository<Comentario, Long> {
     List<Comentario> listar(@Param("eventoId") long eventoId, Pageable pagina);
 
     // Panel de moderación: primero los ocultos y los más reportados.
-    @Query("SELECT c FROM Comentario c JOIN FETCH c.usuario JOIN FETCH c.evento ORDER BY c.estado DESC, c.reportes DESC, c.creado DESC")
+    @Query("SELECT c FROM Comentario c JOIN FETCH c.usuario JOIN FETCH c.evento ORDER BY CASE WHEN c.estado = cl.duoc.eventosgamer.api.model.Comentario.Estado.OCULTO THEN 0 ELSE 1 END, c.reportes DESC, c.creado DESC")
     List<Comentario> paraModerar(Pageable pagina);
 }

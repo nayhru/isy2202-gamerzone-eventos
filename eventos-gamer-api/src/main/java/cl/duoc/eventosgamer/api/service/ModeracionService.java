@@ -52,8 +52,9 @@ public class ModeracionService {
             Map.entry("mierda", Categoria.LENGUAJE_OFENSIVO),
             Map.entry("imbecil", Categoria.LENGUAJE_OFENSIVO),
             Map.entry("maricon", Categoria.DISCURSO_DE_ODIO),
-            Map.entry("sudaca", Categoria.DISCURSO_DE_ODIO),
-            Map.entry("retrasado", Categoria.DISCURSO_DE_ODIO));
+            Map.entry("sudaca", Categoria.DISCURSO_DE_ODIO));
+    // "retrasado" se retiró de la lista porque las pruebas mostraron un falso positivo
+    // ("el torneo fue retrasado una hora"): una palabra con usos legítimos no se bloquea sola.
 
     // Frases (secuencias de palabras normalizadas).
     private static final Map<String, Categoria> FRASES = Map.ofEntries(

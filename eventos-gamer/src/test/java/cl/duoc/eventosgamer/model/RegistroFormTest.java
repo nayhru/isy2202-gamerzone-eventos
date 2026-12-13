@@ -69,6 +69,8 @@ class RegistroFormTest {
     // ñ, apóstrofos, guiones o de pueblos originarios son tan válidos como "Juan Pérez".
     @ParameterizedTest(name = "acepta \"{0}\"")
     @ValueSource(strings = {
+            // Regresión: apóstrofo tipográfico (teclados de iPhone y Mac)
+            "Bernardo O’Higgins",
             "María José O'Ryan",
             "José Ñancupil",
             "Ana Pérez-Cotapos",

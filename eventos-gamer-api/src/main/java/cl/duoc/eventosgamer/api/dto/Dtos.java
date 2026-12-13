@@ -37,7 +37,7 @@ public final class Dtos {
     }
 
     public record RegistroRequest(
-            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = "^[\\p{L} '.-]+$") String nombre,
+            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = "^[\\p{L} '’.-]+$") String nombre,
             @NotBlank @Email @Size(max = 100) String email,
             @NotBlank @Size(min = 8, max = 64) @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$") String password) {
     }
@@ -48,7 +48,7 @@ public final class Dtos {
     // ---- Experiencia 3: gestión de usuarios (S6) y moderación de comentarios (S7) ----
 
     public record CrearUsuarioRequest(
-            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = "^[\\p{L} '.-]+$") String nombre,
+            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = "^[\\p{L} '’.-]+$") String nombre,
             @NotBlank @Email @Size(max = 100) String email,
             @NotBlank @Size(min = 8, max = 64) @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$") String password,
             @NotNull Rol rol) {
@@ -110,7 +110,7 @@ public final class Dtos {
             @NotNull Modalidad modalidad,
             @NotNull @FutureOrPresent LocalDate fecha,
             @NotNull LocalTime hora,
-            @NotBlank @Size(max = 60) @Pattern(regexp = "^[\\p{L} .'-]+$") String ciudad,
+            @NotBlank @Size(max = 60) @Pattern(regexp = "^[\\p{L} .'’-]+$") String ciudad,
             @Size(max = 200) String direccion,
             @Size(max = 200) @Pattern(regexp = "^https://[^\\s<>\"']+$") String enlaceTransmision) {
     }

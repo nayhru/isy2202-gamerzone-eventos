@@ -124,7 +124,7 @@ class EventoFormTest {
 
     // Sesgo: los nombres de ciudades chilenas con ñ, tildes o apóstrofos deben aceptarse igual que "Santiago".
     @ParameterizedTest(name = "acepta la ciudad \"{0}\"")
-    @ValueSource(strings = {"Ñuñoa", "Concón", "Viña del Mar", "Río Ibáñez", "O'Higgins", "Puerto Natales"})
+    @ValueSource(strings = {"Ñuñoa", "Concón", "Viña del Mar", "Río Ibáñez", "O'Higgins", "Puerto Natales", "O’Higgins"})
     @DisplayName("Sesgo: acepta ciudades con ñ, tildes y apóstrofos")
     void aceptaCiudadesDiversas(String ciudad) {
         // Arrange
