@@ -30,11 +30,11 @@ Todas las clases de prueba siguen el patrón AAA (comentarios `// Arrange`, `// 
 | `model.Catalogos` | `model.CatalogosTest` | Orden y emojis de `AVATARES`; `JUEGOS_EVENTO` = `JUEGOS` + "Varios"; listas inmutables | No |
 | `model.Categoria` | `model.CategoriaTest` | `getEtiqueta()` de las 5 categorías; `valueOf` rechaza valores inventados | No |
 | `model.Destino` | `model.DestinoTest` | `enlace()` para SITIO (null), X, Facebook y WhatsApp con codificación URL; `esRedSocial()`; `getEtiqueta()` | Sí: un texto malicioso queda codificado y no puede cambiar el destino (sin open redirect) |
-| `model.EventoForm` | `model.EventoFormTest` | Getters/setters; formulario vacío; fecha pasada; enlace no https o con caracteres peligrosos; ciudad con símbolos | Sí: acepta ciudades con ñ, tildes y apóstrofos (Ñuñoa, Concón, Río Ibáñez, O'Higgins) |
+| `model.EventoForm` | `model.EventoFormTest` | Getters/setters; formulario vacío; fecha pasada; enlace no https o con caracteres peligrosos; ciudad con símbolos | Sí: acepta ciudades con ñ, tildes y apóstrofos (Ñuñoa, Concón, Río Ibáñez, O'Higgins y O’Higgins con apóstrofo tipográfico) |
 | `model.Modalidad` | `model.ModalidadTest` | `getEtiqueta()`; lista cerrada | No |
 | `model.NuevoUsuarioForm` | `model.NuevoUsuarioFormTest` | Rol por defecto USER; getters/setters; correo y contraseña inválidos | Sí: acepta nombres diversos igual que el registro público; rechaza solo nombres inválidos; reglas de contraseña idénticas para USER y ADMIN |
 | `model.Perfil` | `model.PerfilTest` | Valores por defecto; getters/setters; `setJuegos(null)` deja lista vacía; gamertag inválido; más de 10 juegos; avatar vacío | No |
-| `model.RegistroForm` | `model.RegistroFormTest` | Registro válido; nombre largo; contraseñas débiles; correos inválidos; confirmación obligatoria | Sí: acepta María José O'Ryan, José Ñancupil, Ana Pérez-Cotapos, Pía Ñuñoa, Zoë Saldaña, Nguyễn Văn An, Ayelén Quispe Mamani, D'Arcy St. John, Li; rechaza solo vacíos, una letra, números, HTML o inyección SQL |
+| `model.RegistroForm` | `model.RegistroFormTest` | Registro válido; nombre largo; contraseñas débiles; correos inválidos; confirmación obligatoria | Sí: acepta María José O'Ryan, José Ñancupil, Ana Pérez-Cotapos, Pía Ñuñoa, Zoë Saldaña, Nguyễn Văn An, Ayelén Quispe Mamani, D'Arcy St. John, Li, Bernardo O’Higgins; rechaza solo vacíos, una letra, números, HTML o inyección SQL |
 | `model.Servicio` | `model.ServicioTest` | `getEtiqueta()` y `getIcono()` de los 4 servicios | No |
 
 Además se mantiene `EventosGamerApplicationTests` (21 pruebas de integración MockMvc de la capa de seguridad:
@@ -47,7 +47,7 @@ hallazgos de ZAP, CSRF, login, XSS en comentarios, fotos y flujos de comunidad).
 | Clases de producción | 24 (sin contar los records internos de `ApiDtos`) |
 | Clases de prueba | 25 (una `<Clase>Test` por clase de producción, más `EventosGamerApplicationTests`) |
 | Métodos de prueba declarados (`@Test` y `@ParameterizedTest`) | 201 |
-| Ejecuciones de prueba (contando cada caso parametrizado) | 278, todas exitosas |
+| Ejecuciones de prueba (contando cada caso parametrizado) | 281, todas exitosas |
 | Cobertura de instrucciones | 99,68 % (3694 de 3706) |
 | Cobertura de líneas | 99,53 % (634 de 637) |
 | Cobertura de ramas | 98,97 % (193 de 195) |

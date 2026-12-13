@@ -7,7 +7,7 @@ Cada clase de producción tiene su clase de prueba `<Clase>Test` en el mismo paq
 Todas las pruebas siguen el patrón AAA (`// Arrange`, `// Act`, `// Assert`) y tienen `@DisplayName` en español.
 Las clases anidadas (records y enums dentro de otra clase) se prueban en la clase de prueba de su clase externa.
 
-Ejecución: `.\mvnw.cmd -B verify` → **BUILD SUCCESS**, 273 ejecuciones de prueba, 0 fallos, regla JaCoCo (≥ 90 %) cumplida.
+Ejecución: `.\mvnw.cmd -B verify` → **BUILD SUCCESS**, 276 ejecuciones de prueba, 0 fallos, regla JaCoCo (≥ 90 %) cumplida.
 
 ## Resumen
 
@@ -18,7 +18,7 @@ Ejecución: `.\mvnw.cmd -B verify` → **BUILD SUCCESS**, 273 ejecuciones de pru
 | Clase de pruebas de integración existente (`EventosGamerApiApplicationTests`) | 1 (19 pruebas, se mantiene) |
 | Total de clases de prueba | 44 |
 | Métodos de prueba (`@Test` + `@ParameterizedTest`) | 190 (171 nuevos + 19 de integración) |
-| Ejecuciones de prueba (contando cada caso parametrizado) | 273 |
+| Ejecuciones de prueba (contando cada caso parametrizado) | 276 |
 | Cobertura de instrucciones | **99,42 %** (4473 / 4499) |
 | Cobertura de líneas | **99,50 %** (790 / 794) |
 | Cobertura de ramas | **96,06 %** (244 / 254) |
@@ -52,7 +52,7 @@ privacidad o gobernanza (agrupados con `@Nested` y con un comentario que explica
 | `model.Servicio` | `ServicioTest` | `values`, `valueOf` en un `EnumSet` | No | 100 % |
 | `model.Usuario` | `UsuarioTest` | Constructor (cuenta activa por defecto), `setRol`, `setActivo` | No | 100 % |
 | `model.Valoracion` (y `Clave`) | `ValoracionTest` | `setEstrellas`, igualdad de la clave evento + usuario | No | 100 % |
-| `repository.ComentarioRepository` | `ComentarioRepositoryTest` (`@DataJpaTest`) | `listar` (solo publicados del evento, más nuevo primero), `paraModerar` (incluye ocultos, prioriza reportados) | No | interfaz |
+| `repository.ComentarioRepository` | `ComentarioRepositoryTest` (`@DataJpaTest`) | `listar` (solo publicados del evento, más nuevo primero), `paraModerar` (ocultos primero, luego los más reportados) | No | interfaz |
 | `repository.CompartidoRepository` | `CompartidoRepositoryTest` (`@DataJpaTest`) | `countByEventoId`, `recientesEnElSitio` (solo destino SITIO) | No | interfaz |
 | `repository.EventoRepository` | `EventoRepositoryTest` (`@DataJpaTest`) | `buscar` con filtros y sin distinguir mayúsculas, intento de inyección SQL tratado como texto, `ciudades`, `juegos`, `findTop4...` | No | interfaz |
 | `repository.FotoRepository` | `FotoRepositoryTest` (`@DataJpaTest`) | `listar` (proyección liviana), `countByEventoId`, `findByIdAndEventoId` (no entrega fotos de otro evento) | No | interfaz |
@@ -99,21 +99,24 @@ por eso aparecen como "interfaz"; sus consultas se validan contra H2 con `@DataJ
 | `service.AuthService` | 100 % | 15/16 | Combinación de la condición del login exitoso con usuario ausente (imposible: si no hay usuario, la clave nunca coincide) |
 | Resto de las clases | 100 % | — | — |
 
-## Observaciones encontradas durante las pruebas (código de producción no modificado)
+## Sesgos y defectos que encontraron las pruebas (corregidos)
 
-1. **`ComentarioRepository.paraModerar` ordena los publicados antes que los ocultos.** El comentario dice "primero los
-   ocultos y los más reportados", pero la consulta usa `ORDER BY c.estado DESC` sobre una columna `VARCHAR`
-   (`db/05_sumativa3.sql`); como `'PUBLICADO' > 'OCULTO'` alfabéticamente, en orden descendente aparecen primero los
-   publicados. La prueba valida solo lo que sí se cumple (incluye ambos estados y, dentro del mismo estado, prioriza los
-   más reportados).
-2. **Posible falso positivo en el filtro de moderación: "retrasado".** La palabra está en la lista como discurso de odio,
-   pero también es un uso legítimo y frecuente en un sitio de eventos ("el torneo fue retrasado una hora"). Un comentario
-   así se rechazaría. No se escribió una prueba que falle; queda como mejora propuesta (por ejemplo, revisar el contexto
-   o quitarla de la lista de palabras sueltas).
-3. **Apóstrofo tipográfico en nombres.** La validación de nombres acepta el apóstrofo recto (`O'Ryan`), pero no el
-   apóstrofo tipográfico `’` (U+2019) que insertan por defecto los teclados de iOS y macOS, por lo que "O’Higgins"
-   escrito desde un celular sería rechazado. Es un sesgo menor de accesibilidad; se propone normalizar `’` a `'` antes
-   de validar.
-4. **Regla del último administrador con admins inactivos.** Al degradar a un ADMIN que ya está desactivado, el servicio
-   igual exige que haya más de un admin activo, aunque esa acción no reduce la cantidad de admins activos. Es una
-   restricción más estricta de lo necesario, no un problema de seguridad.
+Las pruebas de sesgo no solo confirmaron el comportamiento esperado: encontraron tres problemas reales en el código
+de producción. Cada uno se corrigió y quedó una prueba de regresión que falla si el problema vuelve.
+
+1. **Falso positivo en el filtro de moderación: "retrasado".** La palabra estaba en la lista de discurso de odio, pero
+   en un sitio de eventos es de uso legítimo ("el torneo fue retrasado una hora"). Se retiró de la lista de palabras
+   sueltas. Regresión: `ModeracionServiceTest` > FalsosPositivos ("El torneo fue retrasado una hora por la lluvia").
+2. **Apóstrofo tipográfico en nombres y ciudades.** Se aceptaba `O'Ryan` con apóstrofo recto, pero no `O’Higgins` con
+   el apóstrofo tipográfico (U+2019) que insertan los teclados de iOS y macOS. Se agregó `’` a los patrones de nombre y
+   ciudad en la API (`Dtos`) y en el frontend (`RegistroForm`, `NuevoUsuarioForm`, `EventoForm`). Regresión:
+   `DtosTest`, `RegistroFormTest` y `EventoFormTest` ("Bernardo O’Higgins", "María José O’Ryan", "O’Higgins").
+3. **Orden de la bandeja de moderación.** `paraModerar` ordenaba `estado DESC` sobre un texto, y como
+   `'PUBLICADO' > 'OCULTO'` los comentarios ocultos quedaban al final. Se cambió por un `CASE` explícito: primero los
+   ocultos, luego los más reportados. Regresión: `ComentarioRepositoryTest`.
+
+## Observación pendiente (no es un problema de seguridad)
+
+- **Regla del último administrador con admins inactivos.** Al degradar a un ADMIN que ya está desactivado, el servicio
+  igual exige que haya más de un admin activo, aunque esa acción no reduce la cantidad de admins activos. Es una
+  restricción más estricta de lo necesario y se deja así por prudencia.
