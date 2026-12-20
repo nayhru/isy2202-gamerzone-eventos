@@ -31,6 +31,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import cl.duoc.eventosgamer.backend.ApiDtos.Compartido;
 import cl.duoc.eventosgamer.backend.ApiDtos.EventoResumen;
 import cl.duoc.eventosgamer.backend.ApiDtos.Inicio;
+import cl.duoc.eventosgamer.backend.ApiDtos.Publicidad;
 import cl.duoc.eventosgamer.backend.BackendClient;
 import cl.duoc.eventosgamer.config.SesionBackend;
 import cl.duoc.eventosgamer.model.Categoria;
@@ -107,6 +108,84 @@ class HomeControllerTest {
 
         // Assert
         verify(backend, never()).compartidos(anyString());
+    }
+
+    // ---------- EFT: publicidad administrada por las empresas ----------
+
+    @Test
+    @DisplayName("La publicidad de la sección INICIO se lee de la API y se muestra con su oferta y enlace seguro")
+    void publicidadDeInicio() throws Exception {
+        // Arrange
+        when(backend.publicidad("INICIO")).thenReturn(List.of(
+                new Publicidad("NovaGear", "Periféricos para competir", "20% dcto.", 2, "https://novagear.cl"),
+                new Publicidad("PixelFuel", "La bebida oficial de las LAN parties", null, 3, null)));
+
+        // Act
+        String html = mvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeExists("publicidad"))
+                .andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("Marcas asociadas", "NovaGear", "20% dcto.", "pub-2", "PixelFuel", "pub-3",
+                "href=\"https://novagear.cl\"", "rel=\"noopener noreferrer nofollow\"",
+                "href=\"/registro/empresa\"");
+        assertThat(contar(html, "Visitar sitio")).isEqualTo(1);
+        assertThat(contar(html, "pub-cta")).isEqualTo(1);
+        verify(backend).publicidad("INICIO");
+    }
+
+    // Seguridad: el estilo del aviso sale de una lista fija y el texto de la empresa se muestra escapado.
+    @Test
+    @DisplayName("Seguridad: un estilo fuera de rango usa el estilo 1 y el texto con HTML se escapa")
+    void publicidadConDatosManipulados() throws Exception {
+        // Arrange
+        when(backend.publicidad("INICIO")).thenReturn(List.of(
+                new Publicidad("<b>Marca</b>", "<script>alert('xss')</script>", null, 99, null),
+                new Publicidad("Otra", "Mensaje de otra marca", null, 0, null)));
+
+        // Act
+        String html = mvc.perform(get("/")).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("&lt;b&gt;Marca&lt;/b&gt;", "&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;")
+                .doesNotContain("<script>alert").doesNotContain("pub-99").doesNotContain("pub-0");
+        assertThat(contar(html, "publicidad pub-1")).isEqualTo(2);
+    }
+
+    @Test
+    @DisplayName("Sin avisos activos no se muestra la sección de marcas")
+    void sinPublicidadNoHaySeccion() throws Exception {
+        // Arrange
+        when(backend.publicidad("INICIO")).thenReturn(List.of());
+
+        // Act
+        String html = mvc.perform(get("/")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).doesNotContain("Marcas asociadas").doesNotContain("class=\"publicidad");
+    }
+
+    @Test
+    @DisplayName("Con sesión se muestran los avisos, pero no la invitación a registrar una empresa")
+    void conSesionNoSeInvitaARegistrarEmpresa() throws Exception {
+        // Arrange
+        var auth = new UsernamePasswordAuthenticationToken("gamer1@eventosgamer.cl", null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER")));
+        auth.setDetails(new SesionBackend("jwt", "Camila"));
+        when(backend.publicidad("INICIO")).thenReturn(List.of(
+                new Publicidad("NovaGear", "Periféricos para competir", null, 1, null)));
+
+        // Act
+        String html = mvc.perform(get("/").with(authentication(auth))).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("Marcas asociadas", "NovaGear").doesNotContain("href=\"/registro/empresa\"")
+                .doesNotContain("Mis marcas");
+    }
+
+    private static int contar(String texto, String patron) {
+        return texto.split(java.util.regex.Pattern.quote(patron), -1).length - 1;
     }
 
     @Test

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import cl.duoc.eventosgamer.backend.BackendClient;
 import cl.duoc.eventosgamer.backend.BackendException;
+import cl.duoc.eventosgamer.model.RegistroEmpresaForm;
 import cl.duoc.eventosgamer.model.RegistroForm;
 import jakarta.validation.Valid;
 
@@ -54,5 +55,37 @@ public class AuthController {
         registroForm.setPassword(null);
         registroForm.setConfirmarPassword(null);
         return "registro";
+    }
+
+    // ---- EFT: registro de cuentas de empresa ----
+
+    @GetMapping("/registro/empresa")
+    public String registroEmpresa(Model model) {
+        model.addAttribute("registroEmpresaForm", new RegistroEmpresaForm());
+        return "registro-empresa";
+    }
+
+    @PostMapping("/registro/empresa")
+    public String registrarEmpresa(@Valid @ModelAttribute RegistroEmpresaForm registroEmpresaForm, BindingResult result) {
+        if (registroEmpresaForm.getPassword() != null
+                && !registroEmpresaForm.getPassword().equals(registroEmpresaForm.getConfirmarPassword())) {
+            result.rejectValue("confirmarPassword", "noCoincide", "Las contraseñas no coinciden");
+        }
+        if (!result.hasErrors()) {
+            try {
+                backend.registrarEmpresa(registroEmpresaForm.getNombre().trim(), registroEmpresaForm.getCorreo(),
+                        registroEmpresaForm.getPassword());
+                return "redirect:/login?registrado";
+            } catch (BackendException e) {
+                if (e.getStatus() == 409) {
+                    result.rejectValue("correo", "duplicado", "Ya existe una cuenta con ese correo");
+                } else {
+                    result.reject("backend", e.getMessage());
+                }
+            }
+        }
+        registroEmpresaForm.setPassword(null);
+        registroEmpresaForm.setConfirmarPassword(null);
+        return "registro-empresa";
     }
 }

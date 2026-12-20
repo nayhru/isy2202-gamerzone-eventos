@@ -148,6 +148,10 @@
 					<!-- OSS Index exige credenciales y el analizador .NET requiere dotnet: no aplican a este proyecto -->
 					<ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
 					<assemblyAnalyzerEnabled>false</assemblyAnalyzerEnabled>
+					<!-- EFT: falsos positivos revisados y justificados (ver el archivo) -->
+					<suppressionFiles>
+						<suppressionFile>dependency-check-suppression.xml</suppressionFile>
+					</suppressionFiles>
 				</configuration>
 			</plugin>
 		</plugins>

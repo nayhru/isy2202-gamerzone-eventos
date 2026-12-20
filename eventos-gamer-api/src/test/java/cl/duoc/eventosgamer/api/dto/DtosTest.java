@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.AfterAll;
@@ -30,8 +31,12 @@ import cl.duoc.eventosgamer.api.dto.Dtos.EventoResumen;
 import cl.duoc.eventosgamer.api.dto.Dtos.ItemAgendaDto;
 import cl.duoc.eventosgamer.api.dto.Dtos.LoginRequest;
 import cl.duoc.eventosgamer.api.dto.Dtos.LoginResponse;
+import cl.duoc.eventosgamer.api.dto.Dtos.MarcaDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.MarcaRequest;
 import cl.duoc.eventosgamer.api.dto.Dtos.ModerarRequest;
 import cl.duoc.eventosgamer.api.dto.Dtos.PerfilDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.PublicidadDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.RegistroEmpresaRequest;
 import cl.duoc.eventosgamer.api.dto.Dtos.RegistroRequest;
 import cl.duoc.eventosgamer.api.dto.Dtos.UsuarioDto;
 import cl.duoc.eventosgamer.api.dto.Dtos.ValoracionRequest;
@@ -39,9 +44,12 @@ import cl.duoc.eventosgamer.api.model.Categoria;
 import cl.duoc.eventosgamer.api.model.Comentario;
 import cl.duoc.eventosgamer.api.model.Evento;
 import cl.duoc.eventosgamer.api.model.ItemAgenda;
+import cl.duoc.eventosgamer.api.model.Marca;
 import cl.duoc.eventosgamer.api.model.Modalidad;
 import cl.duoc.eventosgamer.api.model.Rol;
+import cl.duoc.eventosgamer.api.model.SeccionPublicidad;
 import cl.duoc.eventosgamer.api.model.Servicio;
+import cl.duoc.eventosgamer.api.model.Usuario;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
@@ -156,6 +164,100 @@ class DtosTest {
         assertThat(validador.validate(new ModerarRequest(null, null))).isNotEmpty();
     }
 
+    // EFT: marcas de empresas y su publicidad.
+    @Nested
+    @DisplayName("Marcas y publicidad de empresas")
+    class Marcas {
+
+        private Marca marca() {
+            Marca m = new Marca(new Usuario("marcas@hyperx.cl", "HyperX Chile", "$2a$10$hash", Rol.EMPRESA));
+            ReflectionTestUtils.setField(m, "id", 4L);
+            m.setNombre("HyperX");
+            m.setMensaje("Audífonos gamer con sonido envolvente");
+            m.setOferta("20% dcto");
+            m.setTema(2);
+            m.setSitioWeb("https://hyperx.cl");
+            m.getSecciones().add(SeccionPublicidad.INICIO);
+            m.getEventos().add(9L);
+            m.getEventos().add(2L);
+            return m;
+        }
+
+        private MarcaRequest solicitud(String nombre, Integer tema, String sitioWeb, Set<Long> eventos) {
+            return new MarcaRequest(nombre, "Audífonos gamer con sonido envolvente", null, tema, sitioWeb,
+                    Set.of(SeccionPublicidad.INICIO), eventos, true);
+        }
+
+        @Test
+        @DisplayName("MarcaDto.de copia la marca con los eventos ordenados y secciones inmutables")
+        void marcaDtoDe() {
+            // Arrange
+            Marca m = marca();
+
+            // Act
+            MarcaDto d = MarcaDto.de(m);
+
+            // Assert
+            assertThat(d.id()).isEqualTo(4L);
+            assertThat(d.nombre()).isEqualTo("HyperX");
+            assertThat(d.oferta()).isEqualTo("20% dcto");
+            assertThat(d.tema()).isEqualTo(2);
+            assertThat(d.sitioWeb()).isEqualTo("https://hyperx.cl");
+            assertThat(d.secciones()).containsExactly(SeccionPublicidad.INICIO);
+            assertThat(d.eventos()).containsExactly(2L, 9L);
+            assertThat(d.activa()).isTrue();
+            m.getSecciones().add(SeccionPublicidad.BUSQUEDA);
+            assertThat(d.secciones()).as("el DTO no cambia si después cambia la entidad").hasSize(1);
+        }
+
+        @Test
+        @DisplayName("PublicidadDto.de expone solo la publicidad, nunca el correo ni datos de la cuenta de la empresa")
+        void publicidadDtoDe() {
+            // Arrange
+            Marca m = marca();
+
+            // Act
+            PublicidadDto p = PublicidadDto.de(m);
+
+            // Assert
+            assertThat(p).isEqualTo(new PublicidadDto("HyperX", "Audífonos gamer con sonido envolvente", "20% dcto", 2,
+                    "https://hyperx.cl"));
+            assertThat(p.toString()).doesNotContain("marcas@hyperx.cl", "HyperX Chile", "$2a$10$hash");
+        }
+
+        @Test
+        @DisplayName("Una marca válida pasa la validación; tema fuera de 1 a 3, enlaces no https o eventos inválidos no")
+        void validacionMarca() {
+            // Arrange
+            MarcaRequest valida = solicitud("Logitech G", 1, "https://logitechg.com/es-cl", Set.of(1L, 2L));
+
+            // Act - Assert
+            assertThat(validador.validate(valida)).isEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 0, null, Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 4, null, Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", null, null, Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 1, "http://inseguro.cl", Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 1, "javascript:alert(1)", Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 1, "https://x.cl/\"onmouseover=", Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 1, null, Set.of(-1L)))).isNotEmpty();
+            assertThat(validador.validate(solicitud("<b>Marca</b>", 1, null, Set.of()))).isNotEmpty();
+            assertThat(validador.validate(solicitud("Logitech G", 1, null, null))).isNotEmpty();
+        }
+
+        @Test
+        @DisplayName("El registro de empresa acepta razones sociales reales y exige una contraseña con letras y números")
+        void validacionRegistroEmpresa() {
+            // Arrange
+            RegistroEmpresaRequest valida = new RegistroEmpresaRequest("Comercial Ñuñoa & Cía. Ltda.", "contacto@nunoa.cl", "Empresa2026");
+
+            // Act - Assert
+            assertThat(validador.validate(valida)).isEmpty();
+            assertThat(validador.validate(new RegistroEmpresaRequest("<script>", "contacto@nunoa.cl", "Empresa2026"))).isNotEmpty();
+            assertThat(validador.validate(new RegistroEmpresaRequest("Empresa", "no-es-correo", "Empresa2026"))).isNotEmpty();
+            assertThat(validador.validate(new RegistroEmpresaRequest("Empresa", "contacto@nunoa.cl", "solotexto"))).isNotEmpty();
+        }
+    }
+
     // Ética / no discriminación: los nombres reales de Chile y del mundo (tildes, ñ, apellidos compuestos,
     // apóstrofos, nombres mapuche o vietnamitas) deben aceptarse; solo se rechazan caracteres que no forman nombres.
     @Nested
@@ -219,7 +321,8 @@ class DtosTest {
         void sinCamposDeContrasena() {
             // Arrange
             List<Class<?>> salidas = List.of(UsuarioDto.class, ComentarioDto.class, LoginResponse.class,
-                    ComentarioModeracionDto.class, EventoDetalle.class, PerfilDto.class);
+                    ComentarioModeracionDto.class, EventoDetalle.class, PerfilDto.class, MarcaDto.class,
+                    PublicidadDto.class);
 
             // Act
             List<String> campos = salidas.stream().flatMap(t -> componentes(t).stream()).toList();

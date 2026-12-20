@@ -36,7 +36,8 @@
                 <form th:action="@{/admin/comentarios/{id}(id=${c.id})}" method="post" class="moderar">
                     <th:block th:if="${c.estado == 'PUBLICADO'}">
                         <input type="hidden" name="estado" value="OCULTO">
-                        <input type="text" name="motivo" maxlength="200" placeholder="Motivo (opcional)">
+                        <label for="motivo" th:for="'motivo-' + ${c.id}" class="solo-lector">Motivo para ocultar el comentario</label>
+                        <input type="text" id="motivo" th:id="'motivo-' + ${c.id}" name="motivo" maxlength="200" placeholder="Motivo (opcional)">
                         <button type="submit" class="btn btn-ghost btn-sm">Ocultar</button>
                     </th:block>
                     <th:block th:if="${c.estado == 'OCULTO'}">

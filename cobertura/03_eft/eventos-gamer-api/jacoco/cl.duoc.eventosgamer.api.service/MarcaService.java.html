@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MarcaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">MarcaService.java</span></div><h1>MarcaService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.MarcaDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.MarcaRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.PublicidadDto;
+import cl.duoc.eventosgamer.api.model.Evento;
+import cl.duoc.eventosgamer.api.model.Marca;
+import cl.duoc.eventosgamer.api.model.Rol;
+import cl.duoc.eventosgamer.api.model.SeccionPublicidad;
+import cl.duoc.eventosgamer.api.model.Usuario;
+import cl.duoc.eventosgamer.api.repository.EventoRepository;
+import cl.duoc.eventosgamer.api.repository.MarcaRepository;
+import cl.duoc.eventosgamer.api.repository.UsuarioRepository;
+
+// EFT: portal de empresas. Cada empresa gestiona solo sus marcas, elige dónde se muestra su publicidad
+// y en qué eventos estará presente.
+@Service
+public class MarcaService {
+
+<span class="fc" id="L31">    private static final Logger log = LoggerFactory.getLogger(MarcaService.class);</span>
+    static final int MAX_MARCAS = 10;
+
+    private final MarcaRepository marcas;
+    private final UsuarioRepository usuarios;
+    private final EventoRepository eventos;
+
+<span class="fc" id="L38">    public MarcaService(MarcaRepository marcas, UsuarioRepository usuarios, EventoRepository eventos) {</span>
+<span class="fc" id="L39">        this.marcas = marcas;</span>
+<span class="fc" id="L40">        this.usuarios = usuarios;</span>
+<span class="fc" id="L41">        this.eventos = eventos;</span>
+<span class="fc" id="L42">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;MarcaDto&gt; mias(String email) {
+<span class="fc" id="L46">        return marcas.findByEmpresaEmailOrderByNombreAsc(email).stream().map(MarcaDto::de).toList();</span>
+    }
+
+    @Transactional
+    public MarcaDto crear(String email, MarcaRequest req) {
+<span class="fc" id="L51">        Usuario empresa = usuarios.findByEmail(email)</span>
+<span class="fc bfc" id="L52" title="All 4 branches covered.">                .filter(u -&gt; u.getRol() == Rol.EMPRESA &amp;&amp; u.isActivo())</span>
+<span class="fc" id="L53">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;Solo una cuenta de empresa puede registrar marcas&quot;));</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (marcas.findByEmpresaEmailOrderByNombreAsc(email).size() &gt;= MAX_MARCAS) {</span>
+<span class="fc" id="L55">            throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;Alcanzaste el máximo de &quot; + MAX_MARCAS + &quot; marcas&quot;);</span>
+        }
+<span class="fc" id="L57">        Marca m = new Marca(empresa);</span>
+<span class="fc" id="L58">        aplicar(m, req);</span>
+<span class="fc" id="L59">        Marca guardada = marcas.save(m);</span>
+<span class="fc" id="L60">        log.info(&quot;Empresa {} registró la marca {}&quot;, email, guardada.getId());</span>
+<span class="fc" id="L61">        return MarcaDto.de(guardada);</span>
+    }
+
+    // Control de acceso a nivel de objeto (OWASP A01 / IDOR): la marca se busca solo entre las de esta empresa.
+    @Transactional
+    public MarcaDto actualizar(String email, long id, MarcaRequest req) {
+<span class="fc" id="L67">        Marca m = marcas.findByIdAndEmpresaEmail(id, email).orElseThrow(() -&gt; {</span>
+<span class="fc" id="L68">            log.warn(&quot;Empresa {} intentó modificar la marca {} que no le pertenece o no existe&quot;, email, id);</span>
+<span class="fc" id="L69">            return new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Marca no encontrada&quot;);</span>
+        });
+<span class="fc" id="L71">        aplicar(m, req);</span>
+<span class="fc" id="L72">        log.info(&quot;Empresa {} actualizó la marca {}&quot;, email, id);</span>
+<span class="fc" id="L73">        return MarcaDto.de(m);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;PublicidadDto&gt; publicidad(SeccionPublicidad seccion) {
+<span class="fc" id="L78">        return marcas.activasEnSeccion(seccion).stream().map(PublicidadDto::de).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;PublicidadDto&gt; presentesEnEvento(long eventoId) {
+<span class="fc" id="L83">        return marcas.presentesEnEvento(eventoId).stream().map(PublicidadDto::de).toList();</span>
+    }
+
+    private void aplicar(Marca m, MarcaRequest req) {
+<span class="fc" id="L87">        Set&lt;Long&gt; pedidos = new HashSet&lt;&gt;(req.eventos());</span>
+<span class="fc" id="L88">        Set&lt;Long&gt; existentes = new HashSet&lt;&gt;(eventos.findAllById(pedidos).stream().map(Evento::getId).toList());</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        if (!existentes.equals(pedidos)) {</span>
+<span class="fc" id="L90">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Uno o más eventos seleccionados no existen&quot;);</span>
+        }
+<span class="fc" id="L92">        m.setNombre(req.nombre().trim());</span>
+<span class="fc" id="L93">        m.setMensaje(req.mensaje().trim());</span>
+<span class="fc" id="L94">        m.setOferta(vacioANulo(req.oferta()));</span>
+<span class="fc" id="L95">        m.setTema(req.tema());</span>
+<span class="fc" id="L96">        m.setSitioWeb(vacioANulo(req.sitioWeb()));</span>
+<span class="fc" id="L97">        m.setActiva(req.activa());</span>
+<span class="fc" id="L98">        m.getSecciones().clear();</span>
+<span class="fc" id="L99">        m.getSecciones().addAll(req.secciones());</span>
+<span class="fc" id="L100">        m.getEventos().clear();</span>
+<span class="fc" id="L101">        m.getEventos().addAll(pedidos);</span>
+<span class="fc" id="L102">    }</span>
+
+    private static String vacioANulo(String s) {
+<span class="fc bfc" id="L105" title="All 4 branches covered.">        return s == null || s.isBlank() ? null : s.trim();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

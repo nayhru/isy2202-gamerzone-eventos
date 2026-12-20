@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmpresaController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.controller</a> &gt; <span class="el_source">EmpresaController.java</span></div><h1>EmpresaController.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.controller;
+
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.Marca;
+import cl.duoc.eventosgamer.backend.ApiDtos.MarcaRequest;
+import cl.duoc.eventosgamer.backend.BackendClient;
+import cl.duoc.eventosgamer.backend.BackendException;
+import cl.duoc.eventosgamer.config.SesionBackend;
+import cl.duoc.eventosgamer.model.MarcaForm;
+import cl.duoc.eventosgamer.model.SeccionPublicidad;
+import jakarta.validation.Valid;
+
+// EFT: portal de empresas (solo rol EMPRESA, lo exige SecurityConfig y también la API).
+// La empresa gestiona sus marcas, elige en qué secciones aparece su publicidad y en qué eventos estará presente.
+@Controller
+public class EmpresaController {
+
+    private static final String VISTA_FORM = &quot;empresa-marca&quot;;
+    private static final String REDIRECT_LISTA = &quot;redirect:/empresa/marcas&quot;;
+
+    private final BackendClient backend;
+
+<span class="fc" id="L36">    public EmpresaController(BackendClient backend) {</span>
+<span class="fc" id="L37">        this.backend = backend;</span>
+<span class="fc" id="L38">    }</span>
+
+    @GetMapping(&quot;/empresa/marcas&quot;)
+    public String marcas(Model model) {
+<span class="fc" id="L42">        model.addAttribute(&quot;marcas&quot;, backend.misMarcas(SesionBackend.tokenActual()));</span>
+<span class="fc" id="L43">        model.addAttribute(&quot;nombresEventos&quot;, backend.buscar(null, null, null, null, null, null).stream()</span>
+<span class="fc" id="L44">                .collect(Collectors.toMap(e -&gt; e.id(), e -&gt; e.nombre())));</span>
+<span class="fc" id="L45">        model.addAttribute(&quot;etiquetasSecciones&quot;, Arrays.stream(SeccionPublicidad.values())</span>
+<span class="fc" id="L46">                .collect(Collectors.toMap(Enum::name, SeccionPublicidad::getEtiqueta)));</span>
+<span class="fc" id="L47">        return &quot;empresa-marcas&quot;;</span>
+    }
+
+    @GetMapping(&quot;/empresa/marcas/nueva&quot;)
+    public String nueva(Model model) {
+<span class="fc" id="L52">        model.addAttribute(&quot;marca&quot;, new MarcaForm());</span>
+<span class="fc" id="L53">        return formulario(model, null);</span>
+    }
+
+    @PostMapping(&quot;/empresa/marcas/nueva&quot;)
+    public String crear(@Valid @ModelAttribute(&quot;marca&quot;) MarcaForm form, BindingResult result, Model model,
+                        RedirectAttributes redirect) {
+<span class="fc" id="L59">        return guardar(form, result, model, redirect, null);</span>
+    }
+
+    // Si la marca no es de esta empresa, la API responde 404 y se muestra la página de error genérica.
+    @GetMapping(&quot;/empresa/marcas/{id}&quot;)
+    public String editar(@PathVariable long id, Model model) {
+<span class="fc" id="L65">        Marca marca = backend.misMarcas(SesionBackend.tokenActual()).stream()</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">                .filter(m -&gt; m.id() == id)</span>
+<span class="fc" id="L67">                .findFirst()</span>
+<span class="fc" id="L68">                .orElseThrow(() -&gt; new BackendException(404, &quot;Marca no encontrada&quot;));</span>
+<span class="fc" id="L69">        model.addAttribute(&quot;marca&quot;, MarcaForm.de(marca));</span>
+<span class="fc" id="L70">        return formulario(model, id);</span>
+    }
+
+    @PostMapping(&quot;/empresa/marcas/{id}&quot;)
+    public String actualizar(@PathVariable long id, @Valid @ModelAttribute(&quot;marca&quot;) MarcaForm form, BindingResult result,
+                             Model model, RedirectAttributes redirect) {
+<span class="fc" id="L76">        return guardar(form, result, model, redirect, id);</span>
+    }
+
+    private String guardar(MarcaForm form, BindingResult result, Model model, RedirectAttributes redirect, Long id) {
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (!result.hasErrors()) {</span>
+<span class="fc" id="L81">            MarcaRequest req = new MarcaRequest(form.getNombre().strip(), form.getMensaje().strip(), form.getOferta(),</span>
+<span class="fc" id="L82">                    form.getTema(), form.getSitioWeb(),</span>
+<span class="fc" id="L83">                    form.getSecciones().stream().map(Enum::name).collect(Collectors.toCollection(LinkedHashSet::new)),</span>
+<span class="fc" id="L84">                    new LinkedHashSet&lt;&gt;(form.getEventos()), form.isActiva());</span>
+            try {
+<span class="fc bfc" id="L86" title="All 2 branches covered.">                if (id == null) {</span>
+<span class="fc" id="L87">                    backend.crearMarca(req, SesionBackend.tokenActual());</span>
+<span class="fc" id="L88">                    redirect.addFlashAttribute(&quot;mensaje&quot;, &quot;Marca registrada. Su publicidad ya aparece en las secciones elegidas.&quot;);</span>
+                } else {
+<span class="fc" id="L90">                    backend.actualizarMarca(id, req, SesionBackend.tokenActual());</span>
+<span class="fc" id="L91">                    redirect.addFlashAttribute(&quot;mensaje&quot;, &quot;Cambios guardados.&quot;);</span>
+                }
+<span class="fc" id="L93">                return REDIRECT_LISTA;</span>
+<span class="fc" id="L94">            } catch (BackendException e) {</span>
+<span class="fc bfc" id="L95" title="All 4 branches covered.">                if (e.noAutorizado() || e.getStatus() == 404) {</span>
+<span class="fc" id="L96">                    throw e;</span>
+                }
+<span class="fc" id="L98">                result.reject(&quot;backend&quot;, e.getMessage());</span>
+            }
+        }
+<span class="fc" id="L101">        return formulario(model, id);</span>
+    }
+
+    private String formulario(Model model, Long id) {
+<span class="fc" id="L105">        model.addAttribute(&quot;marcaId&quot;, id);</span>
+<span class="fc" id="L106">        model.addAttribute(&quot;secciones&quot;, SeccionPublicidad.values());</span>
+<span class="fc" id="L107">        model.addAttribute(&quot;eventos&quot;, backend.buscar(null, null, null, null, null, null));</span>
+<span class="fc" id="L108">        model.addAttribute(&quot;temas&quot;, List.of(1, 2, 3));</span>
+<span class="fc" id="L109">        return VISTA_FORM;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

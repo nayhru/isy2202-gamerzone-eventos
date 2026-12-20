@@ -30,8 +30,9 @@ import jakarta.servlet.http.HttpServletResponse;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService) throws Exception {
-        JwtAuthFilter jwtAuthFilter = new JwtAuthFilter(jwtService);
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService,
+                                                   ListaRevocacion revocados) throws Exception {
+        JwtAuthFilter jwtAuthFilter = new JwtAuthFilter(jwtService, revocados);
         http
                 // Corrección SonarQube java:S4502 (CWE-352): la protección CSRF queda activa para todo POST/PUT.
                 // Como la API no guarda sesión, se usa el patrón "double submit cookie" (OWASP): el cliente envía
@@ -44,10 +45,13 @@ public class SecurityConfig {
                 .formLogin(f -> f.disable())
                 .httpBasic(b -> b.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro", "/api/auth/registro-empresa").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/eventos", "/api/eventos/inicio", "/api/eventos/filtros").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/publicidad", "/api/publicidad/eventos/*").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        // EFT: el portal de empresas solo lo usan cuentas con rol EMPRESA.
+                        .requestMatchers("/api/empresa/**").hasRole("EMPRESA")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint((req, res, ex) -> escribirError(res, HttpStatus.UNAUTHORIZED, "Token ausente, inválido o expirado"))

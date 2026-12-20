@@ -76,28 +76,12 @@
             </div>
         </section>
 
-        <section class="seccion">
+        <section class="seccion" th:if="${!#lists.isEmpty(publicidad)}">
             <div class="seccion-header">
                 <h2>Marcas asociadas</h2>
-                <span class="texto-suave">Publicidad</span>
+                <a class="link" sec:authorize="!isAuthenticated()" th:href="@{/registro/empresa}">¿Tienes una marca? Publica aquí &rarr;</a>
             </div>
-            <div class="grid grid-3">
-                <div class="publicidad pub-1">
-                    <p class="pub-marca">NovaGear</p>
-                    <p class="pub-texto">Periféricos para competir: teclados mecánicos y mouse de 26.000 DPI.</p>
-                    <span class="pub-cta">20% dcto. con el código GAMERZONE</span>
-                </div>
-                <div class="publicidad pub-2">
-                    <p class="pub-marca">PixelFuel</p>
-                    <p class="pub-texto">La bebida oficial de las LAN parties. Energía sin azúcar para jugar toda la noche.</p>
-                    <span class="pub-cta">Encuéntrala en cada evento</span>
-                </div>
-                <div class="publicidad pub-3">
-                    <p class="pub-marca">ByteNet Fibra</p>
-                    <p class="pub-texto">Internet de 1 Gbps simétrico con baja latencia para tus partidas online.</p>
-                    <span class="pub-cta">Primer mes gratis</span>
-                </div>
-            </div>
+            <div th:replace="~{fragments :: publicidad(${publicidad})}"></div>
         </section>
     </div>
 </main>

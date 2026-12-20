@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: cl.duoc.eventosgamer.api.dto.DtosTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.188 s -- in cl.duoc.eventosgamer.api.dto.DtosTest

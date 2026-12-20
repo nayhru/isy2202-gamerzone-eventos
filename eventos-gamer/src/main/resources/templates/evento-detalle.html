@@ -63,6 +63,12 @@
                 <ul class="lista" th:unless="${#lists.isEmpty(evento.expositores)}">
                     <li th:each="exp : ${evento.expositores}" th:text="${exp}">Expositor</li>
                 </ul>
+
+                <!-- EFT: marcas que las empresas declararon presentes en este evento -->
+                <h2 th:unless="${#lists.isEmpty(marcasPresentes)}">Marcas presentes</h2>
+                <ul class="lista" th:unless="${#lists.isEmpty(marcasPresentes)}">
+                    <li th:each="m : ${marcasPresentes}" th:text="${m.marca} + ' · ' + ${m.mensaje}">Marca</li>
+                </ul>
             </div>
 
             <aside class="detalle-lateral">
@@ -195,6 +201,10 @@
                 </form>
             </li>
         </ul>
+    </section>
+    <section class="seccion" th:if="${!#lists.isEmpty(publicidad)}">
+        <div class="seccion-header"><h2>Marcas asociadas</h2></div>
+        <div th:replace="~{fragments :: publicidad(${publicidad})}"></div>
     </section>
 </main>
 

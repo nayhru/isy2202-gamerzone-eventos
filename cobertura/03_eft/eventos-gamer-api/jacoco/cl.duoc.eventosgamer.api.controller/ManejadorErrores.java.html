@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ManejadorErrores.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.controller</a> &gt; <span class="el_source">ManejadorErrores.java</span></div><h1>ManejadorErrores.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.controller;
+
+import org.apache.tomcat.util.http.InvalidParameterException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.ErrorDto;
+import jakarta.validation.ConstraintViolationException;
+
+// Respuestas de error uniformes y sin detalles internos (sin trazas, clases ni SQL).
+@RestControllerAdvice
+<span class="fc" id="L29">public class ManejadorErrores {</span>
+
+<span class="fc" id="L31">    private static final Logger log = LoggerFactory.getLogger(ManejadorErrores.class);</span>
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity&lt;ErrorDto&gt; estado(ResponseStatusException e) {
+<span class="fc" id="L35">        HttpStatus status = HttpStatus.valueOf(e.getStatusCode().value());</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        return respuesta(status, e.getReason() != null ? e.getReason() : status.getReasonPhrase());</span>
+    }
+
+    // Corrección ZAP (CWE-388): las violaciones de validación de parámetros respondían 500; ahora son 400.
+    @ExceptionHandler({MethodArgumentNotValidException.class, HandlerMethodValidationException.class,
+            ConstraintViolationException.class, MethodArgumentTypeMismatchException.class,
+            HttpMessageNotReadableException.class, MissingServletRequestParameterException.class,
+            InvalidParameterException.class})
+    public ResponseEntity&lt;ErrorDto&gt; entradaInvalida(Exception e) {
+<span class="fc" id="L45">        return respuesta(HttpStatus.BAD_REQUEST, &quot;Datos de entrada inválidos&quot;);</span>
+    }
+
+    // Archivos: partes faltantes o multipart mal formado son errores del cliente, no del servidor.
+    @ExceptionHandler({MissingServletRequestPartException.class, MultipartException.class})
+    public ResponseEntity&lt;ErrorDto&gt; archivoInvalido(Exception e) {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (e instanceof MaxUploadSizeExceededException) {</span>
+<span class="fc" id="L52">            return respuesta(HttpStatus.PAYLOAD_TOO_LARGE, &quot;El archivo supera el tamaño máximo permitido&quot;);</span>
+        }
+<span class="fc" id="L54">        return respuesta(HttpStatus.BAD_REQUEST, &quot;Datos de entrada inválidos&quot;);</span>
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity&lt;ErrorDto&gt; noEncontrado(NoResourceFoundException e) {
+<span class="fc" id="L59">        return respuesta(HttpStatus.NOT_FOUND, &quot;Recurso no encontrado&quot;);</span>
+    }
+
+    // Corrección ZAP EFT (CWE-388): un método HTTP no admitido en una ruta existente (por ejemplo GET a una ruta
+    // que solo acepta PUT) caía en el manejador genérico y respondía 500. Es un error del cliente: 405.
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity&lt;ErrorDto&gt; metodoNoPermitido(HttpRequestMethodNotSupportedException e) {
+<span class="fc" id="L66">        return respuesta(HttpStatus.METHOD_NOT_ALLOWED, &quot;Método no permitido&quot;);</span>
+    }
+
+    // Corrección EFT (CWE-388): tipo de contenido no soportado (415) o formato de respuesta no aceptable (406).
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity&lt;ErrorDto&gt; tipoNoSoportado(HttpMediaTypeNotSupportedException e) {
+<span class="fc" id="L72">        return respuesta(HttpStatus.UNSUPPORTED_MEDIA_TYPE, &quot;Tipo de contenido no soportado&quot;);</span>
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity&lt;ErrorDto&gt; noAceptable(HttpMediaTypeNotAcceptableException e) {
+<span class="fc" id="L77">        return respuesta(HttpStatus.NOT_ACCEPTABLE, &quot;Formato de respuesta no disponible&quot;);</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorDto&gt; inesperado(Exception e) {
+<span class="fc" id="L82">        log.error(&quot;Error no controlado&quot;, e);</span>
+<span class="fc" id="L83">        return respuesta(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Ocurrió un error inesperado&quot;);</span>
+    }
+
+    private static ResponseEntity&lt;ErrorDto&gt; respuesta(HttpStatus status, String mensaje) {
+<span class="fc" id="L87">        return ResponseEntity.status(status).body(new ErrorDto(status.value(), status.getReasonPhrase(), mensaje));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

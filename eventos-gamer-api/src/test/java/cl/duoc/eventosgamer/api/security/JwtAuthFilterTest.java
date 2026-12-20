@@ -14,11 +14,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import io.jsonwebtoken.Claims;
+
 @DisplayName("JwtAuthFilter: autenticación por token Bearer")
 class JwtAuthFilterTest {
 
     private final JwtService jwt = new JwtService("secreto-de-prueba-unitaria-con-mas-de-32-bytes", 30);
-    private final JwtAuthFilter filtro = new JwtAuthFilter(jwt);
+    private final ListaRevocacion revocados = new ListaRevocacion();
+    private final JwtAuthFilter filtro = new JwtAuthFilter(jwt, revocados);
 
     @AfterEach
     void limpiar() {
@@ -49,6 +52,27 @@ class JwtAuthFilterTest {
         assertThat(auth.getName()).isEqualTo("admin@correo.cl");
         assertThat(auth.getAuthorities()).extracting(GrantedAuthority::getAuthority)
                 .containsExactlyInAnyOrder("ROLE_ADMIN", "ROLE_USER");
+        assertThat(auth.getDetails()).isInstanceOfSatisfying(Claims.class, c -> {
+            assertThat(c.getSubject()).isEqualTo("admin@correo.cl");
+            assertThat(c.getId()).isNotBlank();
+        });
+        assertThat(cadena.getRequest()).isNotNull();
+    }
+
+    @Test
+    @DisplayName("Un token revocado (sesión cerrada o renovada) no autentica, pero la petición sigue")
+    void tokenRevocadoNoAutentica() throws Exception {
+        // Arrange
+        String token = jwt.generar("empresa@correo.cl", "Empresa", List.of("EMPRESA"));
+        Claims claims = jwt.validar(token).orElseThrow();
+        revocados.revocar(claims.getId(), claims.getExpiration().toInstant());
+        MockFilterChain cadena = new MockFilterChain();
+
+        // Act
+        filtro.doFilter(peticion("Bearer " + token), new MockHttpServletResponse(), cadena);
+
+        // Assert
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
         assertThat(cadena.getRequest()).isNotNull();
     }
 

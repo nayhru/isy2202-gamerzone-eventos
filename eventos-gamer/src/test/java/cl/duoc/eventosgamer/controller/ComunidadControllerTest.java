@@ -330,7 +330,7 @@ class ComunidadControllerTest {
 
         // Act y Assert
         mvc.perform(sinSesion).andExpect(redirectedUrl("/login"));
-        mvc.perform(sinCsrf).andExpect(status().isForbidden());
+        mvc.perform(sinCsrf).andExpect(redirectedUrl("/login?formulario"));
         verify(backend, never()).reportarComentario(anyLong(), anyLong(), anyString());
     }
 

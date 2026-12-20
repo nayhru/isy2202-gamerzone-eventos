@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Registro de empresa')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('registro')}"></header>
+
+<main class="contenedor auth">
+    <section class="auth-card">
+        <h1>Cuenta de empresa</h1>
+        <p class="texto-suave">Publica tus marcas, elige en qué secciones aparece tu publicidad y en qué eventos estarás presente.</p>
+
+        <form th:action="@{/registro/empresa}" th:object="${registroEmpresaForm}" method="post" class="formulario" novalidate>
+            <div class="alerta alerta-error" th:if="${#fields.hasGlobalErrors()}" th:text="${#fields.globalErrors()[0]}">Error</div>
+            <label for="nombre">Nombre de la empresa</label>
+            <input id="nombre" type="text" th:field="*{nombre}" maxlength="60" required
+                   th:classappend="${#fields.hasErrors('nombre')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</p>
+
+            <label for="correo">Correo de contacto</label>
+            <input id="correo" type="email" th:field="*{correo}" maxlength="100" required autocomplete="email"
+                   th:classappend="${#fields.hasErrors('correo')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}">Error</p>
+
+            <label for="password">Contraseña</label>
+            <input id="password" type="password" th:field="*{password}" minlength="8" maxlength="64" required
+                   autocomplete="new-password" th:classappend="${#fields.hasErrors('password')} ? 'invalido'">
+            <p class="ayuda">Mínimo 8 caracteres, con letras y números.</p>
+            <p class="error-campo" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error</p>
+
+            <label for="confirmarPassword">Confirmar contraseña</label>
+            <input id="confirmarPassword" type="password" th:field="*{confirmarPassword}" required
+                   autocomplete="new-password" th:classappend="${#fields.hasErrors('confirmarPassword')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('confirmarPassword')}" th:errors="*{confirmarPassword}">Error</p>
+
+            <button type="submit" class="btn btn-primary btn-block">Registrar empresa</button>
+        </form>
+
+        <p class="auth-pie">¿Ya tienes cuenta? <a class="link" th:href="@{/login}">Inicia sesión</a></p>
+        <p class="auth-pie">¿Eres gamer? <a class="link" th:href="@{/registro}">Crea una cuenta personal</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

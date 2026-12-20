@@ -26,6 +26,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 
 import cl.duoc.eventosgamer.backend.BackendClient;
 import cl.duoc.eventosgamer.backend.BackendException;
+import cl.duoc.eventosgamer.model.RegistroEmpresaForm;
 import cl.duoc.eventosgamer.model.RegistroForm;
 
 @SpringBootTest(properties = "server.ssl.enabled=false")
@@ -169,5 +170,112 @@ class AuthControllerTest {
 
         // Assert
         assertThat(html).contains("El servicio no está disponible en este momento");
+    }
+
+    // ---------- EFT: registro de cuentas de empresa ----------
+
+    private static MockHttpServletRequestBuilder registroEmpresa(String nombre, String correo, String password,
+                                                                 String confirmar) {
+        return post("/registro/empresa").with(csrf())
+                .param("nombre", nombre).param("correo", correo)
+                .param("password", password).param("confirmarPassword", confirmar);
+    }
+
+    @Test
+    @DisplayName("El registro de empresa es público, parte vacío y se enlaza desde el registro personal")
+    void formularioDeRegistroEmpresa() throws Exception {
+        // Arrange
+        var solicitud = get("/registro/empresa");
+
+        // Act
+        String html = mvc.perform(solicitud)
+                .andExpect(status().isOk())
+                .andExpect(view().name("registro-empresa"))
+                .andExpect(model().attribute("registroEmpresaForm", org.hamcrest.Matchers.instanceOf(RegistroEmpresaForm.class)))
+                .andReturn().getResponse().getContentAsString();
+        String registroPersonal = mvc.perform(get("/registro")).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("Cuenta de empresa", "action=\"/registro/empresa\"", "_csrf");
+        assertThat(registroPersonal).contains("href=\"/registro/empresa\"");
+    }
+
+    // Sesgo: los nombres de empresa pueden llevar números, "&" y tildes; deben llegar a la API tal cual.
+    @ParameterizedTest(name = "registra a \"{0}\"")
+    @ValueSource(strings = {"NovaGear SpA", "Byte & Co.", "3D Ñuñoa Gaming"})
+    @DisplayName("Sesgo: el registro de empresas con nombres diversos llega a la API sin espacios sobrantes")
+    void registroEmpresaValido(String nombre) throws Exception {
+        // Arrange
+        var solicitud = registroEmpresa("  " + nombre + " ", "contacto@marca.cl", "Marca2026", "Marca2026");
+
+        // Act
+        mvc.perform(solicitud).andExpect(redirectedUrl("/login?registrado"));
+
+        // Assert
+        verify(backend).registrarEmpresa(nombre, "contacto@marca.cl", "Marca2026");
+        verify(backend, never()).registrar(anyString(), anyString(), anyString());
+    }
+
+    @Test
+    @DisplayName("Empresa: si las contraseñas no coinciden no se llama a la API y no se devuelven las contraseñas")
+    void empresaPasswordsNoCoinciden() throws Exception {
+        // Arrange
+        var solicitud = registroEmpresa("NovaGear", "contacto@novagear.cl", "Marca2026", "Otra2026x");
+
+        // Act
+        String html = mvc.perform(solicitud)
+                .andExpect(status().isOk())
+                .andExpect(view().name("registro-empresa"))
+                .andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("Las contraseñas no coinciden", "value=\"NovaGear\"")
+                .doesNotContain("Marca2026").doesNotContain("Otra2026x");
+        verify(backend, never()).registrarEmpresa(anyString(), anyString(), anyString());
+    }
+
+    @Test
+    @DisplayName("Empresa: datos inválidos y sin contraseña muestran los errores de cada campo")
+    void empresaDatosInvalidos() throws Exception {
+        // Arrange
+        var solicitud = post("/registro/empresa").with(csrf()).param("nombre", "<script>").param("correo", "no-es-correo");
+
+        // Act
+        String html = mvc.perform(solicitud).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("La contraseña es obligatoria", "Ingresa un correo válido", "Confirma tu contraseña")
+                .doesNotContain("<script>");
+        verify(backend, never()).registrarEmpresa(anyString(), anyString(), anyString());
+    }
+
+    @Test
+    @DisplayName("Empresa: un correo ya registrado (409) se informa en el campo correo")
+    void empresaCorreoDuplicado() throws Exception {
+        // Arrange
+        when(backend.registrarEmpresa(anyString(), anyString(), anyString()))
+                .thenThrow(new BackendException(409, "El dato ya existe"));
+
+        // Act
+        String html = mvc.perform(registroEmpresa("NovaGear", "contacto@novagear.cl", "Marca2026", "Marca2026"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("Ya existe una cuenta con ese correo").doesNotContain("Marca2026");
+    }
+
+    @Test
+    @DisplayName("Empresa: otros errores de la API se muestran como error general")
+    void empresaOtroErrorDeLaApi() throws Exception {
+        // Arrange
+        when(backend.registrarEmpresa(anyString(), anyString(), anyString()))
+                .thenThrow(new BackendException(503, "El servicio no está disponible en este momento"));
+
+        // Act
+        String html = mvc.perform(registroEmpresa("NovaGear", "contacto@novagear.cl", "Marca2026", "Marca2026"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        assertThat(html).contains("alerta-error", "El servicio no está disponible en este momento");
     }
 }

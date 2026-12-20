@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import javax.crypto.SecretKey;
 
@@ -21,6 +22,8 @@ import io.jsonwebtoken.security.Keys;
 public class JwtService {
 
     private static final String ISSUER = "eventos-gamer-api";
+    // Claim con el instante del login original: se conserva al renovar para limitar la duración total de la sesión.
+    public static final String CLAIM_INICIO = "inicio";
 
     private final SecretKey key;
     private final Duration expiracion;
@@ -37,10 +40,17 @@ public class JwtService {
     }
 
     public String generar(String email, String nombre, List<String> roles) {
+        return generar(email, nombre, roles, Instant.now());
+    }
+
+    // Cada token lleva un identificador único (jti) para poder revocarlo al cerrar sesión o al renovarlo.
+    public String generar(String email, String nombre, List<String> roles, Instant inicioSesion) {
         Instant ahora = Instant.now();
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())
                 .issuer(ISSUER)
                 .subject(email)
+                .claim(CLAIM_INICIO, inicioSesion.getEpochSecond())
                 .claim("nombre", nombre)
                 .claim("roles", roles)
                 .issuedAt(Date.from(ahora))

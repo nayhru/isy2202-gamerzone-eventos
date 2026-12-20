@@ -172,7 +172,7 @@ class EventosGamerApplicationTests {
                         .param("correo", "sintoken@correo.cl")
                         .param("password", "Clave2026")
                         .param("confirmarPassword", "Clave2026"))
-                .andExpect(status().isForbidden());
+                .andExpect(redirectedUrl("/login?formulario"));
         verify(backend, never()).registrar(anyString(), anyString(), anyString());
     }
 

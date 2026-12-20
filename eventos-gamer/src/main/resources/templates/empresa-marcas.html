@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mis marcas')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('empresa')}"></header>
+
+<main class="contenedor">
+    <section class="seccion">
+        <div class="seccion-header">
+            <h1>Mis marcas</h1>
+            <a class="btn btn-primary" th:href="@{/empresa/marcas/nueva}">Registrar marca</a>
+        </div>
+        <p class="texto-suave">Gestiona la publicidad de tus marcas, las secciones del sitio donde aparece y los eventos donde estarás presente.</p>
+        <div th:if="${mensaje}" class="alerta alerta-ok" th:text="${mensaje}">Listo</div>
+
+        <p th:if="${#lists.isEmpty(marcas)}" class="texto-suave">Aún no registras marcas.</p>
+
+        <div class="grid grid-2">
+            <article class="card" th:each="m : ${marcas}">
+                <div class="card-body">
+                    <p class="card-fecha">
+                        <span class="badge" th:text="${m.activa} ? 'Activa' : 'Pausada'" th:classappend="${m.activa} ? 'badge-destacado'">Activa</span>
+                    </p>
+                    <h3 th:text="${m.nombre}">Marca</h3>
+                    <p class="card-text" th:text="${m.mensaje}">Mensaje</p>
+                    <p class="card-text" th:if="${m.oferta != null}" th:text="'Oferta: ' + ${m.oferta}">Oferta</p>
+                    <p class="card-text">
+                        <strong>Secciones:</strong>
+                        <span th:if="${#lists.isEmpty(m.secciones)}">ninguna</span>
+                        <span th:each="s, it : ${m.secciones}" th:text="${etiquetasSecciones.get(s)} + (${it.last} ? '' : ', ')">Inicio</span>
+                    </p>
+                    <p class="card-text">
+                        <strong>Presente en:</strong>
+                        <span th:if="${#lists.isEmpty(m.eventos)}">ningún evento</span>
+                        <span th:each="e, it : ${m.eventos}" th:text="${nombresEventos.get(e) ?: 'Evento ' + e} + (${it.last} ? '' : ', ')">Evento</span>
+                    </p>
+                    <a class="link" th:href="@{/empresa/marcas/{id}(id=${m.id})}">Editar &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

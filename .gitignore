@@ -29,3 +29,7 @@ sonar/dc_update*.log
 certs/*.p12
 certs/*.crt
 _respaldo_certs_antiguos/
+
+# Respaldos locales de la base de datos y documentos de la EFT entregados por Duoc
+respaldos/
+eft/

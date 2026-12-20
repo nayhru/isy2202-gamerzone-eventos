@@ -1,5 +1,6 @@
 package cl.duoc.eventosgamer.config;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -33,11 +34,8 @@ public class BackendAuthenticationProvider implements AuthenticationProvider {
         String password = String.valueOf(authentication.getCredentials());
         try {
             LoginResponse login = backend.login(email, password);
-            List<SimpleGrantedAuthority> roles = login.roles().stream()
-                    .map(r -> new SimpleGrantedAuthority("ROLE_" + r))
-                    .toList();
-            var resultado = new UsernamePasswordAuthenticationToken(login.email(), null, roles);
-            resultado.setDetails(new SesionBackend(login.token(), login.nombre()));
+            var resultado = new UsernamePasswordAuthenticationToken(login.email(), null, roles(login));
+            resultado.setDetails(SesionBackend.de(login, Instant.now()));
             return resultado;
         } catch (BackendException e) {
             if (e.getStatus() == 429) {
@@ -48,6 +46,10 @@ public class BackendAuthenticationProvider implements AuthenticationProvider {
             }
             throw new AuthenticationServiceException(e.getMessage());
         }
+    }
+
+    static List<SimpleGrantedAuthority> roles(LoginResponse login) {
+        return login.roles().stream().map(r -> new SimpleGrantedAuthority("ROLE_" + r)).toList();
     }
 
     @Override

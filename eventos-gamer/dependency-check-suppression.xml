@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EFT: falsos positivos de OWASP Dependency-Check revisados uno por uno. Cada supresión explica por qué
+     la CVE no aplica; no se suprime ninguna vulnerabilidad real. -->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+    <suppress>
+        <notes><![CDATA[CVE-2025-15104 corresponde a Nu Html Checker (validator.nu), un producto distinto.
+        Dependency-Check la asocia a Hibernate Validator solo porque el CPE genérico "validator:validator"
+        coincide con el nombre del artefacto. Hibernate Validator no incluye ni usa validator.nu.]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.hibernate\.validator/hibernate-validator@.*$</packageUrl>
+        <cve>CVE-2025-15104</cve>
+    </suppress>
+    <suppress>
+        <notes><![CDATA[CVE-2025-7962 afecta a Jakarta Mail (Angus Mail) en versiones anteriores a 2.0.2 (inyección SMTP).
+        angus-activation es la implementación de Jakarta Activation, no de Mail, y además está en la versión 2.0.3.
+        La aplicación no envía correos ni usa SMTP.]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.eclipse\.angus/angus-activation@.*$</packageUrl>
+        <cve>CVE-2025-7962</cve>
+    </suppress>
+</suppressions>

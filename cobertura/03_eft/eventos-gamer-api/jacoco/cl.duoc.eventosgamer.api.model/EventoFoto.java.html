@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EventoFoto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.model</a> &gt; <span class="el_source">EventoFoto.java</span></div><h1>EventoFoto.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.model;
+
+import java.time.Instant;
+
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = &quot;evento_foto&quot;)
+public class EventoFoto {
+
+    public static final int TAMANO_MAXIMO = 2 * 1024 * 1024;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;evento_id&quot;, nullable = false)
+    private Evento evento;
+
+    @Column(nullable = false, length = 20)
+    private String tipo;
+
+    // Imagen ya validada y recodificada por el servidor; se carga solo cuando se pide la foto.
+    @Basic(fetch = FetchType.LAZY)
+    @Column(nullable = false, length = TAMANO_MAXIMO)
+    private byte[] contenido;
+
+    @Column(nullable = false, length = 120)
+    private String descripcion;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;subido_por&quot;, nullable = false)
+    private Usuario subidoPor;
+
+    @CreationTimestamp
+    @Column(nullable = false, updatable = false)
+    private Instant creado;
+
+<span class="fc" id="L51">    protected EventoFoto() {</span>
+<span class="fc" id="L52">    }</span>
+
+<span class="fc" id="L54">    public EventoFoto(Evento evento, String tipo, byte[] contenido, String descripcion, Usuario subidoPor) {</span>
+<span class="fc" id="L55">        this.evento = evento;</span>
+<span class="fc" id="L56">        this.tipo = tipo;</span>
+<span class="fc" id="L57">        this.contenido = contenido.clone();</span>
+<span class="fc" id="L58">        this.descripcion = descripcion;</span>
+<span class="fc" id="L59">        this.subidoPor = subidoPor;</span>
+<span class="fc" id="L60">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L63">        return id;</span>
+    }
+
+    public Evento getEvento() {
+<span class="fc" id="L67">        return evento;</span>
+    }
+
+    public String getTipo() {
+<span class="fc" id="L71">        return tipo;</span>
+    }
+
+    public byte[] getContenido() {
+<span class="fc" id="L75">        return contenido.clone();</span>
+    }
+
+    public String getDescripcion() {
+<span class="fc" id="L79">        return descripcion;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -19,9 +19,11 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private static final String PREFIJO = "Bearer ";
 
     private final JwtService jwtService;
+    private final ListaRevocacion revocados;
 
-    public JwtAuthFilter(JwtService jwtService) {
+    public JwtAuthFilter(JwtService jwtService, ListaRevocacion revocados) {
         this.jwtService = jwtService;
+        this.revocados = revocados;
     }
 
     @Override
@@ -29,11 +31,16 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith(PREFIJO)) {
-            jwtService.validar(header.substring(PREFIJO.length())).ifPresent(claims -> {
+            // Un token revocado (sesión cerrada o ya renovado) se trata igual que uno inválido: no autentica.
+            jwtService.validar(header.substring(PREFIJO.length()))
+                    .filter(claims -> !revocados.revocado(claims.getId()))
+                    .ifPresent(claims -> {
                 List<?> roles = claims.get("roles", List.class);
                 List<SimpleGrantedAuthority> authorities = roles == null ? List.of()
                         : roles.stream().map(r -> new SimpleGrantedAuthority("ROLE_" + r)).toList();
                 var auth = new UsernamePasswordAuthenticationToken(claims.getSubject(), null, authorities);
+                // Los claims quedan disponibles para renovar o revocar este mismo token.
+                auth.setDetails(claims);
                 SecurityContextHolder.getContext().setAuthentication(auth);
             });
         }

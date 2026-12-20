@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ModeracionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">ModeracionService.java</span></div><h1>ModeracionService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
+// Moderación automática de textos publicados por usuarios (S7: evitar comentarios ofensivos o ilegales).
+//
+// Criterios de diseño para no introducir sesgos:
+// - Se compara por PALABRAS completas, no por fragmentos: &quot;computadora&quot; o &quot;disputa&quot; no se bloquean
+//   aunque contengan una grosería (el clásico falso positivo de los filtros por subcadena).
+// - Se normalizan tildes, mayúsculas, letras repetidas, números usados como letras (l33t) y letras
+//   separadas por puntos o espacios, para que el filtro no dependa de cómo escribe cada persona.
+// - Se aplica igual a todos los roles: un ADMIN no queda exento.
+// - Expresiones coloquiales chilenas que no son insultos por sí mismas (por ejemplo &quot;weón&quot;) no se bloquean.
+// - Al usuario se le informa la categoría del problema, nunca se le acusa ni se repite el texto.
+@Service
+<span class="fc" id="L24">public class ModeracionService {</span>
+
+<span class="fc" id="L26">    public enum Categoria {</span>
+<span class="fc" id="L27">        LENGUAJE_OFENSIVO(&quot;lenguaje ofensivo&quot;),</span>
+<span class="fc" id="L28">        DISCURSO_DE_ODIO(&quot;discurso de odio o discriminación&quot;),</span>
+<span class="fc" id="L29">        AMENAZA(&quot;amenazas o incitación a la violencia&quot;),</span>
+<span class="fc" id="L30">        CONTENIDO_ILEGAL(&quot;contenido ilegal&quot;);</span>
+
+        private final String descripcion;
+
+<span class="fc" id="L34">        Categoria(String descripcion) {</span>
+<span class="fc" id="L35">            this.descripcion = descripcion;</span>
+<span class="fc" id="L36">        }</span>
+
+        public String getDescripcion() {
+<span class="fc" id="L39">            return descripcion;</span>
+        }
+    }
+
+    // Palabras completas (ya normalizadas: sin tildes, en minúscula y sin letras repetidas).
+<span class="fc" id="L44">    private static final Map&lt;String, Categoria&gt; PALABRAS = Map.ofEntries(</span>
+<span class="fc" id="L45">            Map.entry(&quot;conchetumare&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L46">            Map.entry(&quot;conchesumadre&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L47">            Map.entry(&quot;ctm&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L48">            Map.entry(&quot;culiao&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L49">            Map.entry(&quot;culiado&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L50">            Map.entry(&quot;puta&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L51">            Map.entry(&quot;puto&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L52">            Map.entry(&quot;mierda&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L53">            Map.entry(&quot;imbecil&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L54">            Map.entry(&quot;maricon&quot;, Categoria.DISCURSO_DE_ODIO),</span>
+<span class="fc" id="L55">            Map.entry(&quot;sudaca&quot;, Categoria.DISCURSO_DE_ODIO));</span>
+    // &quot;retrasado&quot; se retiró de la lista porque las pruebas mostraron un falso positivo
+    // (&quot;el torneo fue retrasado una hora&quot;): una palabra con usos legítimos no se bloquea sola.
+
+    // Frases (secuencias de palabras normalizadas).
+<span class="fc" id="L60">    private static final Map&lt;String, Categoria&gt; FRASES = Map.ofEntries(</span>
+<span class="fc" id="L61">            Map.entry(&quot;hijo de puta&quot;, Categoria.LENGUAJE_OFENSIVO),</span>
+<span class="fc" id="L62">            Map.entry(&quot;te voy a matar&quot;, Categoria.AMENAZA),</span>
+<span class="fc" id="L63">            Map.entry(&quot;los voy a matar&quot;, Categoria.AMENAZA),</span>
+<span class="fc" id="L64">            Map.entry(&quot;vendo droga&quot;, Categoria.CONTENIDO_ILEGAL),</span>
+<span class="fc" id="L65">            Map.entry(&quot;vendo cocaina&quot;, Categoria.CONTENIDO_ILEGAL),</span>
+<span class="fc" id="L66">            Map.entry(&quot;vendo marihuana&quot;, Categoria.CONTENIDO_ILEGAL),</span>
+<span class="fc" id="L67">            Map.entry(&quot;cuentas robadas&quot;, Categoria.CONTENIDO_ILEGAL),</span>
+<span class="fc" id="L68">            Map.entry(&quot;tarjetas clonadas&quot;, Categoria.CONTENIDO_ILEGAL),</span>
+<span class="fc" id="L69">            Map.entry(&quot;vendo cheats&quot;, Categoria.CONTENIDO_ILEGAL));</span>
+
+<span class="fc" id="L71">    private static final Map&lt;Character, Character&gt; LEET = Map.of(</span>
+<span class="fc" id="L72">            '0', 'o', '1', 'i', '3', 'e', '4', 'a', '5', 's', '7', 't', '@', 'a', '$', 's');</span>
+
+    // Palabras que se mantienen aunque al normalizar se parezcan a una de la lista (protección explícita).
+<span class="fc" id="L75">    private static final Set&lt;String&gt; PERMITIDAS = Set.of(&quot;weon&quot;, &quot;weona&quot;, &quot;huevon&quot;, &quot;computadora&quot;, &quot;disputa&quot;, &quot;reputacion&quot;);</span>
+
+<span class="fc" id="L77">    public record Resultado(boolean permitido, Categoria categoria) {</span>
+
+        public static Resultado aceptado() {
+<span class="fc" id="L80">            return new Resultado(true, null);</span>
+        }
+
+        public String mensaje() {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">            return permitido ? &quot;&quot; : &quot;Tu texto no se publicó porque infringe las normas de la comunidad (&quot;</span>
+<span class="fc" id="L85">                    + categoria.getDescripcion() + &quot;)&quot;;</span>
+        }
+    }
+
+    // Las listas pasan por la misma normalización que los textos, así ambas se comparan en la misma forma.
+<span class="fc" id="L90">    private static final Map&lt;String, Categoria&gt; PALABRAS_NORMALIZADAS = normalizarClaves(PALABRAS);</span>
+<span class="fc" id="L91">    private static final Map&lt;String, Categoria&gt; FRASES_NORMALIZADAS = normalizarClaves(FRASES);</span>
+
+    private static Map&lt;String, Categoria&gt; normalizarClaves(Map&lt;String, Categoria&gt; origen) {
+<span class="fc" id="L94">        Map&lt;String, Categoria&gt; destino = new java.util.HashMap&lt;&gt;();</span>
+<span class="fc" id="L95">        origen.forEach((k, v) -&gt; destino.put(String.join(&quot; &quot;, palabras(k)), v));</span>
+<span class="fc" id="L96">        return Map.copyOf(destino);</span>
+    }
+
+    public Resultado revisar(String texto) {
+<span class="fc bfc" id="L100" title="All 4 branches covered.">        if (texto == null || texto.isBlank()) {</span>
+<span class="fc" id="L101">            return Resultado.aceptado();</span>
+        }
+<span class="fc" id="L103">        List&lt;String&gt; palabras = palabras(texto);</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        for (String p : palabras) {</span>
+<span class="fc bfc" id="L105" title="All 4 branches covered.">            if (!PERMITIDAS.contains(p) &amp;&amp; PALABRAS_NORMALIZADAS.containsKey(p)) {</span>
+<span class="fc" id="L106">                return new Resultado(false, PALABRAS_NORMALIZADAS.get(p));</span>
+            }
+<span class="fc" id="L108">        }</span>
+<span class="fc" id="L109">        String unido = &quot; &quot; + String.join(&quot; &quot;, palabras) + &quot; &quot;;</span>
+<span class="fc" id="L110">        return FRASES_NORMALIZADAS.entrySet().stream()</span>
+<span class="fc" id="L111">                .filter(f -&gt; unido.contains(&quot; &quot; + f.getKey() + &quot; &quot;))</span>
+<span class="fc" id="L112">                .map(f -&gt; new Resultado(false, f.getValue()))</span>
+<span class="fc" id="L113">                .findFirst()</span>
+<span class="fc" id="L114">                .orElse(Resultado.aceptado());</span>
+    }
+
+    public Optional&lt;Categoria&gt; categoria(String texto) {
+<span class="fc" id="L118">        return Optional.ofNullable(revisar(texto).categoria());</span>
+    }
+
+    // Normaliza y separa en palabras. Une letras sueltas consecutivas (&quot;p.u.t.a&quot; -&gt; &quot;puta&quot;).
+    static List&lt;String&gt; palabras(String texto) {
+<span class="fc" id="L123">        String base = Normalizer.normalize(texto.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)</span>
+<span class="fc" id="L124">                .replaceAll(&quot;\\p{M}&quot;, &quot;&quot;);</span>
+<span class="fc" id="L125">        StringBuilder sb = new StringBuilder(base.length());</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">        for (char c : base.toCharArray()) {</span>
+<span class="fc" id="L127">            sb.append(LEET.getOrDefault(c, c));</span>
+        }
+<span class="fc" id="L129">        List&lt;String&gt; crudas = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">        for (String t : sb.toString().split(&quot;[^a-zñ]+&quot;)) {</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">            if (!t.isEmpty()) {</span>
+<span class="fc" id="L132">                crudas.add(sinRepetidas(t));</span>
+            }
+        }
+<span class="fc" id="L135">        List&lt;String&gt; resultado = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L136">        StringBuilder letras = new StringBuilder();</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">        for (String t : crudas) {</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">            if (t.length() == 1) {</span>
+<span class="fc" id="L139">                letras.append(t);</span>
+<span class="fc" id="L140">                continue;</span>
+            }
+<span class="fc bfc" id="L142" title="All 2 branches covered.">            if (letras.length() &gt; 0) {</span>
+<span class="fc" id="L143">                resultado.add(sinRepetidas(letras.toString()));</span>
+<span class="fc" id="L144">                letras.setLength(0);</span>
+            }
+<span class="fc" id="L146">            resultado.add(t);</span>
+<span class="fc" id="L147">        }</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">        if (letras.length() &gt; 0) {</span>
+<span class="fc" id="L149">            resultado.add(sinRepetidas(letras.toString()));</span>
+        }
+<span class="fc" id="L151">        return resultado;</span>
+    }
+
+    // &quot;puuuuta&quot; -&gt; &quot;puta&quot;. Se aplica igual a la lista, así que no afecta palabras con letras dobles legítimas.
+    static String sinRepetidas(String palabra) {
+<span class="fc" id="L156">        StringBuilder sb = new StringBuilder(palabra.length());</span>
+<span class="fc" id="L157">        char anterior = 0;</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">        for (char c : palabra.toCharArray()) {</span>
+<span class="fc bfc" id="L159" title="All 2 branches covered.">            if (c != anterior) {</span>
+<span class="fc" id="L160">                sb.append(c);</span>
+            }
+<span class="fc" id="L162">            anterior = c;</span>
+        }
+<span class="fc" id="L164">        return sb.toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -49,6 +49,10 @@ import cl.duoc.eventosgamer.backend.ApiDtos.Foto;
 import cl.duoc.eventosgamer.backend.ApiDtos.Inicio;
 import cl.duoc.eventosgamer.backend.ApiDtos.LoginRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.LoginResponse;
+import cl.duoc.eventosgamer.backend.ApiDtos.Marca;
+import cl.duoc.eventosgamer.backend.ApiDtos.MarcaRequest;
+import cl.duoc.eventosgamer.backend.ApiDtos.Publicidad;
+import cl.duoc.eventosgamer.backend.ApiDtos.RegistroEmpresaRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.PerfilDto;
 import cl.duoc.eventosgamer.backend.ApiDtos.RegistroRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.UsuarioDto;
@@ -285,6 +289,61 @@ public class BackendClient {
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(new ModerarRequest(estado, motivo))
                 .retrieve().body(ComentarioModeracion.class));
+    }
+
+    // ---- EFT: renovación y revocación del JWT ----
+
+    public LoginResponse renovar(String token) {
+        return llamar(() -> http.post().uri("/api/auth/renovar")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .retrieve().body(LoginResponse.class));
+    }
+
+    public void logout(String token) {
+        llamar(() -> http.post().uri("/api/auth/logout")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .retrieve().toBodilessEntity());
+    }
+
+    // ---- EFT: portal de empresas ----
+
+    public UsuarioDto registrarEmpresa(String nombre, String email, String password) {
+        return llamar(() -> http.post().uri("/api/auth/registro-empresa")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new RegistroEmpresaRequest(nombre, email, password))
+                .retrieve().body(UsuarioDto.class));
+    }
+
+    public List<Publicidad> publicidad(String seccion) {
+        return llamar(() -> http.get().uri(b -> b.path("/api/publicidad").queryParam("seccion", seccion).build())
+                .retrieve().body(new ParameterizedTypeReference<List<Publicidad>>() { }));
+    }
+
+    public List<Publicidad> marcasEnEvento(long eventoId) {
+        return llamar(() -> http.get().uri("/api/publicidad/eventos/{id}", eventoId)
+                .retrieve().body(new ParameterizedTypeReference<List<Publicidad>>() { }));
+    }
+
+    public List<Marca> misMarcas(String token) {
+        return llamar(() -> http.get().uri("/api/empresa/marcas")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .retrieve().body(new ParameterizedTypeReference<List<Marca>>() { }));
+    }
+
+    public Marca crearMarca(MarcaRequest marca, String token) {
+        return llamar(() -> http.post().uri("/api/empresa/marcas")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(marca)
+                .retrieve().body(Marca.class));
+    }
+
+    public Marca actualizarMarca(long id, MarcaRequest marca, String token) {
+        return llamar(() -> http.put().uri("/api/empresa/marcas/{id}", id)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(marca)
+                .retrieve().body(Marca.class));
     }
 
     // Parte de archivo del multipart: el nombre es fijo, el original del usuario no se reenvía.

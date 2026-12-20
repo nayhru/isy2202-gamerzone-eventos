@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">AuthService.java</span></div><h1>AuthService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.LoginRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.LoginResponse;
+import cl.duoc.eventosgamer.api.dto.Dtos.RegistroEmpresaRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.RegistroRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.UsuarioDto;
+import cl.duoc.eventosgamer.api.model.Rol;
+import cl.duoc.eventosgamer.api.model.Usuario;
+import cl.duoc.eventosgamer.api.repository.UsuarioRepository;
+import cl.duoc.eventosgamer.api.security.JwtService;
+import cl.duoc.eventosgamer.api.security.ListaRevocacion;
+import io.jsonwebtoken.Claims;
+import cl.duoc.eventosgamer.api.security.LoginAttemptService;
+
+@Service
+public class AuthService {
+
+<span class="fc" id="L33">    private static final Logger log = LoggerFactory.getLogger(AuthService.class);</span>
+    // Hash de relleno: se compara aunque el usuario no exista para no revelar qué correos están registrados.
+    private static final String HASH_RELLENO = &quot;$2a$10$dBtBt2z4VeTEaMO6KPgJGeul7LLgib9tmAOBE7vRgbWq13MKm71Fe&quot;;
+    // Duración máxima de una sesión aunque el token se renueve: después hay que volver a ingresar la contraseña.
+<span class="fc" id="L37">    static final Duration SESION_MAXIMA = Duration.ofHours(8);</span>
+
+    private final UsuarioRepository usuarios;
+    private final PasswordEncoder encoder;
+    private final JwtService jwtService;
+    private final LoginAttemptService intentos;
+    private final ListaRevocacion revocados;
+
+    public AuthService(UsuarioRepository usuarios, PasswordEncoder encoder, JwtService jwtService,
+<span class="fc" id="L46">                       LoginAttemptService intentos, ListaRevocacion revocados) {</span>
+<span class="fc" id="L47">        this.usuarios = usuarios;</span>
+<span class="fc" id="L48">        this.encoder = encoder;</span>
+<span class="fc" id="L49">        this.jwtService = jwtService;</span>
+<span class="fc" id="L50">        this.intentos = intentos;</span>
+<span class="fc" id="L51">        this.revocados = revocados;</span>
+<span class="fc" id="L52">    }</span>
+
+    @Transactional(readOnly = true)
+    public LoginResponse login(LoginRequest req) {
+<span class="fc" id="L56">        String email = normalizar(req.email());</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (intentos.bloqueado(email)) {</span>
+<span class="fc" id="L58">            log.warn(&quot;Login rechazado por bloqueo temporal: {}&quot;, email);</span>
+<span class="fc" id="L59">            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, &quot;Demasiados intentos fallidos. Intenta más tarde&quot;);</span>
+        }
+<span class="fc" id="L61">        Optional&lt;Usuario&gt; usuario = usuarios.findByEmail(email);</span>
+        // Una cuenta desactivada recibe la misma respuesta genérica que una contraseña incorrecta:
+        // así no se revela qué cuentas existen ni cuáles fueron desactivadas.
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        boolean ok = encoder.matches(req.password(), usuario.map(Usuario::getPasswordHash).orElse(HASH_RELLENO))</span>
+<span class="pc bpc" id="L65" title="1 of 4 branches missed.">                &amp;&amp; usuario.isPresent() &amp;&amp; usuario.get().isActivo();</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (!ok) {</span>
+<span class="fc" id="L67">            intentos.fallido(email);</span>
+<span class="fc" id="L68">            log.warn(&quot;Login fallido: {}&quot;, email);</span>
+<span class="fc" id="L69">            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;Credenciales inválidas&quot;);</span>
+        }
+<span class="fc" id="L71">        intentos.exitoso(email);</span>
+<span class="fc" id="L72">        Usuario u = usuario.get();</span>
+<span class="fc" id="L73">        List&lt;String&gt; roles = roles(u);</span>
+<span class="fc" id="L74">        log.info(&quot;Login exitoso: {}&quot;, email);</span>
+<span class="fc" id="L75">        return new LoginResponse(jwtService.generar(u.getEmail(), u.getNombre(), roles), &quot;Bearer&quot;,</span>
+<span class="fc" id="L76">                jwtService.expiracionEnSegundos(), u.getEmail(), u.getNombre(), roles);</span>
+    }
+
+    @Transactional
+    public UsuarioDto registrar(RegistroRequest req) {
+<span class="fc" id="L81">        return crearCuenta(req.email(), req.nombre(), req.password(), Rol.USER);</span>
+    }
+
+    // EFT: registro público de empresas. El rol se fija aquí; nunca se toma de lo que envía el cliente.
+    @Transactional
+    public UsuarioDto registrarEmpresa(RegistroEmpresaRequest req) {
+<span class="fc" id="L87">        return crearCuenta(req.email(), req.nombre(), req.password(), Rol.EMPRESA);</span>
+    }
+
+    private UsuarioDto crearCuenta(String correo, String nombre, String password, Rol rol) {
+<span class="fc" id="L91">        String email = normalizar(correo);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (usuarios.existsByEmail(email)) {</span>
+<span class="fc" id="L93">            throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;Ya existe una cuenta con ese correo&quot;);</span>
+        }
+<span class="fc" id="L95">        Usuario u = usuarios.save(new Usuario(email, nombre.trim(), encoder.encode(password), rol));</span>
+<span class="fc" id="L96">        log.info(&quot;Cuenta {} registrada: {}&quot;, rol, email);</span>
+<span class="fc" id="L97">        return aDto(u);</span>
+    }
+
+    // Renovación del JWT: entrega un token nuevo y revoca el anterior, que ya no sirve aunque alguien lo haya copiado.
+    // Los roles se vuelven a leer de la base de datos y la sesión no puede durar más que SESION_MAXIMA.
+    @Transactional(readOnly = true)
+    public LoginResponse renovar(Claims claims) {
+<span class="fc" id="L104">        Usuario u = usuarios.findByEmail(claims.getSubject())</span>
+<span class="fc" id="L105">                .filter(Usuario::isActivo)</span>
+<span class="fc" id="L106">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;La sesión ya no es válida&quot;));</span>
+<span class="fc" id="L107">        Instant inicio = inicioSesion(claims);</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        if (inicio.plus(SESION_MAXIMA).isBefore(Instant.now())) {</span>
+<span class="fc" id="L109">            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;La sesión superó su duración máxima&quot;);</span>
+        }
+<span class="fc" id="L111">        revocar(claims);</span>
+<span class="fc" id="L112">        List&lt;String&gt; roles = roles(u);</span>
+<span class="fc" id="L113">        log.info(&quot;Token renovado: {}&quot;, u.getEmail());</span>
+<span class="fc" id="L114">        return new LoginResponse(jwtService.generar(u.getEmail(), u.getNombre(), roles, inicio), &quot;Bearer&quot;,</span>
+<span class="fc" id="L115">                jwtService.expiracionEnSegundos(), u.getEmail(), u.getNombre(), roles);</span>
+    }
+
+    // Cierre de sesión: el token queda revocado de inmediato en la API, no solo olvidado por el frontend.
+    public void cerrarSesion(Claims claims) {
+<span class="fc" id="L120">        revocar(claims);</span>
+<span class="fc" id="L121">        log.info(&quot;Sesión cerrada: {}&quot;, claims.getSubject());</span>
+<span class="fc" id="L122">    }</span>
+
+    private void revocar(Claims claims) {
+<span class="fc" id="L125">        revocados.revocar(claims.getId(), claims.getExpiration().toInstant());</span>
+<span class="fc" id="L126">    }</span>
+
+    static Instant inicioSesion(Claims claims) {
+<span class="fc" id="L129">        Object inicio = claims.get(JwtService.CLAIM_INICIO);</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">        return inicio instanceof Number n ? Instant.ofEpochSecond(n.longValue()) : claims.getIssuedAt().toInstant();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;UsuarioDto&gt; listar() {
+<span class="fc" id="L135">        return usuarios.findAllByOrderByEmailAsc().stream()</span>
+<span class="fc" id="L136">                .map(AuthService::aDto)</span>
+<span class="fc" id="L137">                .toList();</span>
+    }
+
+    static UsuarioDto aDto(Usuario u) {
+<span class="fc" id="L141">        return new UsuarioDto(u.getId(), u.getNombre(), u.getEmail(), u.getRol().name(), u.isActivo());</span>
+    }
+
+    static List&lt;String&gt; roles(Usuario u) {
+<span class="fc bfc" id="L145" title="All 3 branches covered.">        return switch (u.getRol()) {</span>
+<span class="fc" id="L146">            case ADMIN -&gt; List.of(&quot;ADMIN&quot;, &quot;USER&quot;);</span>
+<span class="fc" id="L147">            case EMPRESA -&gt; List.of(&quot;EMPRESA&quot;);</span>
+<span class="fc" id="L148">            case USER -&gt; List.of(&quot;USER&quot;);</span>
+        };
+    }
+
+    static String normalizar(String email) {
+<span class="fc bfc" id="L153" title="All 2 branches covered.">        return email == null ? &quot;&quot; : email.trim().toLowerCase(Locale.ROOT);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -30,8 +30,12 @@ import cl.duoc.eventosgamer.backend.ApiDtos.Inicio;
 import cl.duoc.eventosgamer.backend.ApiDtos.ItemAgenda;
 import cl.duoc.eventosgamer.backend.ApiDtos.LoginRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.LoginResponse;
+import cl.duoc.eventosgamer.backend.ApiDtos.Marca;
+import cl.duoc.eventosgamer.backend.ApiDtos.MarcaRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.ModerarRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.PerfilDto;
+import cl.duoc.eventosgamer.backend.ApiDtos.Publicidad;
+import cl.duoc.eventosgamer.backend.ApiDtos.RegistroEmpresaRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.RegistroRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.UsuarioDto;
 import cl.duoc.eventosgamer.backend.ApiDtos.ValoracionRequest;
@@ -165,5 +169,28 @@ class ApiDtosTest {
         assertThat(compartir.destino()).isEqualTo(Destino.WHATSAPP);
         assertThat(compartido.mensaje()).isEqualTo(compartir.mensaje());
         assertThat(perfil.notificarRecordatorios()).isTrue();
+    }
+
+    @Test
+    @DisplayName("Los DTO del portal de empresas guardan sus datos y se comparan por valor")
+    void dtosDelPortalDeEmpresas() {
+        // Arrange
+        RegistroEmpresaRequest registro = new RegistroEmpresaRequest("Byte & Co.", "contacto@byte.cl", "Marca2026");
+        MarcaRequest solicitud = new MarcaRequest("NovaGear", "Periféricos para competir", null, 2, null,
+                Set.of("INICIO"), Set.of(7L), true);
+
+        // Act
+        Marca marca = new Marca(5L, solicitud.nombre(), solicitud.mensaje(), solicitud.oferta(), solicitud.tema(),
+                solicitud.sitioWeb(), solicitud.secciones(), List.copyOf(solicitud.eventos()), solicitud.activa());
+        Publicidad aviso = new Publicidad(marca.nombre(), marca.mensaje(), marca.oferta(), marca.tema(), marca.sitioWeb());
+
+        // Assert
+        assertThat(registro.nombre()).isEqualTo("Byte & Co.");
+        assertThat(registro.email()).isEqualTo("contacto@byte.cl");
+        assertThat(registro.password()).isEqualTo("Marca2026");
+        assertThat(marca.secciones()).containsExactly("INICIO");
+        assertThat(marca.eventos()).containsExactly(7L);
+        assertThat(marca.activa()).isTrue();
+        assertThat(aviso).isEqualTo(new Publicidad("NovaGear", "Periféricos para competir", null, 2, null));
     }
 }

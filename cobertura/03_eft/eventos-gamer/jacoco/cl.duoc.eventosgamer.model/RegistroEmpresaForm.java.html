@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroEmpresaForm.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.model</a> &gt; <span class="el_source">RegistroEmpresaForm.java</span></div><h1>RegistroEmpresaForm.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.model;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+// Registro de una cuenta de empresa: a diferencia de una persona, el nombre puede llevar dígitos y &quot;&amp;&quot;.
+<span class="fc" id="L9">public class RegistroEmpresaForm {</span>
+
+    @NotBlank(message = &quot;El nombre de la empresa es obligatorio&quot;)
+    @Size(min = 2, max = 60, message = &quot;El nombre debe tener entre 2 y 60 caracteres&quot;)
+    @Pattern(regexp = &quot;^[\\p{L}\\d &amp;'’.,-]+$&quot;, message = &quot;El nombre solo puede tener letras, números, espacios y . , &amp; ' -&quot;)
+    private String nombre;
+
+    @NotBlank(message = &quot;El correo es obligatorio&quot;)
+    @Email(message = &quot;Ingresa un correo válido&quot;)
+    @Size(max = 100, message = &quot;El correo es demasiado largo&quot;)
+    private String correo;
+
+    @NotBlank(message = &quot;La contraseña es obligatoria&quot;)
+    @Size(min = 8, max = 64, message = &quot;La contraseña debe tener entre 8 y 64 caracteres&quot;)
+    @Pattern(regexp = &quot;^(?=.*[A-Za-z])(?=.*\\d).+$&quot;, message = &quot;La contraseña debe incluir letras y números&quot;)
+    private String password;
+
+    @NotBlank(message = &quot;Confirma tu contraseña&quot;)
+    private String confirmarPassword;
+
+    public String getNombre() {
+<span class="fc" id="L30">        return nombre;</span>
+    }
+
+    public void setNombre(String nombre) {
+<span class="fc" id="L34">        this.nombre = nombre;</span>
+<span class="fc" id="L35">    }</span>
+
+    public String getCorreo() {
+<span class="fc" id="L38">        return correo;</span>
+    }
+
+    public void setCorreo(String correo) {
+<span class="fc" id="L42">        this.correo = correo;</span>
+<span class="fc" id="L43">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L46">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="fc" id="L50">        this.password = password;</span>
+<span class="fc" id="L51">    }</span>
+
+    public String getConfirmarPassword() {
+<span class="fc" id="L54">        return confirmarPassword;</span>
+    }
+
+    public void setConfirmarPassword(String confirmarPassword) {
+<span class="fc" id="L58">        this.confirmarPassword = confirmarPassword;</span>
+<span class="fc" id="L59">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,426 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24975 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< cl.duoc:eventos-gamer >------------------------
+[INFO] Building eventos-gamer 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ eventos-gamer ---
+[INFO] Deleting D:\Seguridad y calidad de software\eventos-gamer\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ eventos-gamer ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (preparar-agente) @ eventos-gamer ---
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ eventos-gamer ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 20 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ eventos-gamer ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer/src/main/java/cl/duoc/eventosgamer/controller/GlobalModelAdvice.java: D:\Seguridad y calidad de software\eventos-gamer\src\main\java\cl\duoc\eventosgamer\controller\GlobalModelAdvice.java uses or overrides a deprecated API.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer/src/main/java/cl/duoc/eventosgamer/controller/GlobalModelAdvice.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ eventos-gamer ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ eventos-gamer ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 31 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ eventos-gamer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ApiDtos: contratos JSON con la API
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.256 s -- in ApiDtos: contratos JSON con la API
+[INFO] Running cl.duoc.eventosgamer.backend.BackendClientTest
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.974 s -- in cl.duoc.eventosgamer.backend.BackendClientTest
+[INFO] Running BackendException: errores de la API con su código HTTP
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in BackendException: errores de la API con su código HTTP
+[INFO] Running BackendAuthenticationProvider: inicio de sesión contra la API
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.413 s -- in BackendAuthenticationProvider: inicio de sesión contra la API
+[INFO] Running CierreSesionBackend: revocación del JWT en la API al cerrar sesión
+03:56:11.331 [main] WARN cl.duoc.eventosgamer.config.CierreSesionBackend -- No se pudo revocar el token al cerrar sesiÃ³n: 503
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in CierreSesionBackend: revocación del JWT en la API al cerrar sesión
+[INFO] Running RenovacionTokenFilter: renovación del JWT antes de que expire
+03:56:11.565 [main] INFO cl.duoc.eventosgamer.config.RenovacionTokenFilter -- Token renovado para gamer1@eventosgamer.cl
+03:56:11.576 [main] WARN cl.duoc.eventosgamer.config.RenovacionTokenFilter -- No se pudo renovar el token de gamer1@eventosgamer.cl: 401
+03:56:11.581 [main] WARN cl.duoc.eventosgamer.config.RenovacionTokenFilter -- No se pudo renovar el token de gamer1@eventosgamer.cl: 503
+03:56:11.590 [main] INFO cl.duoc.eventosgamer.config.RenovacionTokenFilter -- Token renovado para gamer1@eventosgamer.cl
+03:56:11.594 [main] INFO cl.duoc.eventosgamer.config.RenovacionTokenFilter -- Token renovado para gamer1@eventosgamer.cl
+03:56:11.597 [main] INFO cl.duoc.eventosgamer.config.RenovacionTokenFilter -- Token renovado para gamer1@eventosgamer.cl
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.249 s -- in RenovacionTokenFilter: renovación del JWT antes de que expire
+[INFO] Running SecurityConfig: reglas de acceso, login y cabeceras de seguridad
+03:56:11.820 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.config.SecurityConfigTest]: SecurityConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:56:12.065 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.config.SecurityConfigTest
+03:56:12.289 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.config.SecurityConfigTest]: SecurityConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:56:12.293 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.config.SecurityConfigTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-20T03:56:12.945-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.config.SecurityConfigTest          : Starting SecurityConfigTest using Java 21.0.8 with PID 17480 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer)
+2026-12-20T03:56:12.947-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.config.SecurityConfigTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T03:56:14.638-03:00  INFO 17480 --- [eventos-gamer] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name backendAuthenticationProvider
+2026-12-20T03:56:15.258-03:00  INFO 17480 --- [eventos-gamer] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:56:15.258-03:00  INFO 17480 --- [eventos-gamer] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:56:15.261-03:00  INFO 17480 --- [eventos-gamer] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-20T03:56:15.385-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.config.SecurityConfigTest          : Started SecurityConfigTest in 2.994 seconds (process running for 11.594)
+2026-12-20T03:56:16.215-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.config.RenovacionTokenFilter       : Token renovado para gamer1@eventosgamer.cl
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.820 s -- in SecurityConfig: reglas de acceso, login y cabeceras de seguridad
+[INFO] Running SesionBackend: datos de la sesión autenticada contra la API
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in SesionBackend: datos de la sesión autenticada contra la API
+[INFO] Running TomcatConfig: TRACE se delega al firewall de Spring Security
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.337 s -- in TomcatConfig: TRACE se delega al firewall de Spring Security
+[INFO] Running AdminController: gestión de usuarios y moderación de comentarios
+2026-12-20T03:56:16.850-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.AdminControllerTest]: AdminControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:16.879-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.AdminControllerTest
+2026-12-20T03:56:16.880-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.AdminControllerTest]: AdminControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:16.882-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.AdminControllerTest
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.765 s -- in AdminController: gestión de usuarios y moderación de comentarios
+[INFO] Running AuthController: login y registro
+2026-12-20T03:56:17.615-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:17.622-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.AuthControllerTest
+2026-12-20T03:56:17.623-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:17.625-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.AuthControllerTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.329 s -- in AuthController: login y registro
+[INFO] Running ComunidadController: publicar, fotos, videos, comentarios, reportes, valoraciones y compartir
+2026-12-20T03:56:17.944-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.ComunidadControllerTest]: ComunidadControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:17.947-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.ComunidadControllerTest
+2026-12-20T03:56:17.948-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.ComunidadControllerTest]: ComunidadControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:17.952-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.ComunidadControllerTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in ComunidadController: publicar, fotos, videos, comentarios, reportes, valoraciones y compartir
+[INFO] Running EmpresaController: portal de empresas (marcas y publicidad)
+2026-12-20T03:56:18.268-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.EmpresaControllerTest]: EmpresaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:18.272-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.EmpresaControllerTest
+2026-12-20T03:56:18.273-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.EmpresaControllerTest]: EmpresaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:18.275-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.EmpresaControllerTest
+2026-12-20T03:56:18.445-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 404 Marca no encontrada
+2026-12-20T03:56:18.462-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 404 Recurso no encontrado
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.387 s -- in EmpresaController: portal de empresas (marcas y publicidad)
+[INFO] Running EventoController: búsqueda y detalle de eventos
+2026-12-20T03:56:18.671-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.EventoControllerTest]: EventoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:18.677-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.EventoControllerTest
+2026-12-20T03:56:18.678-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.EventoControllerTest]: EventoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:18.681-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.EventoControllerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.323 s -- in EventoController: búsqueda y detalle de eventos
+[INFO] Running GlobalModelAdvice: avatar en la barra y manejo global de errores
+2026-12-20T03:56:18.988-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 403 detalle interno
+2026-12-20T03:56:18.996-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 404 detalle interno
+2026-12-20T03:56:18.998-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 500 detalle interno
+2026-12-20T03:56:18.999-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 503 detalle interno
+2026-12-20T03:56:19.003-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 200 detalle interno
+2026-12-20T03:56:19.005-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 302 detalle interno
+2026-12-20T03:56:19.007-03:00  WARN 17480 --- [eventos-gamer] [           main] c.d.e.controller.GlobalModelAdvice       : Error de la API: 600 detalle interno
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in GlobalModelAdvice: avatar en la barra y manejo global de errores
+[INFO] Running HomeController: página de inicio
+2026-12-20T03:56:19.014-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.HomeControllerTest]: HomeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:19.016-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.HomeControllerTest
+2026-12-20T03:56:19.021-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.HomeControllerTest]: HomeControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:19.022-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.HomeControllerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in HomeController: página de inicio
+[INFO] Running PerfilController: ver y guardar el perfil gamer
+2026-12-20T03:56:19.122-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.PerfilControllerTest]: PerfilControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:19.124-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.PerfilControllerTest
+2026-12-20T03:56:19.125-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.controller.PerfilControllerTest]: PerfilControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:19.127-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.controller.PerfilControllerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in PerfilController: ver y guardar el perfil gamer
+[INFO] Running EventosGamerApplication: arranque de la aplicación
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-20T03:56:19.327-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplication            : Starting EventosGamerApplication using Java 21.0.8 with PID 17480 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer)
+2026-12-20T03:56:19.327-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T03:56:19.693-03:00  INFO 17480 --- [eventos-gamer] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-20T03:56:19.716-03:00  INFO 17480 --- [eventos-gamer] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-20T03:56:19.716-03:00  INFO 17480 --- [eventos-gamer] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20T03:56:19.796-03:00  INFO 17480 --- [eventos-gamer] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 468 ms
+2026-12-20T03:56:19.945-03:00  INFO 17480 --- [eventos-gamer] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name backendAuthenticationProvider
+2026-12-20T03:56:20.070-03:00  INFO 17480 --- [eventos-gamer] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 58935 (http) with context path '/'
+2026-12-20T03:56:20.072-03:00  INFO 17480 --- [eventos-gamer] [           main] c.d.e.EventosGamerApplication            : Started EventosGamerApplication in 0.779 seconds (process running for 16.282)
+2026-12-20T03:56:20.076-03:00  INFO 17480 --- [eventos-gamer] [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20T03:56:20.081-03:00  INFO 17480 --- [eventos-gamer] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-20T03:56:20.086-03:00  INFO 17480 --- [eventos-gamer] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.809 s -- in EventosGamerApplication: arranque de la aplicación
+[INFO] Running cl.duoc.eventosgamer.EventosGamerApplicationTests
+2026-12-20T03:56:20.099-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.EventosGamerApplicationTests]: EventosGamerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:20.112-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.EventosGamerApplicationTests
+2026-12-20T03:56:20.113-03:00  INFO 17480 --- [eventos-gamer] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.EventosGamerApplicationTests]: EventosGamerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:56:20.114-03:00  INFO 17480 --- [eventos-gamer] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.EventosGamerApplication for test class cl.duoc.eventosgamer.EventosGamerApplicationTests
+2026-12-20T03:56:20.277-03:00  WARN 17480 --- [eventos-gamer] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'destino': Failed to convert value of type 'java.lang.String' to required type 'cl.duoc.eventosgamer.model.Destino'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam cl.duoc.eventosgamer.model.Destino] for value [https://sitio-malicioso.example]]
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.262 s -- in cl.duoc.eventosgamer.EventosGamerApplicationTests
+[INFO] Running Catalogos: listas blancas de avatares y juegos
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in Catalogos: listas blancas de avatares y juegos
+[INFO] Running Categoria: categorías de eventos
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in Categoria: categorías de eventos
+[INFO] Running Destino: enlaces para compartir un evento
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in Destino: enlaces para compartir un evento
+[INFO] Running EventoForm: formulario para publicar eventos
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in EventoForm: formulario para publicar eventos
+[INFO] Running MarcaForm: validación del formulario de marcas del portal de empresas
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in MarcaForm: validación del formulario de marcas del portal de empresas
+[INFO] Running Modalidad: presencial u online
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in Modalidad: presencial u online
+[INFO] Running NuevoUsuarioForm: cuentas creadas por el administrador
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in NuevoUsuarioForm: cuentas creadas por el administrador
+[INFO] Running Perfil: formulario del perfil gamer
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in Perfil: formulario del perfil gamer
+[INFO] Running RegistroEmpresaForm: validación del registro de cuentas de empresa
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in RegistroEmpresaForm: validación del registro de cuentas de empresa
+[INFO] Running RegistroForm: validación del registro público
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in RegistroForm: validación del registro público
+[INFO] Running SeccionPublicidad: secciones del sitio donde aparece la publicidad
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in SeccionPublicidad: secciones del sitio donde aparece la publicidad
+[INFO] Running Servicio: servicios disponibles en un evento
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in Servicio: servicios disponibles en un evento
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 422, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (reporte) @ eventos-gamer ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer' with 67 classes
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ eventos-gamer ---
+[INFO] Building jar: D:\Seguridad y calidad de software\eventos-gamer\target\eventos-gamer-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ eventos-gamer ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact D:\Seguridad y calidad de software\eventos-gamer\target\eventos-gamer-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\Seguridad y calidad de software\eventos-gamer\target\eventos-gamer-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (verificar-90) @ eventos-gamer ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer' with 67 classes
+[INFO] All coverage checks have been met.
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ eventos-gamer ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer' with 67 classes
+[INFO] 
+[INFO] -----------------------< cl.duoc:eventos-gamer >------------------------
+[INFO] Building eventos-gamer 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ eventos-gamer ---
+[INFO] Java 21.0.8 Oracle Corporation (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] Communicating with SonarQube Community Build 26.11.0.134175
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13 Eclipse Adoptium (64-bit)
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=131ms
+[INFO] Server id: 147B411E-AaIFl6KJX-eK26h8tN_5
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=21ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=13ms
+[INFO] Load project settings for component key: 'eventos-gamer'
+[INFO] Failed to load settings with NOT_FOUND error, which can happen if the project does not exist yet
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=22ms
+[INFO] Project key: eventos-gamer
+[INFO] Base dir: D:\Seguridad y calidad de software\eventos-gamer
+[INFO] Working dir: D:\Seguridad y calidad de software\eventos-gamer\target\sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=63ms
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=218ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (404) | time=12ms
+[INFO] Preprocessing files...
+[INFO] 5 languages detected in 84 preprocessed files (done) | time=209ms
+[INFO] 0 files ignored because of scm ignore settings
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=38ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=11ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 84 files indexed (done) | time=33ms
+[INFO] Quality profile for css: Sonar way core
+[INFO] Quality profile for docker: Sonar way core
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for web: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module eventos-gamer
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=35ms
+[INFO] Reflections took 107 ms to scan 1 urls, producing 30 keys and 313 values
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 30 Main java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 30 files.
+[INFO] Using ECJ batch to parse 31 Test java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 31 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=4737ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=8ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [D:\Seguridad y calidad de software\eventos-gamer\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=551ms
+[INFO] Sensor HTML [web]
+[INFO] Sensor HTML [web] (done) | time=319ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=164ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=86ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor Java Config Sensor [iac] (done) | time=127ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=120ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 6
+[INFO] Using 6 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[INFO] Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO] Starting the text and secrets analysis
+[INFO] 79 source files to be analyzed for the text and secrets analysis
+[INFO] 79/79 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=751ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[INFO] Detected os: Windows 11 arch: amd64 alpine: false. Platform: WIN_X64
+[INFO] Deploy location C:\Users\Mari\.sonar\js\node-runtime, tagetRuntime: C:\Users\Mari\.sonar\js\node-runtime\node.exe,  version: C:\Users\Mari\.sonar\js\node-runtime\version.txt
+[INFO] Using embedded Node.js runtime.
+[INFO] Using Node.js executable: 'C:\Users\Mari\.sonar\js\node-runtime\node.exe'.
+[INFO] Memory configuration: OS (32709 MB), Node.js (4288 MB).
+[INFO] gRPC analyze-project server listening on 127.0.0.1:58953
+[INFO] Plugin version: [14.3.0.46350]
+[INFO] Found 0 tsconfig.json file(s): []
+[INFO] 15 source files to be analyzed
+[INFO] 15/15 source files have been analyzed
+[INFO] Hit the cache for 0 out of 14
+[INFO] Miss the cache for 14 out of 14: ANALYSIS_MODE_INELIGIBLE [14/14]
+[INFO] Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=11178ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=30ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=1ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=62ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=2ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher SCM provider for this project is: git
+[INFO] SCM Publisher 79 source files to be analyzed
+[INFO] SCM Publisher 38/79 source files have been analyzed (done) | time=1776ms
+[WARNING] Missing blame information for the following files:
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/config/CierreSesionBackendTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/controller/AdminController.java
+[WARNING]   * src/main/resources/templates/admin-usuarios.html
+[WARNING]   * src/main/resources/templates/fragments.html
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/controller/EmpresaControllerTest.java
+[WARNING]   * src/main/resources/static/css/styles.css
+[WARNING]   * src/main/resources/templates/empresa-marca.html
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/model/MarcaFormTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/config/CierreSesionBackend.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/controller/AdminControllerTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/config/SesionBackend.java
+[WARNING]   * src/main/resources/templates/home.html
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/controller/HomeControllerTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/backend/BackendClientTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/backend/BackendClient.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/controller/AuthControllerTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/model/SeccionPublicidad.java
+[WARNING]   * src/main/resources/templates/evento-detalle.html
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/config/SecurityConfig.java
+[WARNING]   * src/main/resources/templates/empresa-marcas.html
+[WARNING]   * pom.xml
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/config/BackendAuthenticationProviderTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/config/RenovacionTokenFilterTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/backend/ApiDtos.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/controller/HomeController.java
+[WARNING]   * src/main/resources/templates/eventos.html
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/model/SeccionPublicidadTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/model/MarcaForm.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/config/SecurityConfigTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/controller/AuthController.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/backend/ApiDtosTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/config/BackendAuthenticationProvider.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/model/RegistroEmpresaFormTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/model/RegistroEmpresaForm.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/controller/EmpresaController.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/config/RenovacionTokenFilter.java
+[WARNING]   * src/main/resources/templates/registro-empresa.html
+[WARNING]   * src/main/resources/templates/registro.html
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/controller/EventoControllerTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/config/SesionBackendTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/controller/EventoController.java
+[WARNING] This may lead to missing/broken features in SonarQube
+[INFO] CPD Executor 8 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 37 files
+[INFO] CPD Executor CPD calculation finished (done) | time=38ms
+[INFO] SCM revision ID '8d3e5f33e5525abe87efe91450961cbfee27f832'
+[INFO] Analysis report generated in 351ms, dir size=929.8 kB
+[INFO] Analysis report compressed in 3098ms, zip size=350.8 kB
+[INFO] Analysis report uploaded in 743ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=eventos-gamer
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9000/api/ce/task?id=1d4cd04b-60ca-40fc-94f9-3e081c111726
+[INFO] Analysis total time: 30.902 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:04 min
+[INFO] Finished at: 2026-12-20T03:56:57-03:00
+[INFO] ------------------------------------------------------------------------

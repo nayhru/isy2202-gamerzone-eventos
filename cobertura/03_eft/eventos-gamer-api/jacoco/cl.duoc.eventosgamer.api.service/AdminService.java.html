@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.service</a> &gt; <span class="el_source">AdminService.java</span></div><h1>AdminService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.service;
+
+import java.util.List;
+import java.util.Locale;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import cl.duoc.eventosgamer.api.dto.Dtos.ComentarioModeracionDto;
+import cl.duoc.eventosgamer.api.dto.Dtos.CrearUsuarioRequest;
+import cl.duoc.eventosgamer.api.dto.Dtos.UsuarioDto;
+import cl.duoc.eventosgamer.api.model.Comentario;
+import cl.duoc.eventosgamer.api.model.Rol;
+import cl.duoc.eventosgamer.api.model.Usuario;
+import cl.duoc.eventosgamer.api.repository.ComentarioRepository;
+import cl.duoc.eventosgamer.api.repository.UsuarioRepository;
+
+// Administración del sitio (solo rol ADMIN, ver SecurityConfig).
+// S6: gestionar usuarios y administradores. S7: moderar comentarios.
+// Nada se borra: las cuentas se desactivan y los comentarios se ocultan, y cada acción queda en el log.
+@Service
+@Transactional
+public class AdminService {
+
+<span class="fc" id="L31">    private static final Logger log = LoggerFactory.getLogger(AdminService.class);</span>
+    private static final int MAX_COMENTARIOS = 100;
+
+    private final UsuarioRepository usuarios;
+    private final ComentarioRepository comentarios;
+    private final PasswordEncoder encoder;
+
+<span class="fc" id="L38">    public AdminService(UsuarioRepository usuarios, ComentarioRepository comentarios, PasswordEncoder encoder) {</span>
+<span class="fc" id="L39">        this.usuarios = usuarios;</span>
+<span class="fc" id="L40">        this.comentarios = comentarios;</span>
+<span class="fc" id="L41">        this.encoder = encoder;</span>
+<span class="fc" id="L42">    }</span>
+
+    // ---------- Usuarios y administradores ----------
+
+    public UsuarioDto crearUsuario(CrearUsuarioRequest r, String emailAdmin) {
+<span class="fc" id="L47">        String email = r.email().trim().toLowerCase(Locale.ROOT);</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (usuarios.existsByEmail(email)) {</span>
+<span class="fc" id="L49">            throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;Ya existe una cuenta con ese correo&quot;);</span>
+        }
+<span class="fc" id="L51">        Usuario u = usuarios.save(new Usuario(email, r.nombre().trim(), encoder.encode(r.password()), r.rol()));</span>
+<span class="fc" id="L52">        log.info(&quot;Admin {} creó la cuenta {} con rol {}&quot;, emailAdmin, u.getId(), r.rol());</span>
+<span class="fc" id="L53">        return AuthService.aDto(u);</span>
+    }
+
+    public UsuarioDto cambiarRol(long id, Rol rol, String emailAdmin) {
+<span class="fc" id="L57">        Usuario u = usuario(id);</span>
+<span class="fc" id="L58">        exigirQueNoSeaUnoMismo(u, emailAdmin);</span>
+<span class="pc bpc" id="L59" title="1 of 4 branches missed.">        if (u.getRol() == Rol.ADMIN &amp;&amp; rol != Rol.ADMIN) {</span>
+<span class="fc" id="L60">            exigirOtroAdminActivo();</span>
+        }
+<span class="fc" id="L62">        u.setRol(rol);</span>
+<span class="fc" id="L63">        log.info(&quot;Admin {} cambió el rol de la cuenta {} a {}&quot;, emailAdmin, id, rol);</span>
+<span class="fc" id="L64">        return AuthService.aDto(usuarios.save(u));</span>
+    }
+
+    public UsuarioDto cambiarEstado(long id, boolean activo, String emailAdmin) {
+<span class="fc" id="L68">        Usuario u = usuario(id);</span>
+<span class="fc" id="L69">        exigirQueNoSeaUnoMismo(u, emailAdmin);</span>
+<span class="fc bfc" id="L70" title="All 4 branches covered.">        if (!activo &amp;&amp; u.getRol() == Rol.ADMIN) {</span>
+<span class="fc" id="L71">            exigirOtroAdminActivo();</span>
+        }
+<span class="fc" id="L73">        u.setActivo(activo);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        log.info(&quot;Admin {} {} la cuenta {}&quot;, emailAdmin, activo ? &quot;activó&quot; : &quot;desactivó&quot;, id);</span>
+<span class="fc" id="L75">        return AuthService.aDto(usuarios.save(u));</span>
+    }
+
+    // Un administrador no puede quitarse su propio rol ni desactivarse (evita quedar fuera por error).
+    private static void exigirQueNoSeaUnoMismo(Usuario u, String emailAdmin) {
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (u.getEmail().equalsIgnoreCase(emailAdmin)) {</span>
+<span class="fc" id="L81">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;No puedes cambiar tu propio rol ni desactivar tu propia cuenta&quot;);</span>
+        }
+<span class="fc" id="L83">    }</span>
+
+    // El sitio nunca queda sin al menos un administrador activo.
+    private void exigirOtroAdminActivo() {
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (usuarios.countByRolAndActivoTrue(Rol.ADMIN) &lt;= 1) {</span>
+<span class="fc" id="L88">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;El sitio debe mantener al menos un administrador activo&quot;);</span>
+        }
+<span class="fc" id="L90">    }</span>
+
+    private Usuario usuario(long id) {
+<span class="fc" id="L93">        return usuarios.findById(id)</span>
+<span class="fc" id="L94">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Usuario no encontrado&quot;));</span>
+    }
+
+    // ---------- Moderación de comentarios ----------
+
+    @Transactional(readOnly = true)
+    public List&lt;ComentarioModeracionDto&gt; comentarios() {
+<span class="fc" id="L101">        return comentarios.paraModerar(PageRequest.of(0, MAX_COMENTARIOS)).stream()</span>
+<span class="fc" id="L102">                .map(AdminService::aDto)</span>
+<span class="fc" id="L103">                .toList();</span>
+    }
+
+    public ComentarioModeracionDto moderar(long id, Comentario.Estado estado, String motivo, String emailAdmin) {
+<span class="fc" id="L107">        Comentario c = comentarios.findById(id)</span>
+<span class="fc" id="L108">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Comentario no encontrado&quot;));</span>
+<span class="fc bfc" id="L109" title="All 4 branches covered.">        String razon = motivo == null || motivo.isBlank()</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">                ? (estado == Comentario.Estado.OCULTO ? &quot;Ocultado por un administrador&quot; : null)</span>
+<span class="fc" id="L111">                : motivo.strip();</span>
+<span class="fc" id="L112">        c.moderar(estado, razon);</span>
+<span class="fc" id="L113">        log.info(&quot;Admin {} cambió el comentario {} a {}&quot;, emailAdmin, id, estado);</span>
+<span class="fc" id="L114">        return aDto(comentarios.save(c));</span>
+    }
+
+    static ComentarioModeracionDto aDto(Comentario c) {
+<span class="fc" id="L118">        return new ComentarioModeracionDto(c.getId(), c.getEvento().getId(), c.getEvento().getNombre(),</span>
+<span class="fc" id="L119">                c.getUsuario().getNombre(), c.getTexto(), c.getEstado().name(), c.getMotivoModeracion(),</span>
+<span class="fc" id="L120">                c.getReportes(), c.getCreado());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -13,6 +13,7 @@
         <div th:if="${param.logout}" class="alerta alerta-ok">Cerraste sesión correctamente.</div>
         <div th:if="${param.registrado}" class="alerta alerta-ok">Cuenta creada. Ya puedes iniciar sesión.</div>
         <div th:if="${param.bloqueado}" class="alerta alerta-error">Demasiados intentos fallidos. Por seguridad, la cuenta queda bloqueada 15 minutos.</div>
+        <div th:if="${param.formulario}" class="alerta alerta-error">El formulario venció o no es válido. Vuelve a intentarlo.</div>
         <div th:if="${param.expirada}" class="alerta alerta-error">Tu sesión expiró. Inicia sesión nuevamente.</div>
 
         <form th:action="@{/login}" method="post" class="formulario">

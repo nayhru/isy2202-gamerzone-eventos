@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ListaRevocacion.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.security</a> &gt; <span class="el_source">ListaRevocacion.java</span></div><h1>ListaRevocacion.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.security;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+// Tokens JWT revocados antes de expirar (cierre de sesión o renovación). Se guarda solo el identificador
+// del token (jti) hasta su expiración natural; después ya no hace falta porque el token deja de ser válido.
+@Service
+public class ListaRevocacion {
+
+<span class="fc" id="L16">    private final Map&lt;String, Instant&gt; revocados = new ConcurrentHashMap&lt;&gt;();</span>
+    private final Clock reloj;
+
+    @Autowired
+    public ListaRevocacion() {
+<span class="fc" id="L21">        this(Clock.systemUTC());</span>
+<span class="fc" id="L22">    }</span>
+
+<span class="fc" id="L24">    ListaRevocacion(Clock reloj) {</span>
+<span class="fc" id="L25">        this.reloj = reloj;</span>
+<span class="fc" id="L26">    }</span>
+
+    public void revocar(String jti, Instant expira) {
+<span class="fc" id="L29">        limpiar();</span>
+<span class="fc bfc" id="L30" title="All 6 branches covered.">        if (jti != null &amp;&amp; expira != null &amp;&amp; expira.isAfter(reloj.instant())) {</span>
+<span class="fc" id="L31">            revocados.put(jti, expira);</span>
+        }
+<span class="fc" id="L33">    }</span>
+
+    public boolean revocado(String jti) {
+<span class="fc bfc" id="L36" title="All 4 branches covered.">        return jti == null || revocados.containsKey(jti);</span>
+    }
+
+    int tamano() {
+<span class="fc" id="L40">        return revocados.size();</span>
+    }
+
+    private void limpiar() {
+<span class="fc" id="L44">        Instant ahora = reloj.instant();</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        revocados.values().removeIf(expira -&gt; !expira.isAfter(ahora));</span>
+<span class="fc" id="L46">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

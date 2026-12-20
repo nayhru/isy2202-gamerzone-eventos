@@ -1,0 +1,83 @@
+== 1. Certificado TLS nuevo (validado con certs/eventos-gamer.crt, sin -k)
+  OK   frontend 8443 presenta el certificado nuevo
+  OK   API 8444 presenta el certificado nuevo
+== 2. Rutas públicas
+  OK   GET /
+  OK   GET /home
+  OK   GET /eventos
+  OK   GET /login
+  OK   GET /registro
+  OK   /recetas redirige al home
+  OK   cabecera Content-Security-Policy
+  OK   cabecera Strict-Transport-Security
+  OK   cabecera X-Content-Type-Options
+  OK   cabecera Referrer-Policy
+== 3. Rutas privadas sin sesión
+  OK   /eventos/1 pide login
+  OK   /perfil pide login
+  OK   /eventos/nuevo pide login
+  OK   /admin/usuarios pide login
+  OK   /admin/comentarios pide login
+  OK   /empresa/marcas pide login
+== 4. Login del frontend
+  OK   contraseña incorrecta -> /login?error
+  OK   correo inexistente -> mismo /login?error
+  OK   login USER (redirige a /eventos)
+  OK   USER ve /eventos/1
+  OK   USER ve /perfil
+  OK   USER ve /eventos/nuevo
+  OK   USER en /admin/usuarios -> 403
+  OK   USER en /admin/comentarios -> 403
+  OK   login ADMIN (redirige a /eventos)
+  OK   ADMIN ve /admin/usuarios
+  OK   ADMIN ve /admin/comentarios
+  OK   la página de admin marca 'Tu cuenta'
+  OK   detalle muestra botón Reportar
+  OK   PUT al frontend -> 405
+== 5. API REST
+  OK   login API admin entrega JWT
+  OK   POST sin token CSRF -> 403
+  OK   login API contraseña mala -> 401
+  OK   detalle sin JWT -> 401
+  OK   detalle con JWT -> 200
+  OK   JWT alterado -> 401
+  OK   perfil con JWT -> 200 o 404
+  OK   USER en /api/admin/usuarios -> 403
+  OK   ADMIN en /api/admin/usuarios -> 200
+  OK   ADMIN en /api/admin/comentarios -> 200
+  OK   listado de usuarios no expone hashes
+  OK   DELETE -> 405 (nada se borra)
+== 6. Moderación (rechazos: no se guarda nada)
+  OK   bloquea: eres un imbecil
+  OK   bloquea: p.u.t.4 madre
+  OK   bloquea: te voy a matar
+  OK   bloquea: vendo cuentas robadas
+  OK   bloquea: PUUUUTA
+  OK   también bloquea al ADMIN
+  OK   mensaje indica la categoría
+  OK   compartir también se modera
+  OK   reportar comentario inexistente -> 404
+  OK   ADMIN no puede desactivarse
+== 7. EFT: portal de empresas y ciclo de vida del JWT
+  OK   publicidad del inicio es pública
+  OK   sección de publicidad inválida -> 400
+  OK   EMPRESA ve sus marcas
+  OK   USER en /api/empresa -> 403
+  OK   ADMIN en /api/empresa -> 403
+  OK   empresa no edita marca ajena (IDOR) -> 404
+  OK   marca con evento inexistente -> 400
+  OK   marca con sitio http (no https) -> 400
+  OK   registro de empresa con datos inválidos -> 400
+  OK   renovar entrega un JWT nuevo
+  OK   el JWT anterior queda revocado -> 401
+  OK   el JWT renovado funciona -> 200
+  OK   logout revoca el JWT -> 204
+  OK   JWT tras logout -> 401
+  OK   renovar sin JWT -> 401
+  OK   login EMPRESA en el frontend
+  OK   EMPRESA ve /empresa/marcas
+  OK   USER en /empresa/marcas -> 403
+  OK   /registro/empresa es pública
+  OK   el inicio muestra publicidad desde la BD
+
+Resultado: 74 correctas, 0 fallidas

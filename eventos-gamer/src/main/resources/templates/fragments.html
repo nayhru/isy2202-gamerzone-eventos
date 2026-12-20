@@ -19,6 +19,7 @@
             <a th:href="@{/eventos}" th:classappend="${activo == 'eventos'} ? 'activo'">Buscar eventos</a>
             <a sec:authorize="isAuthenticated()" th:href="@{/eventos/nuevo}" th:classappend="${activo == 'publicar'} ? 'activo'">Publicar evento</a>
             <a sec:authorize="isAuthenticated()" th:href="@{/perfil}" th:classappend="${activo == 'perfil'} ? 'activo'">Mi perfil</a>
+            <a sec:authorize="hasRole('EMPRESA')" th:href="@{/empresa/marcas}" th:classappend="${activo == 'empresa'} ? 'activo'">Mis marcas</a>
             <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/usuarios}" th:classappend="${activo == 'admin'} ? 'activo'">Administración</a>
         </nav>
         <div class="nav-user">
@@ -35,6 +36,17 @@
         </div>
     </div>
 </header>
+
+<!-- EFT: avisos de las marcas. El estilo sale de una lista fija (pub-1, pub-2, pub-3), nunca de texto del usuario. -->
+<div th:fragment="publicidad(avisos)" class="grid grid-3">
+    <div class="publicidad" th:each="p : ${avisos}" th:classappend="'pub-' + ${p.tema >= 1 and p.tema <= 3 ? p.tema : 1}">
+        <p class="pub-marca" th:text="${p.marca}">Marca</p>
+        <p class="pub-texto" th:text="${p.mensaje}">Mensaje</p>
+        <span class="pub-cta" th:if="${p.oferta != null}" th:text="${p.oferta}">Oferta</span>
+        <a class="link pub-sitio" th:if="${p.sitioWeb != null}" th:href="${p.sitioWeb}"
+           target="_blank" rel="noopener noreferrer nofollow">Visitar sitio &rarr;</a>
+    </div>
+</div>
 
 <footer th:fragment="footer" class="footer">
     <p>GamerZone Eventos &middot; La comunidad gamer de Chile en un solo lugar</p>

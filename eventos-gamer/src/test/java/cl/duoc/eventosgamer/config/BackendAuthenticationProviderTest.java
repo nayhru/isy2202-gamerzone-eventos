@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -46,16 +47,38 @@ class BackendAuthenticationProviderTest {
         // Arrange
         when(backend.login("admin@eventosgamer.cl", "Admin2026")).thenReturn(new LoginResponse("jwt-de-prueba", "Bearer",
                 1800, "admin@eventosgamer.cl", "Admin GamerZone", List.of("USER", "ADMIN")));
+        Instant antes = Instant.now();
 
         // Act
         Authentication resultado = proveedor.authenticate(intento("admin@eventosgamer.cl", "Admin2026"));
 
         // Assert
+        Instant despues = Instant.now();
         assertThat(resultado.isAuthenticated()).isTrue();
         assertThat(resultado.getName()).isEqualTo("admin@eventosgamer.cl");
         assertThat(resultado.getAuthorities()).extracting(GrantedAuthority::getAuthority)
                 .containsExactly("ROLE_USER", "ROLE_ADMIN");
-        assertThat(resultado.getDetails()).isEqualTo(new SesionBackend("jwt-de-prueba", "Admin GamerZone"));
+        assertThat(resultado.getDetails()).isInstanceOfSatisfying(SesionBackend.class, s -> {
+            assertThat(s.token()).isEqualTo("jwt-de-prueba");
+            assertThat(s.nombre()).isEqualTo("Admin GamerZone");
+            // EFT: la sesión recuerda cuándo vence el token (30 minutos desde el login) para renovarlo a tiempo.
+            assertThat(s.expira()).isBetween(antes.plusSeconds(1800), despues.plusSeconds(1800));
+        });
+    }
+
+    @Test
+    @DisplayName("Los roles de la API se convierten en autoridades con prefijo ROLE_, incluido EMPRESA")
+    void rolesConPrefijo() {
+        // Arrange
+        LoginResponse login = new LoginResponse("jwt", "Bearer", 900, "marca@novagear.cl", "NovaGear",
+                List.of("EMPRESA"));
+
+        // Act
+        List<String> roles = BackendAuthenticationProvider.roles(login).stream()
+                .map(GrantedAuthority::getAuthority).toList();
+
+        // Assert
+        assertThat(roles).containsExactly("ROLE_EMPRESA");
     }
 
     // Privacidad: después de autenticar, la contraseña no queda guardada en el objeto de sesión.

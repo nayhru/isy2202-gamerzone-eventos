@@ -80,6 +80,9 @@
             </article>
         </div>
     </section>
+    <section class="seccion" th:if="${!#lists.isEmpty(publicidad)}">
+        <div th:replace="~{fragments :: publicidad(${publicidad})}"></div>
+    </section>
 </main>
 
 <footer th:replace="~{fragments :: footer}"></footer>

@@ -1,0 +1,11 @@
+{
+ "parrafos": [
+  "Dependency-Check 12.1.0 revisó las 51 dependencias del backend y las 31 del frontend contra la base de vulnerabilidades del NVD. La primera ejecución de la EFT (carpetas 03_eft_backend y 03_eft_frontend) informó dos CVE de severidad media, que se analizaron antes de decidir qué hacer con ellas.",
+  "CVE-2025-15104 se asocia a hibernate-validator 9.1.5 por coincidencia de nombre con el producto «validator.nu», un validador de HTML que la aplicación no usa. CVE-2025-7962 afecta a Jakarta Mail en versiones anteriores a la 2.0.2, pero se asocia a angus-activation 2.0.3, que es otra librería y además una versión posterior. Como ninguna de las dos afecta al código que se ejecuta, se trataron como falsos positivos: se suprimieron en dependency-check-suppression.xml, cada una con su justificación escrita, en vez de ocultarlas sin explicación.",
+  "En la ejecución final (carpetas 04_eft_final_backend y 04_eft_final_frontend) el resultado es 0 dependencias vulnerables en ambas capas. El reporte sigue mostrando las dos CVE en la sección de vulnerabilidades suprimidas, para que la decisión quede a la vista de quien lo revise."
+ ],
+ "figuras": [
+  ["dc_back.png", "Dependency-Check final del backend: 0 dependencias vulnerables y las CVE suprimidas a la vista."],
+  ["dc_front.png", "Dependency-Check final del frontend: 0 dependencias vulnerables."]
+ ]
+}

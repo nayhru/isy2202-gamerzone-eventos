@@ -1,0 +1,96 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "GamerZone Eventos API (EFT)",
+    "version": "eft"
+  },
+  "servers": [
+    {
+      "url": "https://backend:8444"
+    }
+  ],
+  "paths": {
+    "/api/empresa/marcas": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "nombre": "Marca",
+                "mensaje": "Mensaje publicitario de prueba",
+                "oferta": "",
+                "tema": 1,
+                "sitioWeb": "https://ejemplo.cl",
+                "secciones": [
+                  "INICIO"
+                ],
+                "eventos": [
+                  1
+                ],
+                "activa": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/empresa/marcas/{id}": {
+      "put": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "nombre": "Marca",
+                "mensaje": "Mensaje publicitario de prueba",
+                "tema": 1,
+                "secciones": [
+                  "INICIO"
+                ],
+                "eventos": [
+                  1
+                ],
+                "activa": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

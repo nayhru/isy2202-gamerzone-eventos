@@ -431,3 +431,10 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .moderar { display: flex; gap: .5rem; margin-top: .5rem; flex-wrap: wrap; }
 .moderar input[type="text"] { flex: 1; min-width: 200px; background: var(--bg); border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: .4rem .7rem; }
 .reportar { margin-top: .3rem; }
+
+/* ---------- EFT: portal de empresas ---------- */
+.pub-sitio { display: inline-block; margin-top: .6rem; }
+.checks-eventos { grid-template-columns: repeat(2, 1fr); }
+
+/* Texto solo para lectores de pantalla (etiquetas de campos sin título visible) */
+.solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${marcaId == null} ? 'Registrar marca' : 'Editar marca')}"><title>GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: nav('empresa')}"></header>
+
+<main class="contenedor">
+    <section class="seccion">
+        <h1 th:text="${marcaId == null} ? 'Registrar marca' : 'Editar marca'">Registrar marca</h1>
+        <p class="texto-suave">El aviso se muestra en las secciones que elijas y la marca aparece en el detalle de los eventos donde estarás presente.</p>
+
+        <!-- th:action agrega el token CSRF; los datos se validan aquí y de nuevo en la API -->
+        <form th:action="${marcaId == null} ? @{/empresa/marcas/nueva} : @{/empresa/marcas/{id}(id=${marcaId})}"
+              th:object="${marca}" method="post" class="formulario formulario-ancho" novalidate>
+            <div class="alerta alerta-error" th:if="${#fields.hasGlobalErrors()}" th:text="${#fields.globalErrors()[0]}">Error</div>
+
+            <label for="nombre">Nombre de la marca</label>
+            <input id="nombre" type="text" th:field="*{nombre}" maxlength="40" required
+                   th:classappend="${#fields.hasErrors('nombre')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</p>
+
+            <label for="mensaje">Mensaje publicitario</label>
+            <input id="mensaje" type="text" th:field="*{mensaje}" maxlength="160" required
+                   th:classappend="${#fields.hasErrors('mensaje')} ? 'invalido'">
+            <p class="error-campo" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}">Error</p>
+
+            <div class="campos-3">
+                <div>
+                    <label for="oferta">Oferta (opcional)</label>
+                    <input id="oferta" type="text" th:field="*{oferta}" maxlength="60">
+                    <p class="error-campo" th:if="${#fields.hasErrors('oferta')}" th:errors="*{oferta}">Error</p>
+                </div>
+                <div>
+                    <label for="sitioWeb">Sitio web (opcional, https://)</label>
+                    <input id="sitioWeb" type="url" th:field="*{sitioWeb}" maxlength="200" placeholder="https://">
+                    <p class="error-campo" th:if="${#fields.hasErrors('sitioWeb')}" th:errors="*{sitioWeb}">Error</p>
+                </div>
+                <div>
+                    <label for="tema">Estilo del aviso</label>
+                    <select id="tema" th:field="*{tema}">
+                        <option th:each="t : ${temas}" th:value="${t}" th:text="${t == 1} ? 'Índigo' : (${t == 2} ? 'Verde' : 'Turquesa')">Índigo</option>
+                    </select>
+                    <p class="error-campo" th:if="${#fields.hasErrors('tema')}" th:errors="*{tema}">Error</p>
+                </div>
+            </div>
+
+            <fieldset>
+                <legend>Secciones donde se muestra la publicidad</legend>
+                <div class="checks">
+                    <label class="check" th:each="s : ${secciones}">
+                        <input type="checkbox" th:field="*{secciones}" th:value="${s}">
+                        <span th:text="${s.etiqueta}">Inicio</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Eventos donde estarás presente</legend>
+                <div class="checks checks-eventos">
+                    <label class="check" th:each="e : ${eventos}">
+                        <input type="checkbox" th:field="*{eventos}" th:value="${e.id}">
+                        <span th:text="${e.nombre} + ' (' + ${#temporals.format(e.fecha, 'dd-MM-yyyy')} + ')'">Evento</span>
+                    </label>
+                </div>
+                <p class="error-campo" th:if="${#fields.hasErrors('eventos')}" th:errors="*{eventos}">Error</p>
+            </fieldset>
+
+            <label class="check"><input type="checkbox" th:field="*{activa}"> Publicidad activa</label>
+
+            <button type="submit" class="btn btn-primary btn-block" th:text="${marcaId == null} ? 'Registrar marca' : 'Guardar cambios'">Guardar</button>
+        </form>
+        <p><a class="link" th:href="@{/empresa/marcas}">&larr; Volver a mis marcas</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

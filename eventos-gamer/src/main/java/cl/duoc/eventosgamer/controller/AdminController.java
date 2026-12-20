@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 @Controller
 public class AdminController {
 
-    private static final Set<String> ROLES = Set.of("USER", "ADMIN");
+    private static final Set<String> ROLES = Set.of("USER", "ADMIN", "EMPRESA");
     private static final Set<String> ESTADOS_COMENTARIO = Set.of("PUBLICADO", "OCULTO");
     private static final String MENSAJE = "mensaje";
     private static final String ERROR = "error";

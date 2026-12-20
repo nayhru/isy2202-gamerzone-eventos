@@ -10,13 +10,13 @@ import org.junit.jupiter.api.Test;
 class RolTest {
 
     @Test
-    @DisplayName("Solo existen los roles USER y ADMIN")
-    void soloDosRoles() {
+    @DisplayName("Solo existen los roles USER, ADMIN y EMPRESA")
+    void soloTresRoles() {
         // Arrange - Act
         Rol[] roles = Rol.values();
 
         // Assert
-        assertThat(roles).containsExactly(Rol.USER, Rol.ADMIN);
+        assertThat(roles).containsExactly(Rol.USER, Rol.ADMIN, Rol.EMPRESA);
     }
 
     @Test
@@ -24,9 +24,12 @@ class RolTest {
     void noSeInventanRoles() {
         // Arrange - Act
         Rol admin = Rol.valueOf("ADMIN");
+        Rol empresa = Rol.valueOf("EMPRESA");
 
         // Assert
         assertThat(admin).isEqualTo(Rol.ADMIN);
+        assertThat(empresa).isEqualTo(Rol.EMPRESA);
         assertThatThrownBy(() -> Rol.valueOf("SUPERADMIN")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Rol.valueOf("empresa")).isInstanceOf(IllegalArgumentException.class);
     }
 }

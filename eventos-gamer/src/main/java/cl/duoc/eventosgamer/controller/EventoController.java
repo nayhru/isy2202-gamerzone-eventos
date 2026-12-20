@@ -53,6 +53,7 @@ public class EventoController {
         model.addAttribute("ciudadSel", ciudad);
         model.addAttribute("modalidadSel", modalidad);
         model.addAttribute("desdeSel", desde);
+        model.addAttribute("publicidad", backend.publicidad("BUSQUEDA"));
         return "eventos";
     }
 
@@ -60,6 +61,8 @@ public class EventoController {
     @GetMapping("/eventos/{id}")
     public String detalle(@PathVariable long id, Model model) {
         model.addAttribute("evento", backend.detalle(id, SesionBackend.tokenActual()));
+        model.addAttribute("marcasPresentes", backend.marcasEnEvento(id));
+        model.addAttribute("publicidad", backend.publicidad("DETALLE_EVENTO"));
         model.addAttribute("todosServicios", Servicio.values());
         model.addAttribute("redesSociales", Arrays.stream(Destino.values()).filter(Destino::esRedSocial).toList());
         return "evento-detalle";

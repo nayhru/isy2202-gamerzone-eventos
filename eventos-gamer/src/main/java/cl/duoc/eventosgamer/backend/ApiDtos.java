@@ -111,4 +111,20 @@ public final class ApiDtos {
     public record PerfilDto(String gamertag, String avatar, List<String> juegos, boolean notificarCorreo,
                             boolean notificarNuevosEventos, boolean notificarRecordatorios) {
     }
+
+    // ---- EFT: portal de empresas ----
+
+    public record RegistroEmpresaRequest(String nombre, String email, String password) {
+    }
+
+    public record MarcaRequest(String nombre, String mensaje, String oferta, Integer tema, String sitioWeb,
+                               Set<String> secciones, Set<Long> eventos, boolean activa) {
+    }
+
+    public record Marca(Long id, String nombre, String mensaje, String oferta, int tema, String sitioWeb,
+                        Set<String> secciones, List<Long> eventos, boolean activa) {
+    }
+
+    public record Publicidad(String marca, String mensaje, String oferta, int tema, String sitioWeb) {
+    }
 }

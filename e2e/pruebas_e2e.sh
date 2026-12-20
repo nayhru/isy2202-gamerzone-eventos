@@ -26,7 +26,7 @@ for h in Content-Security-Policy Strict-Transport-Security X-Content-Type-Option
   chk "cabecera $h" "$(echo "$H" | grep -ic "^$h:")" 1; done
 
 echo "== 3. Rutas privadas sin sesión"
-for r in /eventos/1 /perfil /eventos/nuevo /admin/usuarios /admin/comentarios; do
+for r in /eventos/1 /perfil /eventos/nuevo /admin/usuarios /admin/comentarios /empresa/marcas; do
   chk "$r pide login" "$($C -o /dev/null -w '%{redirect_url}' $F$r)" "$F/login"; done
 
 login_front() { # $1 jar $2 user $3 pass -> imprime redirect
@@ -76,6 +76,32 @@ chk "mensaje indica la categoría" "$(api POST /api/eventos/1/comentarios "$TU" 
 chk "compartir también se modera" "$(api POST /api/eventos/1/compartir "$TU" '{"destino":"SITIO","mensaje":"vendo cocaina"}' | code)" 400
 chk "reportar comentario inexistente -> 404" "$(api POST /api/eventos/1/comentarios/999999/reporte "$TU2" | code)" 404
 chk "ADMIN no puede desactivarse" "$(api PUT /api/admin/usuarios/$(api GET /api/admin/usuarios "$TA" | head -1 | grep -o '{[^}]*"admin@eventosgamer.cl"[^}]*}' | grep -o '"id":[0-9]*' | cut -d: -f2)/estado "$TA" '{"activo":false}' | code)" 400
+
+echo "== 7. EFT: portal de empresas y ciclo de vida del JWT"
+E1=empresa1@eventosgamer.cl; E2=empresa2@eventosgamer.cl; PE=$(cred "$E1")
+TE1=$(tok $E1 "$PE"); TE2=$(tok $E2 "$PE")
+chk "publicidad del inicio es pública" "$(api GET '/api/publicidad?seccion=INICIO' | code)" 200
+chk "sección de publicidad inválida -> 400" "$(api GET '/api/publicidad?seccion=XYZ' | code)" 400
+chk "EMPRESA ve sus marcas" "$(api GET /api/empresa/marcas "$TE1" | code)" 200
+chk "USER en /api/empresa -> 403" "$(api GET /api/empresa/marcas "$TU" | code)" 403
+chk "ADMIN en /api/empresa -> 403" "$(api GET /api/empresa/marcas "$TA" | code)" 403
+M2=$(api GET /api/empresa/marcas "$TE2" | head -1 | grep -o '"id":[0-9]*' | head -1 | cut -d: -f2)
+chk "empresa no edita marca ajena (IDOR) -> 404" "$(api PUT /api/empresa/marcas/$M2 "$TE1" '{"nombre":"Ajena","mensaje":"Intento de modificar otra marca","tema":1,"secciones":[],"eventos":[],"activa":true}' | code)" 404
+chk "marca con evento inexistente -> 400" "$(api POST /api/empresa/marcas "$TE1" '{"nombre":"Prueba","mensaje":"Mensaje publicitario de prueba","tema":1,"secciones":["INICIO"],"eventos":[999999],"activa":true}' | code)" 400
+chk "marca con sitio http (no https) -> 400" "$(api POST /api/empresa/marcas "$TE1" '{"nombre":"Prueba","mensaje":"Mensaje publicitario de prueba","tema":1,"sitioWeb":"http://inseguro.cl","secciones":[],"eventos":[],"activa":true}' | code)" 400
+chk "registro de empresa con datos inválidos -> 400" "$(api POST /api/auth/registro-empresa "" '{"nombre":"X","email":"no-valido","password":"corta"}' | code)" 400
+RN=$(api POST /api/auth/renovar "$TU2" | head -1 | sed 's/.*"token":"\([^"]*\)".*/\1/')
+chk "renovar entrega un JWT nuevo" "$(echo "$RN" | grep -c '^ey')" 1
+chk "el JWT anterior queda revocado -> 401" "$(api GET /api/eventos/1 "$TU2" | code)" 401
+chk "el JWT renovado funciona -> 200" "$(api GET /api/eventos/1 "$RN" | code)" 200
+chk "logout revoca el JWT -> 204" "$(api POST /api/auth/logout "$RN" | code)" 204
+chk "JWT tras logout -> 401" "$(api GET /api/eventos/1 "$RN" | code)" 401
+chk "renovar sin JWT -> 401" "$(api POST /api/auth/renovar | code)" 401
+chk "login EMPRESA en el frontend" "$(login_front $TMP/e.txt $E1 "$PE")" "$F/eventos"
+chk "EMPRESA ve /empresa/marcas" "$($C -b $TMP/e.txt -o /dev/null -w '%{http_code}' $F/empresa/marcas)" 200
+chk "USER en /empresa/marcas -> 403" "$($C -b $TMP/u.txt -o /dev/null -w '%{http_code}' $F/empresa/marcas)" 403
+chk "/registro/empresa es pública" "$($C -o /dev/null -w '%{http_code}' $F/registro/empresa)" 200
+chk "el inicio muestra publicidad desde la BD" "$([ $($C $F/home | grep -c 'pub-marca') -ge 1 ] && echo si)" si
 
 echo
 echo "Resultado: $OK correctas, $FAIL fallidas"

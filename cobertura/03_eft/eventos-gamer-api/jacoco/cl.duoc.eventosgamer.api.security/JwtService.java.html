@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JwtService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.security</a> &gt; <span class="el_source">JwtService.java</span></div><h1>JwtService.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.security;
+
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
+@Service
+public class JwtService {
+
+    private static final String ISSUER = &quot;eventos-gamer-api&quot;;
+    // Claim con el instante del login original: se conserva al renovar para limitar la duración total de la sesión.
+    public static final String CLAIM_INICIO = &quot;inicio&quot;;
+
+    private final SecretKey key;
+    private final Duration expiracion;
+
+    // El secreto llega por variable de entorno; nunca queda escrito en el código.
+    public JwtService(@Value(&quot;${app.jwt.secret}&quot;) String secreto,
+<span class="fc" id="L33">                      @Value(&quot;${app.jwt.expiracion-minutos:30}&quot;) long minutos) {</span>
+<span class="fc" id="L34">        byte[] bytes = secreto.getBytes(StandardCharsets.UTF_8);</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (bytes.length &lt; 32) {</span>
+<span class="fc" id="L36">            throw new IllegalStateException(&quot;app.jwt.secret debe tener al menos 32 bytes para HS256&quot;);</span>
+        }
+<span class="fc" id="L38">        this.key = Keys.hmacShaKeyFor(bytes);</span>
+<span class="fc" id="L39">        this.expiracion = Duration.ofMinutes(minutos);</span>
+<span class="fc" id="L40">    }</span>
+
+    public String generar(String email, String nombre, List&lt;String&gt; roles) {
+<span class="fc" id="L43">        return generar(email, nombre, roles, Instant.now());</span>
+    }
+
+    // Cada token lleva un identificador único (jti) para poder revocarlo al cerrar sesión o al renovarlo.
+    public String generar(String email, String nombre, List&lt;String&gt; roles, Instant inicioSesion) {
+<span class="fc" id="L48">        Instant ahora = Instant.now();</span>
+<span class="fc" id="L49">        return Jwts.builder()</span>
+<span class="fc" id="L50">                .id(UUID.randomUUID().toString())</span>
+<span class="fc" id="L51">                .issuer(ISSUER)</span>
+<span class="fc" id="L52">                .subject(email)</span>
+<span class="fc" id="L53">                .claim(CLAIM_INICIO, inicioSesion.getEpochSecond())</span>
+<span class="fc" id="L54">                .claim(&quot;nombre&quot;, nombre)</span>
+<span class="fc" id="L55">                .claim(&quot;roles&quot;, roles)</span>
+<span class="fc" id="L56">                .issuedAt(Date.from(ahora))</span>
+<span class="fc" id="L57">                .expiration(Date.from(ahora.plus(expiracion)))</span>
+<span class="fc" id="L58">                .signWith(key, Jwts.SIG.HS256)</span>
+<span class="fc" id="L59">                .compact();</span>
+    }
+
+    public long expiracionEnSegundos() {
+<span class="fc" id="L63">        return expiracion.toSeconds();</span>
+    }
+
+    // Devuelve los claims solo si la firma, el emisor y la expiración son válidos.
+    public Optional&lt;Claims&gt; validar(String token) {
+        try {
+<span class="fc" id="L69">            return Optional.of(Jwts.parser()</span>
+<span class="fc" id="L70">                    .verifyWith(key)</span>
+<span class="fc" id="L71">                    .requireIssuer(ISSUER)</span>
+<span class="fc" id="L72">                    .build()</span>
+<span class="fc" id="L73">                    .parseSignedClaims(token)</span>
+<span class="fc" id="L74">                    .getPayload());</span>
+<span class="fc" id="L75">        } catch (JwtException | IllegalArgumentException e) {</span>
+<span class="fc" id="L76">            return Optional.empty();</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

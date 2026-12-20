@@ -1,0 +1,51 @@
+{
+ "resumen_texto": "SonarQube con el Quality Gate aprobado y 0 issues abiertos en ambas capas",
+ "parrafos": [
+  "Se analizaron los dos proyectos con SonarQube Community Build 26.11, ejecutando antes todas las pruebas para que el análisis incluyera la cobertura medida por JaCoCo. Los registros de cada ejecución quedaron en sonar/04_eft (scan_*.log para el primer análisis de la EFT y scan_final_*.log para el final).",
+  "El primer análisis sobre el código de la EFT encontró un issue de severidad media en cada capa y ninguno crítico. En el backend, la regla java:S6829 indicó que la clase ListaRevocacion tenía dos constructores sin señalar cuál debía usar Spring. En el frontend, la regla Web:InputWithoutLabelCheck indicó que el campo para escribir el motivo al ocultar un comentario no tenía una etiqueta asociada, lo que lo vuelve inaccesible para lectores de pantalla. Ambos se corrigieron (ver la tabla de vulnerabilidades corregidas).",
+  "En el análisis final los dos proyectos aprueban el Quality Gate, sin issues abiertos de ninguna severidad, sin security hotspots por revisar y con calificación A en seguridad, confiabilidad y mantenibilidad. Las mediciones exportadas desde la API de SonarQube quedaron en sonar/04_eft (measures_*.json, issues_*.json y qualitygate_*.json)."
+ ],
+ "filas": [
+  [
+   "Quality Gate",
+   "Aprobado",
+   "Aprobado"
+  ],
+  [
+   "Líneas de código",
+   "3409",
+   "2870"
+  ],
+  [
+   "Issues abiertos (bloqueantes / altos / medios / bajos)",
+   "0 / 0 / 0 / 0",
+   "0 / 0 / 0 / 0"
+  ],
+  [
+   "Vulnerabilidades / bugs / code smells",
+   "0 / 0 / 0",
+   "0 / 0 / 0"
+  ],
+  [
+   "Security hotspots por revisar",
+   "0",
+   "0"
+  ],
+  [
+   "Calificación de seguridad / confiabilidad / mantenibilidad",
+   "A / A / A",
+   "A / A / A"
+  ],
+  [
+   "Cobertura medida por SonarQube",
+   "99,4 %",
+   "98,9 %"
+  ],
+  [
+   "Duplicación",
+   "3,0 %",
+   "0,0 %"
+  ]
+ ],
+ "figuras": []
+}

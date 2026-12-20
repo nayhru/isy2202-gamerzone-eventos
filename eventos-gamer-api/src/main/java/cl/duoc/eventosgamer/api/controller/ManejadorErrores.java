@@ -6,6 +6,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -54,6 +57,24 @@ public class ManejadorErrores {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErrorDto> noEncontrado(NoResourceFoundException e) {
         return respuesta(HttpStatus.NOT_FOUND, "Recurso no encontrado");
+    }
+
+    // Corrección ZAP EFT (CWE-388): un método HTTP no admitido en una ruta existente (por ejemplo GET a una ruta
+    // que solo acepta PUT) caía en el manejador genérico y respondía 500. Es un error del cliente: 405.
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorDto> metodoNoPermitido(HttpRequestMethodNotSupportedException e) {
+        return respuesta(HttpStatus.METHOD_NOT_ALLOWED, "Método no permitido");
+    }
+
+    // Corrección EFT (CWE-388): tipo de contenido no soportado (415) o formato de respuesta no aceptable (406).
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorDto> tipoNoSoportado(HttpMediaTypeNotSupportedException e) {
+        return respuesta(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Tipo de contenido no soportado");
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<ErrorDto> noAceptable(HttpMediaTypeNotAcceptableException e) {
+        return respuesta(HttpStatus.NOT_ACCEPTABLE, "Formato de respuesta no disponible");
     }
 
     @ExceptionHandler(Exception.class)

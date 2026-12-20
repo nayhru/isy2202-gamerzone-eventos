@@ -3,10 +3,16 @@ package cl.duoc.eventosgamer.api.controller;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
+import java.util.List;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.server.ResponseStatusException;
@@ -107,5 +113,44 @@ class ManejadorErroresTest {
         assertThat(resp.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
         assertThat(resp.getBody().mensaje()).isEqualTo("Ocurrió un error inesperado");
         assertThat(resp.getBody().toString()).doesNotContain("SQL", "IllegalStateException", "password_hash");
+    }
+
+    @Test
+    @DisplayName("Un método HTTP no admitido en una ruta existente responde 405, no 500, sin detalles internos")
+    void metodoNoPermitido() {
+        // Arrange
+        HttpRequestMethodNotSupportedException e = new HttpRequestMethodNotSupportedException("GET", List.of("PUT"));
+
+        // Act
+        ResponseEntity<ErrorDto> resp = manejador.metodoNoPermitido(e);
+
+        // Assert
+        assertThat(resp.getStatusCode()).isEqualTo(HttpStatus.METHOD_NOT_ALLOWED);
+        assertThat(resp.getBody().status()).isEqualTo(405);
+        assertThat(resp.getBody().mensaje()).isEqualTo("Método no permitido");
+        assertThat(resp.getBody().toString()).doesNotContain("HttpRequestMethodNotSupportedException", "PUT");
+    }
+
+    @Test
+    @DisplayName("Un tipo de contenido no soportado responde 415 y un formato no aceptable 406, con mensajes genéricos")
+    void tiposDeContenido() {
+        // Arrange
+        HttpMediaTypeNotSupportedException noSoportado = new HttpMediaTypeNotSupportedException(
+                MediaType.TEXT_XML, List.of(MediaType.APPLICATION_JSON));
+        HttpMediaTypeNotAcceptableException noAceptable = new HttpMediaTypeNotAcceptableException(
+                List.of(MediaType.APPLICATION_JSON));
+
+        // Act
+        ResponseEntity<ErrorDto> r415 = manejador.tipoNoSoportado(noSoportado);
+        ResponseEntity<ErrorDto> r406 = manejador.noAceptable(noAceptable);
+
+        // Assert
+        assertThat(r415.getStatusCode()).isEqualTo(HttpStatus.UNSUPPORTED_MEDIA_TYPE);
+        assertThat(r415.getBody().status()).isEqualTo(415);
+        assertThat(r415.getBody().mensaje()).isEqualTo("Tipo de contenido no soportado");
+        assertThat(r406.getStatusCode()).isEqualTo(HttpStatus.NOT_ACCEPTABLE);
+        assertThat(r406.getBody().status()).isEqualTo(406);
+        assertThat(r406.getBody().mensaje()).isEqualTo("Formato de respuesta no disponible");
+        assertThat(r415.getBody().toString() + r406.getBody()).doesNotContain("text/xml", "Exception");
     }
 }

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +38,38 @@ class JwtServiceTest {
         assertThat(claims.get().get("roles", List.class)).containsExactly("USER");
         assertThat(claims.get().getIssuer()).isEqualTo("eventos-gamer-api");
         assertThat(jwt.expiracionEnSegundos()).isEqualTo(1800);
+    }
+
+    @Test
+    @DisplayName("Cada token lleva un identificador único (jti) y el instante de inicio de la sesión")
+    void jtiUnicoEInicioDeSesion() {
+        // Arrange
+        JwtService jwt = new JwtService(SECRETO, 30);
+        long antes = Instant.now().getEpochSecond();
+
+        // Act
+        Claims primero = jwt.validar(jwt.generar("a@correo.cl", "A", List.of("USER"))).orElseThrow();
+        Claims segundo = jwt.validar(jwt.generar("a@correo.cl", "A", List.of("USER"))).orElseThrow();
+
+        // Assert
+        assertThat(primero.getId()).isNotBlank().isNotEqualTo(segundo.getId());
+        assertThat(primero.get(JwtService.CLAIM_INICIO, Long.class)).isBetween(antes, Instant.now().getEpochSecond());
+    }
+
+    @Test
+    @DisplayName("Al renovar se conserva el inicio de la sesión original, pero la expiración se cuenta desde ahora")
+    void conservaInicioDeSesion() {
+        // Arrange
+        JwtService jwt = new JwtService(SECRETO, 30);
+        Instant inicio = Instant.now().minusSeconds(3 * 3600L);
+
+        // Act
+        Claims claims = jwt.validar(jwt.generar("a@correo.cl", "A", List.of("EMPRESA"), inicio)).orElseThrow();
+
+        // Assert
+        assertThat(claims.get(JwtService.CLAIM_INICIO, Long.class)).isEqualTo(inicio.getEpochSecond());
+        assertThat(claims.getExpiration().toInstant()).isAfter(Instant.now().plusSeconds(25 * 60L));
+        assertThat(claims.get("roles", List.class)).containsExactly("EMPRESA");
     }
 
     @Test

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RenovacionTokenFilter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.config</a> &gt; <span class="el_source">RenovacionTokenFilter.java</span></div><h1>RenovacionTokenFilter.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.config;
+
+import java.io.IOException;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.LoginResponse;
+import cl.duoc.eventosgamer.backend.BackendClient;
+import cl.duoc.eventosgamer.backend.BackendException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+// EFT: renovación del JWT. Si al token de la sesión le quedan menos de 5 minutos, se pide uno nuevo a la API
+// (que revoca el anterior) y se guarda en la sesión. Así el usuario activo no pierde la sesión y cada token
+// vive poco tiempo. Se crea en SecurityConfig (no como @Component) para que corra solo dentro de Spring Security.
+public class RenovacionTokenFilter extends OncePerRequestFilter {
+
+<span class="fc" id="L30">    static final Duration MARGEN = Duration.ofMinutes(5);</span>
+<span class="fc" id="L31">    private static final Logger log = LoggerFactory.getLogger(RenovacionTokenFilter.class);</span>
+
+    private final BackendClient backend;
+    private final SecurityContextRepository repositorio;
+    private final Clock reloj;
+
+<span class="fc" id="L37">    public RenovacionTokenFilter(BackendClient backend, SecurityContextRepository repositorio, Clock reloj) {</span>
+<span class="fc" id="L38">        this.backend = backend;</span>
+<span class="fc" id="L39">        this.repositorio = repositorio;</span>
+<span class="fc" id="L40">        this.reloj = reloj;</span>
+<span class="fc" id="L41">    }</span>
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+            throws ServletException, IOException {
+<span class="fc" id="L46">        Authentication auth = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="fc" id="L47">        Instant ahora = reloj.instant();</span>
+<span class="fc bfc" id="L48" title="All 6 branches covered.">        if (auth != null &amp;&amp; auth.getDetails() instanceof SesionBackend sesion &amp;&amp; sesion.porExpirar(ahora, MARGEN)) {</span>
+            try {
+<span class="fc" id="L50">                LoginResponse nuevo = backend.renovar(sesion.token());</span>
+<span class="fc" id="L51">                var renovada = new UsernamePasswordAuthenticationToken(auth.getPrincipal(), null,</span>
+<span class="fc" id="L52">                        BackendAuthenticationProvider.roles(nuevo));</span>
+<span class="fc" id="L53">                renovada.setDetails(SesionBackend.de(nuevo, ahora));</span>
+<span class="fc" id="L54">                SecurityContext contexto = SecurityContextHolder.createEmptyContext();</span>
+<span class="fc" id="L55">                contexto.setAuthentication(renovada);</span>
+<span class="fc" id="L56">                SecurityContextHolder.setContext(contexto);</span>
+<span class="fc" id="L57">                repositorio.saveContext(contexto, request, response);</span>
+<span class="fc" id="L58">                log.info(&quot;Token renovado para {}&quot;, auth.getName());</span>
+<span class="fc" id="L59">            } catch (BackendException e) {</span>
+                // Si la API rechaza la renovación, la siguiente llamada recibirá 401 y se pedirá iniciar sesión.
+<span class="fc" id="L61">                log.warn(&quot;No se pudo renovar el token de {}: {}&quot;, auth.getName(), e.getStatus());</span>
+<span class="fc" id="L62">            }</span>
+        }
+<span class="fc" id="L64">        chain.doFilter(request, response);</span>
+<span class="fc" id="L65">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

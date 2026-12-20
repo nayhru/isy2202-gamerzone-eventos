@@ -39,7 +39,8 @@
                     <td class="acciones">
                         <!-- Un administrador no puede cambiarse a sí mismo (también lo valida la API) -->
                         <th:block th:unless="${u.email == #authentication.name}">
-                            <form th:action="@{/admin/usuarios/{id}/rol(id=${u.id})}" method="post" class="inline">
+                            <form th:action="@{/admin/usuarios/{id}/rol(id=${u.id})}" method="post" class="inline"
+                                  th:unless="${u.rol == 'EMPRESA'}">
                                 <input type="hidden" name="rol" th:value="${u.rol == 'ADMIN'} ? 'USER' : 'ADMIN'">
                                 <button type="submit" class="btn btn-ghost btn-sm"
                                         th:text="${u.rol == 'ADMIN'} ? 'Quitar admin' : 'Hacer admin'">Hacer admin</button>
@@ -78,6 +79,7 @@
                     <select id="rol" th:field="*{rol}">
                         <option value="USER">USER</option>
                         <option value="ADMIN">ADMIN</option>
+                        <option value="EMPRESA">EMPRESA</option>
                     </select>
                     <p class="error-campo" th:if="${#fields.hasErrors('rol')}" th:errors="*{rol}">Error</p>
                 </div>

@@ -30,6 +30,8 @@ public class HomeController {
         List<Compartido> compartidos = principal == null ? List.of()
                 : SesionBackend.actual().map(s -> backend.compartidos(s.token())).orElse(List.of());
         model.addAttribute("compartidos", compartidos);
+        // EFT: la publicidad la gestionan las empresas desde su portal y se lee de la base de datos.
+        model.addAttribute("publicidad", backend.publicidad("INICIO"));
         return "home";
     }
 

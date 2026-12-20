@@ -1,4 +1,4 @@
-# GamerZone Eventos: seguridad y calidad en aplicaciones web (ISY2202, Semanas 3 a 8)
+# GamerZone Eventos: seguridad y calidad en aplicaciones web (ISY2202, Semanas 3 a 9)
 
 Sitio web de eventos para la comunidad gamer en Chile, construido en tres capas aisladas en contenedores
 verificado contra el OWASP Top 10 (2021) con OWASP ZAP, analizado con SonarQube y
@@ -8,13 +8,14 @@ OWASP Dependency-Check, y cubierto con pruebas unitarias sobre el 99 % (JaCoCo).
 |---|---|
 | `eventos-gamer/` | **Frontend**: Spring Boot 4 + Spring Security + Thymeleaf (HTTPS, puerto 8443) |
 | `eventos-gamer-api/` | **Backend**: API REST con Spring Boot 4 + Spring Security + JWT + Spring Data JPA (HTTPS, puerto 8444) |
-| `eventos-gamer-api/db/` | **Base de datos**: scripts de creación (`01_schema.sql`), datos (`02_datos.sql`), usuario de mínimos privilegios (`03_usuario_app.sh`) y cambios de las Sumativas 2 y 3 (`04_sumativa2.sql`, `05_sumativa3.sql`) para MySQL 8.4 |
+| `eventos-gamer-api/db/` | **Base de datos**: scripts de creación (`01_schema.sql`), datos (`02_datos.sql`), usuario de mínimos privilegios (`03_usuario_app.sh`) y cambios de las Sumativas 2 y 3 y de la EFT (`04_sumativa2.sql`, `05_sumativa3.sql`, `06_eft.sql`) para MySQL 8.4 |
 | `certs/` | Script `generar_certificados.sh`, que crea el certificado TLS autofirmado (keystore y truststore PKCS12) con las claves de `.env`. Los certificados no se versionan |
-| `cobertura/` | **Sumativa 3**: reportes JaCoCo inicial (`01_inicial`) y final (`02_final`), reporte Surefire, informe PDF de pruebas y mapas clase → clase de prueba |
-| `zap/` | Reportes de OWASP ZAP (Sumativa 1, antes y después) y definición OpenAPI usada para escanear la API |
-| `sonar/` | **Sumativa 2**: instalación de SonarQube (`docker-compose.sonar.yml`) y evidencia de los análisis `01_antes`, `02_despues_funcionalidades` y `03_final` |
-| `dependency-check/` | **Sumativa 2**: reportes de OWASP Dependency-Check (dependencias con CVE conocidas) antes y después de la corrección |
+| `cobertura/` | **Sumativa 3**: reportes JaCoCo inicial (`01_inicial`) y final (`02_final`), reporte Surefire, informe PDF de pruebas y mapas clase → clase de prueba. **EFT**: reportes finales en `03_eft` |
+| `zap/` | Reportes de OWASP ZAP (Sumativas 1 y 3, antes y después) y definiciones OpenAPI usadas para escanear la API. **EFT**: `zap/eft` (escaneos 08 a 10 antes de corregir y 11 a 13 finales, con sus scripts) |
+| `sonar/` | **Sumativa 2**: instalación de SonarQube (`docker-compose.sonar.yml`) y evidencia de los análisis `01_antes`, `02_despues_funcionalidades`, `03_final` y `04_eft` |
+| `dependency-check/` | **Sumativa 2**: reportes de OWASP Dependency-Check (dependencias con CVE conocidas) antes y después de la corrección. **EFT**: `03_eft_*` (primera ejecución) y `04_eft_final_*` (falsos positivos justificados en `dependency-check-suppression.xml`) |
 | `evidencias_s5/` | **Sumativa 2**: capturas de las funcionalidades nuevas y evidencia de seguridad de la API y la base de datos |
+| `e2e/` | Prueba de punta a punta contra los contenedores (`pruebas_e2e.sh`) y demostración del ciclo de vida del JWT (`demo_jwt.sh`) |
 | `docker-compose.yml` | Orquestación de los tres contenedores |
 
 ## Arquitectura
@@ -55,6 +56,8 @@ touch eventos-gamer/target/*.jar eventos-gamer-api/target/*.jar && docker compos
 | admin@eventosgamer.cl | Admin2026 | ADMIN |
 | gamer1@eventosgamer.cl | Gamer2026 | USER |
 | gamer2@eventosgamer.cl | Gamer2026 | USER |
+| empresa1@eventosgamer.cl | Empresa2026 | EMPRESA |
+| empresa2@eventosgamer.cl | Empresa2026 | EMPRESA |
 
 ## Rutas del frontend
 
@@ -73,6 +76,8 @@ touch eventos-gamer/target/*.jar eventos-gamer-api/target/*.jar && docker compos
 | `/eventos/{id}/comentarios/{comentarioId}/reporte` | Privada | **Reportar un comentario** ajeno (Sumativa 3); con 3 reportes se oculta |
 | `/admin/usuarios` | Solo ADMIN | **Gestionar usuarios** (Sumativa 3): crear USER o ADMIN, cambiar rol, activar o desactivar (nada se borra) |
 | `/admin/comentarios` | Solo ADMIN | **Moderar comentarios** (Sumativa 3): ocultos y reportados primero; publicar u ocultar con motivo |
+| `/registro/empresa` | Pública | **Portal de empresas** (EFT): registro de una cuenta de empresa (rol EMPRESA) |
+| `/empresa/marcas`, `/empresa/marcas/nueva`, `/empresa/marcas/{id}` | Solo EMPRESA | **Gestión de marcas** (EFT): secciones de publicidad (inicio, búsqueda, detalle de evento) y eventos donde la marca estará presente. Cada empresa ve y edita solo sus marcas |
 
 ## API REST (backend)
 
@@ -80,6 +85,9 @@ touch eventos-gamer/target/*.jar eventos-gamer-api/target/*.jar && docker compos
 |---|---|---|---|
 | POST | `/api/auth/login` | Pública | `{email, password}` → `{token, tipo, expiraEnSegundos, roles}` (JWT HS256, 30 min) |
 | POST | `/api/auth/registro` | Pública | `{nombre, email, password}` → usuario creado (contraseña con BCrypt) |
+| POST | `/api/auth/registro-empresa` | Pública | `{nombre, email, password}` → cuenta con rol EMPRESA (EFT) |
+| POST | `/api/auth/renovar` | JWT | Entrega un token nuevo y revoca el anterior; vuelve a leer los roles; sesión máxima de 8 horas (EFT) |
+| POST | `/api/auth/logout` | JWT | Revoca el token (204); después responde 401 (EFT) |
 | GET | `/api/eventos/inicio` | Pública | Recientes, populares y destacados |
 | GET | `/api/eventos/filtros` | Pública | Valores disponibles para los filtros |
 | GET | `/api/eventos?nombre&categoria&juego&ciudad&modalidad&desde` | Pública | Búsqueda (solo datos de resumen) |
@@ -99,20 +107,24 @@ touch eventos-gamer/target/*.jar eventos-gamer-api/target/*.jar && docker compos
 | PUT | `/api/admin/usuarios/{id}/estado` | JWT + ADMIN | `{activo}` (desactivar en vez de borrar) |
 | GET | `/api/admin/comentarios` | JWT + ADMIN | Bandeja de moderación |
 | PUT | `/api/admin/comentarios/{id}` | JWT + ADMIN | `{estado: PUBLICADO/OCULTO, motivo}` |
+| GET | `/api/publicidad?seccion=INICIO/BUSQUEDA/DETALLE_EVENTO` | Pública | Avisos activos de la sección (EFT) |
+| GET | `/api/publicidad/eventos/{id}` | Pública | Marcas presentes en un evento (EFT) |
+| GET/POST | `/api/empresa/marcas` | JWT + EMPRESA | Marcas de la empresa dueña del token / registrar marca (máximo 10) (EFT) |
+| PUT | `/api/empresa/marcas/{id}` | JWT + EMPRESA | Editar una marca propia; la de otra empresa responde 404 (EFT) |
 
 Los comentarios y mensajes compartidos pasan por un filtro de moderación (lenguaje ofensivo, discurso de odio, amenazas y contenido ilegal) que se aplica igual a usuarios y administradores.
 
 Todas las peticiones POST y PUT a la API exigen además el token CSRF *double submit cookie*: el mismo valor aleatorio en la cookie `XSRF-TOKEN` y en el header `X-XSRF-TOKEN` (el frontend lo envía automáticamente).
 
-## Pruebas automatizadas y cobertura (Sumativa 3)
+## Pruebas automatizadas y cobertura (Sumativa 3 y EFT)
 
 Una clase de prueba por cada clase (JUnit 5, Mockito, AssertJ, MockMvc y `@DataJpaTest` con H2). Las pruebas no
 necesitan MySQL ni los certificados del sitio: usan H2 en memoria y un certificado exclusivo de pruebas
 (`eventos-gamer/src/test/resources/tls`).
 
 ```bash
-cd eventos-gamer-api && ./mvnw verify   # 276 pruebas · 99,42 % instrucciones · 96,06 % ramas
-cd eventos-gamer     && ./mvnw verify   # 281 pruebas · 99,68 % instrucciones · 98,97 % ramas
+cd eventos-gamer-api && ./mvnw verify   # EFT: ver cobertura/03_eft (resultado final)
+cd eventos-gamer     && ./mvnw verify
 ```
 
 `verify` ejecuta la regla `check` de JaCoCo: la construcción falla si la cobertura de instrucciones o de líneas baja

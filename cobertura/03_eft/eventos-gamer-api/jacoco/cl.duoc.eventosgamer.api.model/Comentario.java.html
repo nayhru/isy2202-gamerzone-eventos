@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Comentario.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer-api</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.api.model</a> &gt; <span class="el_source">Comentario.java</span></div><h1>Comentario.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.api.model;
+
+import java.time.Instant;
+
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = &quot;comentario&quot;)
+public class Comentario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;evento_id&quot;, nullable = false)
+    private Evento evento;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;usuario_id&quot;, nullable = false)
+    private Usuario usuario;
+
+    @Column(nullable = false, length = 500)
+    private String texto;
+
+    @CreationTimestamp
+    @Column(nullable = false, updatable = false)
+    private Instant creado;
+
+    // Moderación (S7): los comentarios no se borran, se ocultan con un motivo visible para el administrador.
+<span class="fc" id="L43">    public enum Estado { PUBLICADO, OCULTO }</span>
+
+<span class="fc" id="L45">    @Enumerated(EnumType.STRING)</span>
+    @Column(nullable = false, length = 12)
+    private Estado estado = Estado.PUBLICADO;
+
+    @Column(name = &quot;motivo_moderacion&quot;, length = 200)
+    private String motivoModeracion;
+
+    @Column(nullable = false)
+    private int reportes;
+
+<span class="fc" id="L55">    protected Comentario() {</span>
+<span class="fc" id="L56">    }</span>
+
+    public Evento getEvento() {
+<span class="fc" id="L59">        return evento;</span>
+    }
+
+    public Estado getEstado() {
+<span class="fc" id="L63">        return estado;</span>
+    }
+
+    public String getMotivoModeracion() {
+<span class="fc" id="L67">        return motivoModeracion;</span>
+    }
+
+    public int getReportes() {
+<span class="fc" id="L71">        return reportes;</span>
+    }
+
+    public void moderar(Estado nuevoEstado, String motivo) {
+<span class="fc" id="L75">        this.estado = nuevoEstado;</span>
+<span class="fc" id="L76">        this.motivoModeracion = motivo;</span>
+<span class="fc" id="L77">    }</span>
+
+    public void sumarReporte() {
+<span class="fc" id="L80">        this.reportes++;</span>
+<span class="fc" id="L81">    }</span>
+
+<span class="fc" id="L83">    public Comentario(Evento evento, Usuario usuario, String texto) {</span>
+<span class="fc" id="L84">        this.evento = evento;</span>
+<span class="fc" id="L85">        this.usuario = usuario;</span>
+<span class="fc" id="L86">        this.texto = texto;</span>
+<span class="fc" id="L87">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L90">        return id;</span>
+    }
+
+    public Usuario getUsuario() {
+<span class="fc" id="L94">        return usuario;</span>
+    }
+
+    public String getTexto() {
+<span class="fc" id="L98">        return texto;</span>
+    }
+
+    public Instant getCreado() {
+<span class="fc" id="L102">        return creado;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

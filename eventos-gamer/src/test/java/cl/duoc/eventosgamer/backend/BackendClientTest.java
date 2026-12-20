@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -45,7 +46,10 @@ import cl.duoc.eventosgamer.backend.ApiDtos.Filtros;
 import cl.duoc.eventosgamer.backend.ApiDtos.Foto;
 import cl.duoc.eventosgamer.backend.ApiDtos.Inicio;
 import cl.duoc.eventosgamer.backend.ApiDtos.LoginResponse;
+import cl.duoc.eventosgamer.backend.ApiDtos.Marca;
+import cl.duoc.eventosgamer.backend.ApiDtos.MarcaRequest;
 import cl.duoc.eventosgamer.backend.ApiDtos.PerfilDto;
+import cl.duoc.eventosgamer.backend.ApiDtos.Publicidad;
 import cl.duoc.eventosgamer.backend.ApiDtos.UsuarioDto;
 import cl.duoc.eventosgamer.backend.ApiDtos.Video;
 import cl.duoc.eventosgamer.backend.ApiDtos.VideoRequest;
@@ -610,6 +614,224 @@ class BackendClientTest {
         assertThat(c.motivo()).isEqualTo("Ofensivo");
         Solicitud s = solicitudPrivada("PUT", "/api/admin/comentarios/5");
         assertThat(s.cuerpoTexto()).contains("\"estado\":\"OCULTO\"", "\"motivo\":\"Ofensivo\"");
+    }
+
+    // ---- EFT: renovación y revocación del JWT ----
+
+    private static final String LOGIN_RENOVADO = """
+            {"token":"jwt-renovado","tipo":"Bearer","expiraEnSegundos":900,"email":"ana@gamerzone.cl",
+             "nombre":"Ana","roles":["USER"]}""";
+
+    @Test
+    @DisplayName("Renovar hace POST con el token actual y devuelve el token nuevo con su vigencia")
+    void renovarEnviaElTokenActual() {
+        // Arrange
+        responder(200, LOGIN_RENOVADO);
+
+        // Act
+        LoginResponse r = cliente.renovar(TOKEN);
+
+        // Assert
+        assertThat(r.token()).isEqualTo("jwt-renovado");
+        assertThat(r.expiraEnSegundos()).isEqualTo(900);
+        assertThat(r.roles()).containsExactly("USER");
+        Solicitud s = solicitudPrivada("POST", "/api/auth/renovar");
+        assertThat(s.cuerpo()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Renovar un token revocado (401) lanza un error de sesión expirada")
+    void renovarTokenRevocadoLanzaError() {
+        // Arrange
+        responder(401, "{\"status\":401,\"error\":\"Unauthorized\",\"mensaje\":\"Token revocado\"}");
+
+        // Act y Assert
+        assertThatThrownBy(() -> cliente.renovar(TOKEN))
+                .isInstanceOfSatisfying(BackendException.class, e -> {
+                    assertThat(e.noAutorizado()).isTrue();
+                    assertThat(e.getMessage()).isEqualTo("Credenciales inválidas o sesión expirada");
+                });
+    }
+
+    @Test
+    @DisplayName("Logout hace POST sin cuerpo con el token que se debe revocar")
+    void logoutRevocaElToken() {
+        // Arrange
+        respuesta = new Respuesta(204, null, new byte[0]);
+
+        // Act
+        cliente.logout(TOKEN);
+
+        // Assert
+        Solicitud s = solicitudPrivada("POST", "/api/auth/logout");
+        assertThat(s.cuerpo()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Logout con la API caída informa el error para que el cierre de sesión lo registre")
+    void logoutConErrorLanzaExcepcion() {
+        // Arrange
+        responder(500, "{\"status\":500,\"error\":\"x\",\"mensaje\":\"detalle interno\"}");
+
+        // Act y Assert
+        assertThatThrownBy(() -> cliente.logout(TOKEN))
+                .isInstanceOfSatisfying(BackendException.class, e -> {
+                    assertThat(e.getStatus()).isEqualTo(500);
+                    assertThat(e.getMessage()).isEqualTo("Ocurrió un error al comunicarse con el servicio");
+                });
+    }
+
+    // ---- EFT: portal de empresas y publicidad ----
+
+    private static final String MARCA = """
+            {"id":5,"nombre":"NovaGear","mensaje":"Periféricos para competir","oferta":"20% dcto.","tema":2,
+             "sitioWeb":"https://novagear.cl","secciones":["INICIO","BUSQUEDA"],"eventos":[1,7],"activa":true}""";
+
+    private static MarcaRequest marcaRequest() {
+        return new MarcaRequest("NovaGear", "Periféricos para competir", "20% dcto.", 2, "https://novagear.cl",
+                new LinkedHashSet<>(List.of("INICIO", "BUSQUEDA")), new LinkedHashSet<>(List.of(1L, 7L)), true);
+    }
+
+    @Test
+    @DisplayName("Registrar empresa hace POST público (sin token) con nombre, correo y contraseña")
+    void registrarEmpresaEnviaLosDatos() {
+        // Arrange
+        responder(201, "{\"id\":8,\"nombre\":\"Byte & Co.\",\"email\":\"contacto@byte.cl\",\"rol\":\"EMPRESA\",\"activo\":true}");
+
+        // Act
+        UsuarioDto u = cliente.registrarEmpresa("Byte & Co.", "contacto@byte.cl", "Marca2026");
+
+        // Assert
+        assertThat(u.rol()).isEqualTo("EMPRESA");
+        Solicitud s = unicaSolicitud();
+        assertThat(s.metodo()).isEqualTo("POST");
+        assertThat(s.ruta()).isEqualTo("/api/auth/registro-empresa");
+        assertThat(s.header("Authorization")).isNull();
+        assertThat(s.header("Content-Type")).startsWith(JSON);
+        assertThat(s.cuerpoTexto()).contains("\"nombre\":\"Byte & Co.\"", "\"email\":\"contacto@byte.cl\"",
+                "\"password\":\"Marca2026\"");
+    }
+
+    @Test
+    @DisplayName("Registrar una empresa con correo duplicado (409) entrega el motivo de la API")
+    void registrarEmpresaDuplicada() {
+        // Arrange
+        responder(409, "{\"status\":409,\"error\":\"Conflict\",\"mensaje\":\"El correo ya está registrado\"}");
+
+        // Act y Assert
+        assertThatThrownBy(() -> cliente.registrarEmpresa("NovaGear", "marca@novagear.cl", "Marca2026"))
+                .isInstanceOfSatisfying(BackendException.class, e -> {
+                    assertThat(e.getStatus()).isEqualTo(409);
+                    assertThat(e.getMessage()).isEqualTo("El correo ya está registrado");
+                });
+    }
+
+    @Test
+    @DisplayName("La publicidad se pide sin token y con la sección como parámetro")
+    void publicidadEnviaLaSeccion() {
+        // Arrange
+        responder(200, """
+                [{"marca":"NovaGear","mensaje":"Periféricos para competir","oferta":null,"tema":1,"sitioWeb":null}]""");
+
+        // Act
+        List<Publicidad> avisos = cliente.publicidad("DETALLE_EVENTO");
+
+        // Assert
+        assertThat(avisos).singleElement().satisfies(p -> {
+            assertThat(p.marca()).isEqualTo("NovaGear");
+            assertThat(p.oferta()).isNull();
+            assertThat(p.tema()).isEqualTo(1);
+        });
+        Solicitud s = unicaSolicitud();
+        assertThat(s.metodo()).isEqualTo("GET");
+        assertThat(s.ruta()).isEqualTo("/api/publicidad");
+        assertThat(s.query()).isEqualTo("seccion=DETALLE_EVENTO");
+        assertThat(s.header("Authorization")).isNull();
+    }
+
+    @Test
+    @DisplayName("Las marcas presentes en un evento se piden por su id, sin token")
+    void marcasEnEventoUsaElId() {
+        // Arrange
+        responder(200, """
+                [{"marca":"PixelFuel","mensaje":"Bebida oficial","oferta":"2x1","tema":3,"sitioWeb":"https://pixelfuel.cl"}]""");
+
+        // Act
+        List<Publicidad> marcas = cliente.marcasEnEvento(7);
+
+        // Assert
+        assertThat(marcas).extracting(Publicidad::marca).containsExactly("PixelFuel");
+        Solicitud s = unicaSolicitud();
+        assertThat(s.metodo()).isEqualTo("GET");
+        assertThat(s.ruta()).isEqualTo("/api/publicidad/eventos/7");
+        assertThat(s.header("Authorization")).isNull();
+    }
+
+    @Test
+    @DisplayName("Mis marcas hace GET con el token de la empresa")
+    void misMarcasDevuelveLasMarcasDeLaEmpresa() {
+        // Arrange
+        responder(200, "[" + MARCA + "]");
+
+        // Act
+        List<Marca> marcas = cliente.misMarcas(TOKEN);
+
+        // Assert
+        assertThat(marcas).singleElement().satisfies(m -> {
+            assertThat(m.id()).isEqualTo(5L);
+            assertThat(m.secciones()).containsExactlyInAnyOrder("INICIO", "BUSQUEDA");
+            assertThat(m.eventos()).containsExactly(1L, 7L);
+            assertThat(m.activa()).isTrue();
+        });
+        solicitudPrivada("GET", "/api/empresa/marcas");
+    }
+
+    @Test
+    @DisplayName("Crear marca hace POST con el JSON de la marca y el token")
+    void crearMarcaEnviaLaMarca() {
+        // Arrange
+        responder(201, MARCA);
+
+        // Act
+        Marca m = cliente.crearMarca(marcaRequest(), TOKEN);
+
+        // Assert
+        assertThat(m.nombre()).isEqualTo("NovaGear");
+        Solicitud s = solicitudPrivada("POST", "/api/empresa/marcas");
+        assertThat(s.header("Content-Type")).startsWith(JSON);
+        assertThat(s.cuerpoTexto()).contains("\"nombre\":\"NovaGear\"", "\"tema\":2",
+                "\"sitioWeb\":\"https://novagear.cl\"", "\"secciones\":[\"INICIO\",\"BUSQUEDA\"]", "\"eventos\":[1,7]",
+                "\"activa\":true");
+    }
+
+    @Test
+    @DisplayName("Actualizar marca hace PUT al recurso de la marca con el token")
+    void actualizarMarcaEnviaLosCambios() {
+        // Arrange
+        responder(200, MARCA);
+
+        // Act
+        Marca m = cliente.actualizarMarca(5, marcaRequest(), TOKEN);
+
+        // Assert
+        assertThat(m.id()).isEqualTo(5L);
+        Solicitud s = solicitudPrivada("PUT", "/api/empresa/marcas/5");
+        assertThat(s.cuerpoTexto()).contains("\"mensaje\":\"Periféricos para competir\"", "\"oferta\":\"20% dcto.\"");
+    }
+
+    // Seguridad (IDOR): editar la marca de otra empresa llega como 404 genérico, sin detalles de la API.
+    @Test
+    @DisplayName("Seguridad: actualizar una marca ajena (404) entrega un mensaje genérico")
+    void actualizarMarcaAjenaDa404() {
+        // Arrange
+        responder(404, "{\"status\":404,\"error\":\"Not Found\",\"mensaje\":\"La marca 9 es de otra empresa\"}");
+
+        // Act y Assert
+        assertThatThrownBy(() -> cliente.actualizarMarca(9, marcaRequest(), TOKEN))
+                .isInstanceOfSatisfying(BackendException.class, e -> {
+                    assertThat(e.getStatus()).isEqualTo(404);
+                    assertThat(e.getMessage()).isEqualTo("Recurso no encontrado");
+                });
     }
 
     // ---- Traducción de errores ----

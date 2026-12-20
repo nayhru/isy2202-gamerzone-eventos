@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.75 s -- in cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests

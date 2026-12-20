@@ -151,11 +151,49 @@ class AdminControllerTest {
         assertThat(captor.getValue()).isEqualTo(new CrearUsuarioRequest("María José O'Ryan", "mj@correo.cl", "Clave2026", "ADMIN"));
     }
 
-    // Ética / mínimo privilegio: solo existen los roles USER y ADMIN; cualquier otro valor manipulado en el
-    // formulario se rechaza en el frontend y nunca llega a la API.
+    // EFT: el administrador también puede crear cuentas de empresa para el portal de marcas.
+    @Test
+    @DisplayName("Crear una cuenta con rol EMPRESA se envía a la API y el formulario ofrece ese rol")
+    void crearCuentaDeEmpresa() throws Exception {
+        // Arrange
+        var solicitud = post("/admin/usuarios").with(csrf()).with(admin)
+                .param("nombre", "NovaGear").param("email", "marca@novagear.cl")
+                .param("password", "Marca2026").param("rol", "EMPRESA");
+        ArgumentCaptor<CrearUsuarioRequest> captor = ArgumentCaptor.forClass(CrearUsuarioRequest.class);
+
+        // Act
+        mvc.perform(solicitud).andExpect(redirectedUrl("/admin/usuarios"));
+        String html = mvc.perform(get("/admin/usuarios").with(admin)).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        verify(backend).crearUsuario(captor.capture(), eq(TOKEN));
+        assertThat(captor.getValue().rol()).isEqualTo("EMPRESA");
+        assertThat(html).contains("<option value=\"EMPRESA\">EMPRESA</option>");
+    }
+
+    // Mínimo privilegio: a una cuenta de empresa no se le ofrece "Hacer admin"; sí se puede desactivar.
+    @Test
+    @DisplayName("Mínimo privilegio: una cuenta EMPRESA no muestra \"Hacer admin\", pero sí \"Desactivar\"")
+    void cuentaDeEmpresaNoSeHaceAdmin() throws Exception {
+        // Arrange
+        when(backend.usuarios(anyString())).thenReturn(List.of(
+                new UsuarioDto(1L, "Admin GamerZone", ADMIN, "ADMIN", true),
+                new UsuarioDto(4L, "NovaGear", "marca@novagear.cl", "EMPRESA", true)));
+
+        // Act
+        String html = mvc.perform(get("/admin/usuarios").with(admin)).andReturn().getResponse().getContentAsString();
+
+        // Assert
+        String fila = filaDe(html, "marca@novagear.cl");
+        assertThat(fila).contains("EMPRESA", "Desactivar", "/admin/usuarios/4/estado")
+                .doesNotContain("Hacer admin").doesNotContain("/admin/usuarios/4/rol");
+    }
+
+    // Ética / mínimo privilegio: solo existen los roles USER, ADMIN y EMPRESA; cualquier otro valor manipulado
+    // en el formulario se rechaza en el frontend y nunca llega a la API.
     @ParameterizedTest(name = "rol \"{0}\"")
-    @ValueSource(strings = {"SUPERADMIN", "admin", "ROOT", ""})
-    @DisplayName("Ética: un rol distinto de USER o ADMIN al crear una cuenta nunca llega a la API")
+    @ValueSource(strings = {"SUPERADMIN", "admin", "ROOT", "empresa", ""})
+    @DisplayName("Ética: un rol distinto de USER, ADMIN o EMPRESA al crear una cuenta nunca llega a la API")
     void rolInvalidoAlCrearNoLlegaALaApi(String rol) throws Exception {
         // Arrange
         var solicitud = post("/admin/usuarios").with(csrf()).with(admin)

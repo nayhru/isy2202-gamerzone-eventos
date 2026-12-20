@@ -1,0 +1,61 @@
+{
+ "intro": "Al volver a ejecutar las herramientas sobre el código de la EFT se corrigieron cuatro hallazgos de severidad media y uno de severidad baja. Cada corrección quedó cubierta por pruebas unitarias y se verificó con un nuevo escaneo. Otros tres hallazgos de severidad media se analizaron y resultaron ser falsos positivos: se documentan al final de la tabla con la evidencia, pero no se cuentan como correcciones.",
+ "filas": [
+  [
+   "1",
+   "Bypassing 403 (40038): ZAP repetía el envío de los formularios de login y registro sin token CSRF (403) y luego obtenía la misma página con variantes de la URL (/login%20/, /login?) con respuesta 200",
+   "OWASP ZAP",
+   "Media",
+   "A01",
+   "Las rutas con espacios codificados se rechazan con 400 en el firewall (RechazoFirewall), y un formulario con el token CSRF ausente o vencido se sigue rechazando, pero devuelve al login con un aviso en vez de un 403 (RechazoCsrf). El escaneo final ya no muestra la alerta"
+  ],
+  [
+   "2",
+   "Un JWT robado seguía siendo válido hasta su expiración, aunque el usuario cerrara sesión, y no existía renovación del token",
+   "Revisión de código (requisito de la pauta)",
+   "Media",
+   "A07",
+   "Cada token lleva un identificador único (jti); cerrar sesión o renovarlo lo revoca en la API; la renovación vuelve a leer los roles y la sesión tiene un máximo de 8 horas"
+  ],
+  [
+   "3",
+   "java:S6829: ListaRevocacion tiene dos constructores y no se indicaba cuál debe usar Spring para crearla",
+   "SonarQube",
+   "Media",
+   "A05",
+   "Se marcó con @Autowired el constructor que usa la aplicación; el otro queda solo para las pruebas con un reloj fijo"
+  ],
+  [
+   "4",
+   "Web:InputWithoutLabelCheck: el campo de motivo para ocultar un comentario no tenía etiqueta asociada",
+   "SonarQube",
+   "Media",
+   "—",
+   "Se agregó una etiqueta para lectores de pantalla asociada a un id único por comentario"
+  ],
+  [
+   "5",
+   "Server Error 500: un GET a /api/empresa/marcas/{id}, ruta que solo acepta PUT, respondía error 500 en vez de 405",
+   "OWASP ZAP",
+   "Baja",
+   "A04",
+   "El manejador de errores de la API responde 405, 415 y 406 con un mensaje genérico para métodos, formatos de cuerpo y formatos de respuesta no admitidos"
+  ],
+  [
+   "—",
+   "Proxy Disclosure (40025): ZAP informa un proxy «Unknown». La regla envía además una petición HTTP sin cifrar al puerto HTTPS; Tomcat la rechaza con 400, y esa diferencia con el 405 de las peticiones HTTPS es lo que la regla interpreta como un proxy",
+   "OWASP ZAP",
+   "Media (falso positivo)",
+   "A05",
+   "Se verificó que no hay ningún proxy y que TRACE, OPTIONS y TRACK responden siempre igual (405 sin cuerpo, sin cabecera Server). Como refuerzo, el rechazo dejó de devolver la página de error con fecha y cookie de sesión"
+  ],
+  [
+   "—",
+   "CVE-2025-15104 (hibernate-validator) y CVE-2025-7962 (angus-activation): falsos positivos por coincidencia de nombre (otro producto y versiones anteriores a la usada)",
+   "Dependency-Check",
+   "Media (falso positivo)",
+   "A06",
+   "Se verificó cada CVE contra la versión instalada y se suprimieron con una justificación escrita en dependency-check-suppression.xml"
+  ]
+ ]
+}

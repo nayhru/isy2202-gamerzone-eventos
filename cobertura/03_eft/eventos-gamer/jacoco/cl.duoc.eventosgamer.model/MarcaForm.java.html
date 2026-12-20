@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MarcaForm.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">eventos-gamer</a> &gt; <a href="index.source.html" class="el_package">cl.duoc.eventosgamer.model</a> &gt; <span class="el_source">MarcaForm.java</span></div><h1>MarcaForm.java</h1><pre class="source lang-java linenums">package cl.duoc.eventosgamer.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import cl.duoc.eventosgamer.backend.ApiDtos.Marca;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+// Formulario del portal de empresas. Se valida aquí para dar mensajes claros y la API lo vuelve a validar.
+<span class="fc" id="L15">public class MarcaForm {</span>
+
+    @NotBlank(message = &quot;El nombre de la marca es obligatorio&quot;)
+    @Size(min = 2, max = 40, message = &quot;El nombre debe tener entre 2 y 40 caracteres&quot;)
+    @Pattern(regexp = &quot;^[\\p{L}\\d &amp;'’.,!-]+$&quot;, message = &quot;El nombre solo puede tener letras, números, espacios y . , ! &amp; ' -&quot;)
+    private String nombre;
+
+    @NotBlank(message = &quot;El mensaje publicitario es obligatorio&quot;)
+    @Size(min = 10, max = 160, message = &quot;El mensaje debe tener entre 10 y 160 caracteres&quot;)
+    private String mensaje;
+
+    @Size(max = 60, message = &quot;La oferta puede tener hasta 60 caracteres&quot;)
+    private String oferta;
+
+<span class="fc" id="L29">    @NotNull(message = &quot;Elige un estilo&quot;)</span>
+    @Min(value = 1, message = &quot;Elige un estilo válido&quot;)
+    @Max(value = 3, message = &quot;Elige un estilo válido&quot;)
+<span class="fc" id="L32">    private Integer tema = 1;</span>
+
+    @Size(max = 200, message = &quot;El enlace es demasiado largo&quot;)
+    @Pattern(regexp = &quot;^$|^https://[^\\s&lt;&gt;\&quot;']+$&quot;, message = &quot;El sitio web debe comenzar con https://&quot;)
+    private String sitioWeb;
+
+<span class="fc" id="L38">    private List&lt;SeccionPublicidad&gt; secciones = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L40">    @Size(max = 20, message = &quot;Puedes elegir hasta 20 eventos&quot;)</span>
+    private List&lt;Long&gt; eventos = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L43">    private boolean activa = true;</span>
+
+    public static MarcaForm de(Marca m) {
+<span class="fc" id="L46">        MarcaForm f = new MarcaForm();</span>
+<span class="fc" id="L47">        f.nombre = m.nombre();</span>
+<span class="fc" id="L48">        f.mensaje = m.mensaje();</span>
+<span class="fc" id="L49">        f.oferta = m.oferta();</span>
+<span class="fc" id="L50">        f.tema = m.tema();</span>
+<span class="fc" id="L51">        f.sitioWeb = m.sitioWeb();</span>
+<span class="fc" id="L52">        f.secciones = m.secciones().stream().map(SeccionPublicidad::valueOf).sorted().toList();</span>
+<span class="fc" id="L53">        f.eventos = List.copyOf(m.eventos());</span>
+<span class="fc" id="L54">        f.activa = m.activa();</span>
+<span class="fc" id="L55">        return f;</span>
+    }
+
+    public String getNombre() {
+<span class="fc" id="L59">        return nombre;</span>
+    }
+
+    public void setNombre(String nombre) {
+<span class="fc" id="L63">        this.nombre = nombre;</span>
+<span class="fc" id="L64">    }</span>
+
+    public String getMensaje() {
+<span class="fc" id="L67">        return mensaje;</span>
+    }
+
+    public void setMensaje(String mensaje) {
+<span class="fc" id="L71">        this.mensaje = mensaje;</span>
+<span class="fc" id="L72">    }</span>
+
+    public String getOferta() {
+<span class="fc" id="L75">        return oferta;</span>
+    }
+
+    public void setOferta(String oferta) {
+<span class="fc" id="L79">        this.oferta = oferta;</span>
+<span class="fc" id="L80">    }</span>
+
+    public Integer getTema() {
+<span class="fc" id="L83">        return tema;</span>
+    }
+
+    public void setTema(Integer tema) {
+<span class="fc" id="L87">        this.tema = tema;</span>
+<span class="fc" id="L88">    }</span>
+
+    public String getSitioWeb() {
+<span class="fc" id="L91">        return sitioWeb;</span>
+    }
+
+    public void setSitioWeb(String sitioWeb) {
+<span class="fc" id="L95">        this.sitioWeb = sitioWeb;</span>
+<span class="fc" id="L96">    }</span>
+
+    public List&lt;SeccionPublicidad&gt; getSecciones() {
+<span class="fc" id="L99">        return secciones;</span>
+    }
+
+    public void setSecciones(List&lt;SeccionPublicidad&gt; secciones) {
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        this.secciones = secciones == null ? new ArrayList&lt;&gt;() : secciones;</span>
+<span class="fc" id="L104">    }</span>
+
+    public List&lt;Long&gt; getEventos() {
+<span class="fc" id="L107">        return eventos;</span>
+    }
+
+    public void setEventos(List&lt;Long&gt; eventos) {
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        this.eventos = eventos == null ? new ArrayList&lt;&gt;() : eventos;</span>
+<span class="fc" id="L112">    }</span>
+
+    public boolean isActiva() {
+<span class="fc" id="L115">        return activa;</span>
+    }
+
+    public void setActiva(boolean activa) {
+<span class="fc" id="L119">        this.activa = activa;</span>
+<span class="fc" id="L120">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

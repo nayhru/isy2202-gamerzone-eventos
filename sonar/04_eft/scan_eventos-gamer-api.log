@@ -1,0 +1,945 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24975 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< cl.duoc:eventos-gamer-api >----------------------
+[INFO] Building eventos-gamer-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ eventos-gamer-api ---
+[INFO] Deleting D:\Seguridad y calidad de software\eventos-gamer-api\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ eventos-gamer-api ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer-api\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (preparar-agente) @ eventos-gamer-api ---
+[INFO] argLine set to "-javaagent:C:\\Users\\Mari\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Seguridad y calidad de software\\eventos-gamer-api\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ eventos-gamer-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ eventos-gamer-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 50 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java: Some input files use or override a deprecated API.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ eventos-gamer-api ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ eventos-gamer-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 51 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/test/java/cl/duoc/eventosgamer/api/controller/ManejadorErroresTest.java: D:\Seguridad y calidad de software\eventos-gamer-api\src\test\java\cl\duoc\eventosgamer\api\controller\ManejadorErroresTest.java uses or overrides a deprecated API.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/test/java/cl/duoc/eventosgamer/api/controller/ManejadorErroresTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/test/java/cl/duoc/eventosgamer/api/security/JwtServiceTest.java: D:\Seguridad y calidad de software\eventos-gamer-api\src\test\java\cl\duoc\eventosgamer\api\security\JwtServiceTest.java uses unchecked or unsafe operations.
+[INFO] /D:/Seguridad y calidad de software/eventos-gamer-api/src/test/java/cl/duoc/eventosgamer/api/security/JwtServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ eventos-gamer-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running AdminController: gesti髇 de usuarios y moderaci髇
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mari\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.583 s -- in AdminController: gesti髇 de usuarios y moderaci髇
+[INFO] Running AuthController: login, registro, renovaci髇 y cierre de sesi髇
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.169 s -- in AuthController: login, registro, renovaci髇 y cierre de sesi髇
+[INFO] Running EmpresaController: portal de marcas de la empresa
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in EmpresaController: portal de marcas de la empresa
+[INFO] Running EventoController: endpoints p鷅licos y privados de eventos
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.282 s -- in EventoController: endpoints p鷅licos y privados de eventos
+[INFO] Running ManejadorErrores: respuestas de error uniformes y sin detalles internos
+03:54:40.843 [main] ERROR cl.duoc.eventosgamer.api.controller.ManejadorErrores -- Error no controlado
+java.lang.IllegalStateException: SQL: SELECT * FROM usuario WHERE password_hash
+	at cl.duoc.eventosgamer.api.controller.ManejadorErroresTest.inesperadoNoExponeDetalles(ManejadorErroresTest.java:107)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.222 s -- in ManejadorErrores: respuestas de error uniformes y sin detalles internos
+[INFO] Running PerfilController: perfil del usuario autenticado
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in PerfilController: perfil del usuario autenticado
+[INFO] Running PublicidadController: publicidad p鷅lica de las marcas
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in PublicidadController: publicidad p鷅lica de las marcas
+[INFO] Running Dtos: objetos de entrada y salida de la API
+03:54:41.384 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.1.5.Final
+[INFO] Running Marcas y publicidad de empresas
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in Marcas y publicidad de empresas
+[INFO] Running Privacidad: los DTO de salida no exponen contrase馻s ni hashes
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in Privacidad: los DTO de salida no exponen contrase馻s ni hashes
+[INFO] Running Sesgo: nombres diversos en el registro y en la creaci髇 de usuarios
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.228 s -- in Sesgo: nombres diversos en el registro y en la creaci髇 de usuarios
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.263 s -- in Dtos: objetos de entrada y salida de la API
+[INFO] Running EventosGamerApiApplication: punto de entrada
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.313 s -- in EventosGamerApiApplication: punto de entrada
+[INFO] Running cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+03:54:42.909 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:54:43.191 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+03:54:43.430 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests]: EventosGamerApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:54:43.435 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-20T03:54:44.168-03:00  INFO 15712 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Starting EventosGamerApiApplicationTests using Java 21.0.8 with PID 15712 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer-api)
+2026-12-20T03:54:44.174-03:00  INFO 15712 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T03:54:45.846-03:00  INFO 15712 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-20T03:54:45.998-03:00  INFO 15712 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 122 ms. Found 10 JPA repository interfaces.
+2026-12-20T03:54:47.178-03:00  INFO 15712 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-20T03:54:47.311-03:00  INFO 15712 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-20T03:54:48.041-03:00  INFO 15712 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-20T03:54:48.145-03:00  INFO 15712 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-20T03:54:48.790-03:00  INFO 15712 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:pruebas user=SA
+2026-12-20T03:54:48.793-03:00  INFO 15712 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-20T03:54:48.962-03:00  INFO 15712 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pruebas]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: PRUEBAS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-20T03:54:51.954-03:00  INFO 15712 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-20T03:54:52.138-03:00  INFO 15712 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-20T03:54:52.281-03:00  INFO 15712 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-20T03:54:54.899-03:00  WARN 15712 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-20T03:54:55.132-03:00  WARN 15712 --- [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 9da11c61-8d07-4cc2-85b5-25386314cb4a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-20T03:54:55.145-03:00  INFO 15712 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-20T03:54:56.177-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:56.177-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:56.181-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-20T03:54:56.330-03:00  INFO 15712 --- [           main] c.d.e.a.EventosGamerApiApplicationTests  : Started EventosGamerApiApplicationTests in 12.774 seconds (process running for 20.942)
+2026-12-20T03:54:57.064-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:57.064-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:57.065-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:54:57.400-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:54:58.024-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 1 publicado por el usuario 1
+2026-12-20T03:54:58.218-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:58.219-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:58.221-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T03:54:58.315-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:54:58.353-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 2 publicado por el usuario 1
+2026-12-20T03:54:58.436-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:58.437-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:58.438-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:54:58.448-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:58.448-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:58.450-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T03:54:58.506-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:58.506-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:58.508-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T03:54:58.602-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:54:58.612-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 3 publicado por el usuario 1
+2026-12-20T03:54:58.747-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Foto 1 agregada al evento 3 por el usuario 1
+2026-12-20T03:54:58.783-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:58.783-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:58.790-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 7 ms
+2026-12-20T03:54:58.895-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:54:58.910-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 4 publicado por el usuario 1
+2026-12-20T03:54:59.039-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Foto 2 agregada al evento 4 por el usuario 1
+2026-12-20T03:54:59.047-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:59.047-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:59.050-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-20T03:54:59.061-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:59.063-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:59.063-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-20T03:54:59.095-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:59.095-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:59.096-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:54:59.190-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:54:59.295-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: gamer1@eventosgamer.cl
+2026-12-20T03:54:59.307-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:59.307-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:59.308-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:54:59.490-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-20T03:54:59.579-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-20T03:54:59.680-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-20T03:54:59.769-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-20T03:54:59.865-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: victima@eventosgamer.cl
+2026-12-20T03:54:59.870-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: victima@eventosgamer.cl
+2026-12-20T03:54:59.882-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:54:59.882-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:54:59.885-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-20T03:54:59.978-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-12-20T03:55:00.076-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:55:00.107-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 5 publicado por el usuario 1
+2026-12-20T03:55:00.323-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:00.324-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:00.325-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:00.410-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:00.410-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:00.411-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:00.496-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:55:00.510-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 6 publicado por el usuario 1
+2026-12-20T03:55:00.673-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video 1 agregado al evento 6 por el usuario 1
+2026-12-20T03:55:00.684-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video 2 agregado al evento 6 por el usuario 1
+2026-12-20T03:55:00.702-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video 3 agregado al evento 6 por el usuario 1
+2026-12-20T03:55:00.713-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video 4 agregado al evento 6 por el usuario 1
+2026-12-20T03:55:00.726-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video 5 agregado al evento 6 por el usuario 1
+2026-12-20T03:55:00.743-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:00.743-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:00.744-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:00.761-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:00.761-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:00.762-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:00.849-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:55:00.880-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 7 publicado por el usuario 1
+2026-12-20T03:55:00.993-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-12-20T03:55:01.045-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:01.045-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:01.047-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T03:55:01.140-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:55:01.230-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: admin@eventosgamer.cl
+2026-12-20T03:55:01.254-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:01.254-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:01.255-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:01.270-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:01.271-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:01.272-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:01.279-03:00  INFO 15712 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T03:55:01.279-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T03:55:01.280-03:00  INFO 15712 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T03:55:01.363-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer1@eventosgamer.cl
+2026-12-20T03:55:01.450-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: gamer2@eventosgamer.cl
+2026-12-20T03:55:01.463-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 8 publicado por el usuario 1
+2026-12-20T03:55:01.481-03:00  WARN 15712 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intent贸 agregar fotos o videos al evento 8 sin ser su autor
+2026-12-20T03:55:01.495-03:00  WARN 15712 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 3 intent贸 agregar fotos o videos al evento 8 sin ser su autor
+2026-12-20T03:55:01.514-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video 6 agregado al evento 8 por el usuario 1
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.79 s -- in cl.duoc.eventosgamer.api.EventosGamerApiApplicationTests
+[INFO] Running Categoria: categor韆s de los eventos
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in Categoria: categor韆s de los eventos
+[INFO] Running Comentario: entidad con moderaci髇 y reportes
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in Comentario: entidad con moderaci髇 y reportes
+[INFO] Running Compartido: registro de eventos compartidos
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in Compartido: registro de eventos compartidos
+[INFO] Running EventoFoto: foto validada de un evento
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in EventoFoto: foto validada de un evento
+[INFO] Running Evento: entidad principal
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in Evento: entidad principal
+[INFO] Running EventoVideo: video de YouTube asociado a un evento
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in EventoVideo: video de YouTube asociado a un evento
+[INFO] Running ItemAgenda: actividad de la agenda de un evento
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in ItemAgenda: actividad de la agenda de un evento
+[INFO] Running Marca: marcas de las cuentas de empresa
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in Marca: marcas de las cuentas de empresa
+[INFO] Running Modalidad: presencial u online
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in Modalidad: presencial u online
+[INFO] Running Perfil: perfil gamer del usuario
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in Perfil: perfil gamer del usuario
+[INFO] Running ReporteComentario: reporte de un comentario por un usuario
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in ReporteComentario: reporte de un comentario por un usuario
+[INFO] Running Rol: roles de usuario
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in Rol: roles de usuario
+[INFO] Running SeccionPublicidad: secciones del sitio donde se muestra la publicidad
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in SeccionPublicidad: secciones del sitio donde se muestra la publicidad
+[INFO] Running Servicio: servicios disponibles en un evento
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in Servicio: servicios disponibles en un evento
+[INFO] Running Usuario: entidad de cuentas
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in Usuario: entidad de cuentas
+[INFO] Running Valoracion: estrellas de un usuario a un evento
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in Valoracion: estrellas de un usuario a un evento
+[INFO] Running ComentarioRepository: consultas de comentarios y moderaci髇
+2026-12-20T03:55:01.672-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.ComentarioRepositoryTest]: ComentarioRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:01.719-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.ComentarioRepositoryTest
+2026-12-20T03:55:01.721-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.ComentarioRepositoryTest]: ComentarioRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:01.761-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.ComentarioRepositoryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-20T03:55:01.802-03:00  INFO 15712 --- [           main] c.d.e.a.r.ComentarioRepositoryTest       : Starting ComentarioRepositoryTest using Java 21.0.8 with PID 15712 (started by Mari in D:\Seguridad y calidad de software\eventos-gamer-api)
+2026-12-20T03:55:01.802-03:00  INFO 15712 --- [           main] c.d.e.a.r.ComentarioRepositoryTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T03:55:02.027-03:00  INFO 15712 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-20T03:55:02.065-03:00  INFO 15712 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 35 ms. Found 10 JPA repository interfaces.
+2026-12-20T03:55:02.095-03:00  INFO 15712 --- [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-20T03:55:02.129-03:00  INFO 15712 --- [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:07c9a948-20a9-44a3-bdb5-a0b8424b85b7;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-20T03:55:02.162-03:00  INFO 15712 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-20T03:55:02.199-03:00  INFO 15712 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-20T03:55:02.204-03:00  INFO 15712 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:07c9a948-20a9-44a3-bdb5-a0b8424b85b7]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 07C9A948-20A9-44A3-BDB5-A0B8424B85B7/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-20T03:55:02.483-03:00  INFO 15712 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists agenda_item cascade 
+Hibernate: drop table if exists comentario cascade 
+Hibernate: drop table if exists comentario_reporte cascade 
+Hibernate: drop table if exists compartido cascade 
+Hibernate: drop table if exists evento cascade 
+Hibernate: drop table if exists evento_expositor cascade 
+Hibernate: drop table if exists evento_foto cascade 
+Hibernate: drop table if exists evento_organizador cascade 
+Hibernate: drop table if exists evento_requisito cascade 
+Hibernate: drop table if exists evento_servicio cascade 
+Hibernate: drop table if exists evento_video cascade 
+Hibernate: drop table if exists marca cascade 
+Hibernate: drop table if exists marca_evento cascade 
+Hibernate: drop table if exists marca_seccion cascade 
+Hibernate: drop table if exists perfil cascade 
+Hibernate: drop table if exists usuario cascade 
+Hibernate: drop table if exists valoracion cascade 
+Hibernate: create table agenda_item (hora_fin time(0) not null, hora_inicio time(0) not null, evento_id bigint not null, id bigint generated by default as identity, actividad varchar(150) not null, primary key (id))
+Hibernate: create table comentario (reportes integer not null, creado timestamp(6) with time zone not null, evento_id bigint not null, id bigint generated by default as identity, usuario_id bigint not null, motivo_moderacion varchar(200), texto varchar(500) not null, estado enum ('OCULTO','PUBLICADO') not null, primary key (id))
+Hibernate: create table comentario_reporte (comentario_id bigint not null, creado timestamp(6) with time zone not null, usuario_id bigint not null, primary key (comentario_id, usuario_id))
+Hibernate: create table compartido (creado timestamp(6) with time zone not null, evento_id bigint not null, id bigint generated by default as identity, usuario_id bigint not null, mensaje varchar(200), destino enum ('FACEBOOK','SITIO','WHATSAPP','X') not null, primary key (id))
+Hibernate: create table evento (destacado boolean not null, fecha date not null, hora time(0) not null, popularidad integer not null, id bigint generated by default as identity, publicado_por bigint, ciudad varchar(60) not null, juego varchar(60) not null, afiche varchar(80) not null, nombre varchar(120) not null, direccion varchar(200), enlace_transmision varchar(200), descripcion varchar(2000) not null, resumen varchar(255) not null, categoria enum ('CONVENCION','ESPORTS','INDIE','LAN_PARTY','RETRO') not null, modalidad enum ('ONLINE','PRESENCIAL') not null, primary key (id))
+Hibernate: create table evento_expositor (orden integer not null check ((orden>=0)), evento_id bigint not null, nombre varchar(120) not null, primary key (orden, evento_id))
+Hibernate: create table evento_foto (creado timestamp(6) with time zone not null, evento_id bigint not null, id bigint generated by default as identity, subido_por bigint not null, tipo varchar(20) not null, descripcion varchar(120) not null, contenido blob not null, primary key (id))
+Hibernate: create table evento_organizador (orden integer not null check ((orden>=0)), evento_id bigint not null, nombre varchar(120) not null, primary key (orden, evento_id))
+Hibernate: create table evento_requisito (orden integer not null check ((orden>=0)), evento_id bigint not null, descripcion varchar(200) not null, primary key (orden, evento_id))
+Hibernate: create table evento_servicio (evento_id bigint not null, servicio enum ('ALOJAMIENTO','COMIDA','ESTACIONAMIENTO','LOCOMOCION') not null, primary key (evento_id, servicio))
+Hibernate: create table evento_video (creado timestamp(6) with time zone not null, evento_id bigint not null, id bigint generated by default as identity, subido_por bigint not null, youtube_id varchar(11) not null, titulo varchar(120) not null, primary key (id))
+Hibernate: create table marca (activa boolean not null, tema integer not null, empresa_id bigint not null, id bigint generated by default as identity, nombre varchar(40) not null, oferta varchar(60), mensaje varchar(160) not null, sitio_web varchar(200), primary key (id))
+Hibernate: create table marca_evento (evento_id bigint not null, marca_id bigint not null, primary key (evento_id, marca_id))
+Hibernate: create table marca_seccion (marca_id bigint not null, seccion enum ('BUSQUEDA','DETALLE_EVENTO','INICIO') not null, primary key (marca_id, seccion))
+Hibernate: create table perfil (notificar_correo boolean not null, notificar_nuevos_eventos boolean not null, notificar_recordatorios boolean not null, usuario_id bigint not null, avatar varchar(20) not null, gamertag varchar(20) not null unique, juegos varchar(500) not null, primary key (usuario_id))
+Hibernate: create table usuario (activo boolean not null, id bigint generated by default as identity, nombre varchar(60) not null, password_hash varchar(72) not null, email varchar(100) not null unique, rol enum ('ADMIN','EMPRESA','USER') not null, primary key (id))
+Hibernate: create table valoracion (estrellas integer not null, actualizado timestamp(6) with time zone not null, evento_id bigint not null, usuario_id bigint not null, primary key (evento_id, usuario_id))
+Hibernate: alter table if exists agenda_item add constraint FK9vdbem7eq0r362lwyrscxadmj foreign key (evento_id) references evento
+Hibernate: alter table if exists comentario add constraint FKc08wd7pnxutna19365c560mpx foreign key (evento_id) references evento
+Hibernate: alter table if exists comentario add constraint FKixspmid2pb85o8ypsd20jakxg foreign key (usuario_id) references usuario
+Hibernate: alter table if exists compartido add constraint FKxstxxaeb3q4j848iq709mm3g foreign key (evento_id) references evento
+Hibernate: alter table if exists compartido add constraint FKkrlc17djw9yonmxonc7ne5t6t foreign key (usuario_id) references usuario
+Hibernate: alter table if exists evento add constraint FKtjvivf18a52rnvc9f1f7yexx foreign key (publicado_por) references usuario
+Hibernate: alter table if exists evento_expositor add constraint FKda830126tgfhnimy01hm10o97 foreign key (evento_id) references evento
+Hibernate: alter table if exists evento_foto add constraint FK5atsqsapy427i5jh56y4br6m8 foreign key (evento_id) references evento
+Hibernate: alter table if exists evento_foto add constraint FKjrkwwvogpkv4pd7q6fxb88hd9 foreign key (subido_por) references usuario
+Hibernate: alter table if exists evento_organizador add constraint FKb6mwner45mn1byd1tsgl4vk52 foreign key (evento_id) references evento
+Hibernate: alter table if exists evento_requisito add constraint FKthmpow2ujq4ltqhvekjqdqxnn foreign key (evento_id) references evento
+Hibernate: alter table if exists evento_servicio add constraint FK5rx97w3242ylmqf4ii4rsrsxv foreign key (evento_id) references evento
+Hibernate: alter table if exists evento_video add constraint FK608oukff1m7nasx2thir5eyhy foreign key (evento_id) references evento
+Hibernate: alter table if exists evento_video add constraint FKrmu25cnaesvu7tmnuo6swg9ks foreign key (subido_por) references usuario
+Hibernate: alter table if exists marca add constraint FK7a7947ly3p92clx2878mjqvnw foreign key (empresa_id) references usuario
+Hibernate: alter table if exists marca_evento add constraint FKj2a8ml9ydw5g7skbgc6448sof foreign key (marca_id) references marca
+Hibernate: alter table if exists marca_seccion add constraint FK1j4b5cw71r3oiexetcm4qm8ei foreign key (marca_id) references marca
+2026-12-20T03:55:02.562-03:00  INFO 15712 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-20T03:55:02.798-03:00  INFO 15712 --- [           main] c.d.e.a.r.ComentarioRepositoryTest       : Started ComentarioRepositoryTest in 1.032 seconds (process running for 27.411)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: select c1_0.id,c1_0.creado,c1_0.estado,c1_0.evento_id,e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen,c1_0.motivo_moderacion,c1_0.reportes,c1_0.texto,c1_0.usuario_id,u1_0.id,u1_0.activo,u1_0.email,u1_0.nombre,u1_0.password_hash,u1_0.rol from comentario c1_0 join usuario u1_0 on u1_0.id=c1_0.usuario_id join evento e1_0 on e1_0.id=c1_0.evento_id order by case when c1_0.estado='OCULTO' then 0 else 1 end,c1_0.reportes desc,c1_0.creado desc fetch first ? rows only
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into comentario (creado,estado,evento_id,motivo_moderacion,reportes,texto,usuario_id,id) values (?,?,?,?,?,?,?,default)
+Hibernate: select c1_0.id,c1_0.creado,c1_0.estado,c1_0.evento_id,c1_0.motivo_moderacion,c1_0.reportes,c1_0.texto,c1_0.usuario_id,u1_0.id,u1_0.activo,u1_0.email,u1_0.nombre,u1_0.password_hash,u1_0.rol from comentario c1_0 join usuario u1_0 on u1_0.id=c1_0.usuario_id where c1_0.evento_id=? and c1_0.estado='PUBLICADO' order by c1_0.creado desc,c1_0.id desc fetch first ? rows only
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.231 s -- in ComentarioRepository: consultas de comentarios y moderaci髇
+[INFO] Running CompartidoRepository: eventos compartidos
+2026-12-20T03:55:02.899-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.CompartidoRepositoryTest]: CompartidoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:02.916-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.CompartidoRepositoryTest
+2026-12-20T03:55:02.917-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.CompartidoRepositoryTest]: CompartidoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:02.937-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.CompartidoRepositoryTest
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into compartido (creado,destino,evento_id,mensaje,usuario_id,id) values (?,?,?,?,?,default)
+Hibernate: insert into compartido (creado,destino,evento_id,mensaje,usuario_id,id) values (?,?,?,?,?,default)
+Hibernate: insert into compartido (creado,destino,evento_id,mensaje,usuario_id,id) values (?,?,?,?,?,default)
+Hibernate: select count(c1_0.id) from compartido c1_0 where c1_0.evento_id=?
+Hibernate: select c1_0.id,c1_0.creado,c1_0.destino,c1_0.evento_id,e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen,c1_0.mensaje,c1_0.usuario_id,u1_0.id,u1_0.activo,u1_0.email,u1_0.nombre,u1_0.password_hash,u1_0.rol from compartido c1_0 join usuario u1_0 on u1_0.id=c1_0.usuario_id join evento e1_0 on e1_0.id=c1_0.evento_id where c1_0.destino='SITIO' order by c1_0.creado desc,c1_0.id desc fetch first ? rows only
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in CompartidoRepository: eventos compartidos
+[INFO] Running EventoRepository: b鷖queda parametrizada de eventos
+2026-12-20T03:55:03.008-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.EventoRepositoryTest]: EventoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.031-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.EventoRepositoryTest
+2026-12-20T03:55:03.031-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.EventoRepositoryTest]: EventoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.050-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.EventoRepositoryTest
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: select e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen from evento e1_0 where (? is null or lower(e1_0.nombre) like lower(('%'||?||'%')) escape '') and (? is null or e1_0.categoria=?) and (? is null or e1_0.juego=?) and (? is null or e1_0.ciudad=?) and (? is null or e1_0.modalidad=?) and (? is null or e1_0.fecha>=?) order by e1_0.fecha
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: select distinct e1_0.ciudad from evento e1_0 order by e1_0.ciudad
+Hibernate: select distinct e1_0.juego from evento e1_0 order by e1_0.juego
+Hibernate: select e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen from evento e1_0 where e1_0.fecha>=? order by e1_0.fecha fetch first ? rows only
+Hibernate: select e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen from evento e1_0 order by e1_0.popularidad desc fetch first ? rows only
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: select e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen from evento e1_0 where (? is null or lower(e1_0.nombre) like lower(('%'||?||'%')) escape '') and (? is null or e1_0.categoria=?) and (? is null or e1_0.juego=?) and (? is null or e1_0.ciudad=?) and (? is null or e1_0.modalidad=?) and (? is null or e1_0.fecha>=?) order by e1_0.fecha
+Hibernate: select e1_0.id,e1_0.afiche,e1_0.categoria,e1_0.ciudad,e1_0.descripcion,e1_0.destacado,e1_0.direccion,e1_0.enlace_transmision,e1_0.fecha,e1_0.hora,e1_0.juego,e1_0.modalidad,e1_0.nombre,e1_0.popularidad,e1_0.publicado_por,e1_0.resumen from evento e1_0 where (? is null or lower(e1_0.nombre) like lower(('%'||?||'%')) escape '') and (? is null or e1_0.categoria=?) and (? is null or e1_0.juego=?) and (? is null or e1_0.ciudad=?) and (? is null or e1_0.modalidad=?) and (? is null or e1_0.fecha>=?) order by e1_0.fecha
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in EventoRepository: b鷖queda parametrizada de eventos
+[INFO] Running FotoRepository: fotos de eventos
+2026-12-20T03:55:03.245-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.FotoRepositoryTest]: FotoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.262-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.FotoRepositoryTest
+2026-12-20T03:55:03.263-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.FotoRepositoryTest]: FotoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.275-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.FotoRepositoryTest
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento_foto (contenido,creado,descripcion,evento_id,subido_por,tipo,id) values (?,?,?,?,?,?,default)
+Hibernate: select ef1_0.id,ef1_0.descripcion from evento_foto ef1_0 where ef1_0.evento_id=? order by ef1_0.id
+Hibernate: select count(ef1_0.id) from evento_foto ef1_0 where ef1_0.evento_id=?
+Hibernate: select ef1_0.id,ef1_0.contenido,ef1_0.creado,ef1_0.descripcion,ef1_0.evento_id,ef1_0.subido_por,ef1_0.tipo from evento_foto ef1_0 where ef1_0.id=? and ef1_0.evento_id=?
+Hibernate: select ef1_0.id,ef1_0.contenido,ef1_0.creado,ef1_0.descripcion,ef1_0.evento_id,ef1_0.subido_por,ef1_0.tipo from evento_foto ef1_0 where ef1_0.id=? and ef1_0.evento_id=?
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in FotoRepository: fotos de eventos
+[INFO] Running MarcaRepository: marcas de empresas y publicidad visible
+2026-12-20T03:55:03.335-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.MarcaRepositoryTest]: MarcaRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.358-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.MarcaRepositoryTest
+2026-12-20T03:55:03.360-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.MarcaRepositoryTest]: MarcaRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.370-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.MarcaRepositoryTest
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca_seccion (marca_id,seccion) values (?,?)
+Hibernate: insert into marca_seccion (marca_id,seccion) values (?,?)
+Hibernate: insert into marca_seccion (marca_id,seccion) values (?,?)
+Hibernate: insert into marca_seccion (marca_id,seccion) values (?,?)
+Hibernate: insert into marca_seccion (marca_id,seccion) values (?,?)
+Hibernate: insert into marca_seccion (marca_id,seccion) values (?,?)
+Hibernate: select distinct m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join marca_seccion s1_0 on m1_0.id=s1_0.marca_id join usuario e1_0 on e1_0.id=m1_0.empresa_id where m1_0.activa=true and e1_0.activo=true and s1_0.seccion=? order by m1_0.nombre
+Hibernate: select distinct m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join marca_seccion s1_0 on m1_0.id=s1_0.marca_id join usuario e1_0 on e1_0.id=m1_0.empresa_id where m1_0.activa=true and e1_0.activo=true and s1_0.seccion=? order by m1_0.nombre
+Hibernate: select distinct m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join marca_seccion s1_0 on m1_0.id=s1_0.marca_id join usuario e1_0 on e1_0.id=m1_0.empresa_id where m1_0.activa=true and e1_0.activo=true and s1_0.seccion=? order by m1_0.nombre
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: select m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join usuario e1_0 on e1_0.id=m1_0.empresa_id where m1_0.id=? and e1_0.email=?
+Hibernate: select m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join usuario e1_0 on e1_0.id=m1_0.empresa_id where m1_0.id=? and e1_0.email=?
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca_evento (marca_id,evento_id) values (?,?)
+Hibernate: insert into marca_evento (marca_id,evento_id) values (?,?)
+Hibernate: insert into marca_evento (marca_id,evento_id) values (?,?)
+Hibernate: insert into marca_evento (marca_id,evento_id) values (?,?)
+Hibernate: insert into marca_evento (marca_id,evento_id) values (?,?)
+Hibernate: select distinct m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join marca_evento e1_0 on m1_0.id=e1_0.marca_id join usuario e2_0 on e2_0.id=m1_0.empresa_id where m1_0.activa=true and e2_0.activo=true and e1_0.evento_id=? order by m1_0.nombre
+Hibernate: select distinct m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join marca_evento e1_0 on m1_0.id=e1_0.marca_id join usuario e2_0 on e2_0.id=m1_0.empresa_id where m1_0.activa=true and e2_0.activo=true and e1_0.evento_id=? order by m1_0.nombre
+Hibernate: select distinct m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join marca_evento e1_0 on m1_0.id=e1_0.marca_id join usuario e2_0 on e2_0.id=m1_0.empresa_id where m1_0.activa=true and e2_0.activo=true and e1_0.evento_id=? order by m1_0.nombre
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: insert into marca (activa,empresa_id,mensaje,nombre,oferta,sitio_web,tema,id) values (?,?,?,?,?,?,?,default)
+Hibernate: select m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join usuario e1_0 on e1_0.id=m1_0.empresa_id where e1_0.email=? order by m1_0.nombre
+Hibernate: select m1_0.id,m1_0.activa,m1_0.empresa_id,m1_0.mensaje,m1_0.nombre,m1_0.oferta,m1_0.sitio_web,m1_0.tema from marca m1_0 join usuario e1_0 on e1_0.id=m1_0.empresa_id where e1_0.email=? order by m1_0.nombre
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.259 s -- in MarcaRepository: marcas de empresas y publicidad visible
+[INFO] Running PerfilRepository: perfiles gamer
+2026-12-20T03:55:03.594-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.PerfilRepositoryTest]: PerfilRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.613-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.PerfilRepositoryTest
+2026-12-20T03:55:03.613-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.PerfilRepositoryTest]: PerfilRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.626-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.PerfilRepositoryTest
+Hibernate: insert into perfil (avatar,gamertag,juegos,notificar_correo,notificar_nuevos_eventos,notificar_recordatorios,usuario_id) values (?,?,?,?,?,?,?)
+Hibernate: select p1_0.usuario_id from perfil p1_0 where upper(p1_0.gamertag)=upper(?) and p1_0.usuario_id<>? fetch first ? rows only
+Hibernate: select p1_0.usuario_id from perfil p1_0 where upper(p1_0.gamertag)=upper(?) and p1_0.usuario_id<>? fetch first ? rows only
+Hibernate: select p1_0.usuario_id,p1_0.avatar,p1_0.gamertag,p1_0.juegos,p1_0.notificar_correo,p1_0.notificar_nuevos_eventos,p1_0.notificar_recordatorios from perfil p1_0 where p1_0.usuario_id=?
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in PerfilRepository: perfiles gamer
+[INFO] Running ReporteComentarioRepository: un reporte por persona y comentario
+2026-12-20T03:55:03.675-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.ReporteComentarioRepositoryTest]: ReporteComentarioRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.702-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.ReporteComentarioRepositoryTest
+2026-12-20T03:55:03.703-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.ReporteComentarioRepositoryTest]: ReporteComentarioRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.723-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.ReporteComentarioRepositoryTest
+Hibernate: select rc1_0.comentario_id,rc1_0.usuario_id,rc1_0.creado from comentario_reporte rc1_0 where (rc1_0.comentario_id,rc1_0.usuario_id) in ((?,?))
+Hibernate: insert into comentario_reporte (creado,comentario_id,usuario_id) values (?,?,?)
+Hibernate: select count(*) from comentario_reporte rc1_0 where (rc1_0.comentario_id,rc1_0.usuario_id)=(?,?)
+Hibernate: select count(*) from comentario_reporte rc1_0 where (rc1_0.comentario_id,rc1_0.usuario_id)=(?,?)
+Hibernate: select rc1_0.comentario_id,rc1_0.usuario_id,rc1_0.creado from comentario_reporte rc1_0 where (rc1_0.comentario_id,rc1_0.usuario_id) in ((?,?))
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in ReporteComentarioRepository: un reporte por persona y comentario
+[INFO] Running UsuarioRepository: cuentas de usuario
+2026-12-20T03:55:03.788-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.UsuarioRepositoryTest]: UsuarioRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.803-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.UsuarioRepositoryTest
+2026-12-20T03:55:03.803-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.UsuarioRepositoryTest]: UsuarioRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.816-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.UsuarioRepositoryTest
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: select u1_0.id from usuario u1_0 where u1_0.email=? fetch first ? rows only
+Hibernate: select u1_0.id,u1_0.activo,u1_0.email,u1_0.nombre,u1_0.password_hash,u1_0.rol from usuario u1_0 order by u1_0.email
+Hibernate: select u1_0.id from usuario u1_0 where u1_0.email=? fetch first ? rows only
+Hibernate: select u1_0.id,u1_0.activo,u1_0.email,u1_0.nombre,u1_0.password_hash,u1_0.rol from usuario u1_0 where u1_0.email=?
+Hibernate: select count(u1_0.id) from usuario u1_0 where u1_0.rol=? and u1_0.activo=true
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: select count(u1_0.id) from usuario u1_0 where u1_0.rol=? and u1_0.activo=true
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in UsuarioRepository: cuentas de usuario
+[INFO] Running ValoracionRepository: promedio y total de estrellas
+2026-12-20T03:55:03.893-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.ValoracionRepositoryTest]: ValoracionRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.906-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.ValoracionRepositoryTest
+2026-12-20T03:55:03.908-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.ValoracionRepositoryTest]: ValoracionRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:03.928-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.ValoracionRepositoryTest
+Hibernate: select avg(cast(v1_0.estrellas as float(53))) from valoracion v1_0 where v1_0.evento_id=?
+Hibernate: select count(*) from valoracion v1_0 where v1_0.evento_id=?
+Hibernate: select v1_0.evento_id,v1_0.usuario_id,v1_0.actualizado,v1_0.estrellas from valoracion v1_0 where (v1_0.evento_id,v1_0.usuario_id) in ((?,?))
+Hibernate: select v1_0.evento_id,v1_0.usuario_id,v1_0.actualizado,v1_0.estrellas from valoracion v1_0 where (v1_0.evento_id,v1_0.usuario_id) in ((?,?))
+Hibernate: select v1_0.evento_id,v1_0.usuario_id,v1_0.actualizado,v1_0.estrellas from valoracion v1_0 where (v1_0.evento_id,v1_0.usuario_id) in ((?,?))
+Hibernate: insert into valoracion (actualizado,estrellas,evento_id,usuario_id) values (?,?,?,?)
+Hibernate: insert into valoracion (actualizado,estrellas,evento_id,usuario_id) values (?,?,?,?)
+Hibernate: insert into valoracion (actualizado,estrellas,evento_id,usuario_id) values (?,?,?,?)
+Hibernate: select avg(cast(v1_0.estrellas as float(53))) from valoracion v1_0 where v1_0.evento_id=?
+Hibernate: select count(*) from valoracion v1_0 where v1_0.evento_id=?
+Hibernate: select v1_0.evento_id,v1_0.usuario_id,v1_0.actualizado,v1_0.estrellas from valoracion v1_0 where (v1_0.evento_id,v1_0.usuario_id) in ((?,?))
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in ValoracionRepository: promedio y total de estrellas
+[INFO] Running VideoRepository: videos de eventos
+2026-12-20T03:55:03.992-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.VideoRepositoryTest]: VideoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.003-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.VideoRepositoryTest
+2026-12-20T03:55:04.003-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.repository.VideoRepositoryTest]: VideoRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.013-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.repository.VideoRepositoryTest
+Hibernate: insert into usuario (activo,email,nombre,password_hash,rol,id) values (?,?,?,?,?,default)
+Hibernate: insert into evento (afiche,categoria,ciudad,descripcion,destacado,direccion,enlace_transmision,fecha,hora,juego,modalidad,nombre,popularidad,publicado_por,resumen,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into evento_video (creado,evento_id,subido_por,titulo,youtube_id,id) values (?,?,?,?,?,default)
+Hibernate: insert into evento_video (creado,evento_id,subido_por,titulo,youtube_id,id) values (?,?,?,?,?,default)
+Hibernate: select ev1_0.id,ev1_0.creado,ev1_0.evento_id,ev1_0.subido_por,ev1_0.titulo,ev1_0.youtube_id from evento_video ev1_0 where ev1_0.evento_id=? order by ev1_0.id
+Hibernate: select count(ev1_0.id) from evento_video ev1_0 where ev1_0.evento_id=?
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in VideoRepository: videos de eventos
+[INFO] Running JwtAuthFilter: autenticaci髇 por token Bearer
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in JwtAuthFilter: autenticaci髇 por token Bearer
+[INFO] Running JwtService: emisi髇 y validaci髇 de tokens
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in JwtService: emisi髇 y validaci髇 de tokens
+[INFO] Running ListaRevocacion: tokens revocados antes de expirar
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in ListaRevocacion: tokens revocados antes de expirar
+[INFO] Running LoginAttemptService: bloqueo temporal por intentos fallidos
+[INFO] Running Trato igualitario: el bloqueo aplica igual a todas las cuentas
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in Trato igualitario: el bloqueo aplica igual a todas las cuentas
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in LoginAttemptService: bloqueo temporal por intentos fallidos
+[INFO] Running SecurityConfig: reglas de acceso, cabeceras y codificaci髇 de contrase馻s
+2026-12-20T03:55:04.191-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest]: SecurityConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.214-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.security.SecurityConfigTest
+2026-12-20T03:55:04.215-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest]: SecurityConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.223-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.security.SecurityConfigTest
+[INFO] Running Renovaci髇 y cierre de sesi髇 con revocaci髇 del token
+2026-12-20T03:55:04.591-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest$RevocacionDeTokens]: RevocacionDeTokens does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.593-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.security.SecurityConfigTest$RevocacionDeTokens
+2026-12-20T03:55:04.594-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest$RevocacionDeTokens]: RevocacionDeTokens does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.594-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest]: SecurityConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.595-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.security.SecurityConfigTest$RevocacionDeTokens
+2026-12-20T03:55:04.782-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Token renovado: seguridad-sesion@empresa.cl
+2026-12-20T03:55:04.809-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Sesi贸n cerrada: seguridad-sesion@empresa.cl
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.330 s -- in Renovaci髇 y cierre de sesi髇 con revocaci髇 del token
+[INFO] Running EFT: portal de empresas y publicidad
+2026-12-20T03:55:04.926-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest$PortalEmpresas]: PortalEmpresas does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.929-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.security.SecurityConfigTest$PortalEmpresas
+2026-12-20T03:55:04.930-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest$PortalEmpresas]: PortalEmpresas does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.931-03:00  INFO 15712 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.eventosgamer.api.security.SecurityConfigTest]: SecurityConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T03:55:04.933-03:00  INFO 15712 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.eventosgamer.api.EventosGamerApiApplication for test class cl.duoc.eventosgamer.api.security.SecurityConfigTest$PortalEmpresas
+2026-12-20T03:55:05.169-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa seguridad-duena@empresa.cl registr贸 la marca 1
+2026-12-20T03:55:05.185-03:00  WARN 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa seguridad-otra@empresa.cl intent贸 modificar la marca 1 que no le pertenece o no existe
+2026-12-20T03:55:05.195-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa seguridad-duena@empresa.cl actualiz贸 la marca 1
+2026-12-20T03:55:05.517-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Cuenta EMPRESA registrada: seguridad-registro@razer.cl
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.606 s -- in EFT: portal de empresas y publicidad
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.334 s -- in SecurityConfig: reglas de acceso, cabeceras y codificaci髇 de contrase馻s
+[INFO] Running TomcatConfig: TRACE se deriva al firewall de Spring Security
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.370 s -- in TomcatConfig: TRACE se deriva al firewall de Spring Security
+[INFO] Running AdminService: gesti髇 de usuarios y moderaci髇 (S6 y S7)
+[INFO] Running Moderaci髇 de comentarios
+2026-12-20T03:55:06.428-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl cambi贸 el comentario 5 a PUBLICADO
+2026-12-20T03:55:06.429-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl cambi贸 el comentario 5 a OCULTO
+2026-12-20T03:55:06.439-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl cambi贸 el comentario 5 a OCULTO
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.548 s -- in Moderaci髇 de comentarios
+[INFO] Running 蓆ica: l韒ites del poder del administrador
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in 蓆ica: l韒ites del poder del administrador
+[INFO] Running Cambios permitidos de rol y estado (nada se borra)
+2026-12-20T03:55:06.492-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl desactiv贸 la cuenta 3
+2026-12-20T03:55:06.493-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl activ贸 la cuenta 3
+2026-12-20T03:55:06.496-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl cambi贸 el rol de la cuenta 3 a ADMIN
+2026-12-20T03:55:06.502-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl desactiv贸 la cuenta 2
+2026-12-20T03:55:06.513-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl cambi贸 el rol de la cuenta 2 a USER
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in Cambios permitidos de rol y estado (nada se borra)
+[INFO] Running Crear usuarios
+2026-12-20T03:55:06.529-03:00  INFO 15712 --- [           main] c.d.e.api.service.AdminService           : Admin admin@eventosgamer.cl cre贸 la cuenta 10 con rol ADMIN
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in Crear usuarios
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.635 s -- in AdminService: gesti髇 de usuarios y moderaci髇 (S6 y S7)
+[INFO] Running AuthService: login, registro, renovaci髇, cierre de sesi髇 y listado de cuentas
+2026-12-20T03:55:06.765-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Login exitoso: camila@correo.cl
+[INFO] Running Registro y listado
+2026-12-20T03:55:06.781-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Cuenta EMPRESA registrada: marcas@logitech.cl
+2026-12-20T03:55:06.797-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Cuenta USER registrada: mj.oryan@correo.cl
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in Registro y listado
+[INFO] Running Renovaci髇 del token y cierre de sesi髇
+2026-12-20T03:55:06.804-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Token renovado: marcas@hyperx.cl
+2026-12-20T03:55:06.831-03:00  INFO 15712 --- [           main] c.d.e.api.service.AuthService            : Sesi贸n cerrada: gamer@correo.cl
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in Renovaci髇 del token y cierre de sesi髇
+[INFO] Running Privacidad: el mismo error gen閞ico en todos los fallos de login
+2026-12-20T03:55:06.844-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: persona@correo.cl
+2026-12-20T03:55:06.849-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: persona@correo.cl
+2026-12-20T03:55:06.861-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: persona@correo.cl
+2026-12-20T03:55:06.871-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login fallido: persona@correo.cl
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in Privacidad: el mismo error gen閞ico en todos los fallos de login
+[INFO] Running Trato igualitario: el bloqueo temporal aplica a admins y usuarios
+2026-12-20T03:55:06.878-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: admin@eventosgamer.cl
+2026-12-20T03:55:06.906-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: gamer1@eventosgamer.cl
+2026-12-20T03:55:06.912-03:00  WARN 15712 --- [           main] c.d.e.api.service.AuthService            : Login rechazado por bloqueo temporal: admin@eventosgamer.cl
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in Trato igualitario: el bloqueo temporal aplica a admins y usuarios
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.382 s -- in AuthService: login, registro, renovaci髇, cierre de sesi髇 y listado de cuentas
+[INFO] Running ComunidadService: publicar, fotos, videos, comentarios, reportes, valoraciones y compartidos
+[INFO] Running Fotos y videos: solo el autor o un ADMIN (control de acceso por objeto)
+2026-12-20T03:55:07.607-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Foto null agregada al evento 10 por el usuario 1
+2026-12-20T03:55:07.622-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Video null agregado al evento 10 por el usuario 1
+2026-12-20T03:55:07.627-03:00  WARN 15712 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 2 intent贸 agregar fotos o videos al evento 10 sin ser su autor
+2026-12-20T03:55:07.627-03:00  WARN 15712 --- [           main] c.d.e.api.service.ComunidadService       : Usuario 2 intent贸 agregar fotos o videos al evento 10 sin ser su autor
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.710 s -- in Fotos y videos: solo el autor o un ADMIN (control de acceso por objeto)
+[INFO] Running 蓆ica: reportes de la comunidad
+2026-12-20T03:55:07.644-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Comentario 100 ocultado autom谩ticamente por reportes
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in 蓆ica: reportes de la comunidad
+[INFO] Running Detalle con datos de la comunidad
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in Detalle con datos de la comunidad
+[INFO] Running Trato igualitario: la moderaci髇 aplica igual a ADMIN y USER
+2026-12-20T03:55:07.716-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Texto rechazado por moderaci贸n (AMENAZA) del usuario 2
+2026-12-20T03:55:07.724-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Texto rechazado por moderaci贸n (AMENAZA) del usuario 3
+2026-12-20T03:55:07.730-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Texto rechazado por moderaci贸n (AMENAZA) del usuario 2
+2026-12-20T03:55:07.736-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Texto rechazado por moderaci贸n (LENGUAJE_OFENSIVO) del usuario 2
+2026-12-20T03:55:07.741-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Texto rechazado por moderaci贸n (LENGUAJE_OFENSIVO) del usuario 3
+2026-12-20T03:55:07.747-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Texto rechazado por moderaci贸n (LENGUAJE_OFENSIVO) del usuario 2
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in Trato igualitario: la moderaci髇 aplica igual a ADMIN y USER
+[INFO] Running Publicar eventos
+2026-12-20T03:55:07.770-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 20 publicado por el usuario 1
+2026-12-20T03:55:07.774-03:00  INFO 15712 --- [           main] c.d.e.api.service.ComunidadService       : Evento 21 publicado por el usuario 1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in Publicar eventos
+[INFO] Running Valorar y compartir
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in Valorar y compartir
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.885 s -- in ComunidadService: publicar, fotos, videos, comentarios, reportes, valoraciones y compartidos
+[INFO] Running EnlaceYoutube: extracci髇 segura del id de un video
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in EnlaceYoutube: extracci髇 segura del id de un video
+[INFO] Running EventoService: inicio, b鷖queda y filtros p鷅licos
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in EventoService: inicio, b鷖queda y filtros p鷅licos
+[INFO] Running ImagenSegura: validaci髇 y recodificaci髇 de im醙enes subidas
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.231 s -- in ImagenSegura: validaci髇 y recodificaci髇 de im醙enes subidas
+[INFO] Running MarcaService: portal de empresas y publicidad
+[INFO] Running Crear marcas
+2026-12-20T03:55:08.394-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa marcas@hyperx.cl registr贸 la marca null
+2026-12-20T03:55:08.395-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa marcas@hyperx.cl registr贸 la marca null
+2026-12-20T03:55:08.410-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa marcas@hyperx.cl registr贸 la marca 40
+2026-12-20T03:55:08.413-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa marcas@hyperx.cl registr贸 la marca null
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in Crear marcas
+[INFO] Running Actualizar marcas (control de acceso por objeto)
+2026-12-20T03:55:08.439-03:00  INFO 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa marcas@hyperx.cl actualiz贸 la marca 8
+2026-12-20T03:55:08.443-03:00  WARN 15712 --- [           main] c.d.e.api.service.MarcaService           : Empresa otra@empresa.cl intent贸 modificar la marca 8 que no le pertenece o no existe
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in Actualizar marcas (control de acceso por objeto)
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.270 s -- in MarcaService: portal de empresas y publicidad
+[INFO] Running ModeracionService: filtro autom醫ico de comentarios ofensivos o ilegales
+[INFO] Running Equidad: detecta la misma palabra escrita de distintas formas
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in Equidad: detecta la misma palabra escrita de distintas formas
+[INFO] Running Sesgo cultural: respeta el habla coloquial chilena
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in Sesgo cultural: respeta el habla coloquial chilena
+[INFO] Running Casos l韒ite
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in Casos l韒ite
+[INFO] Running Frases: amenazas y contenido ilegal
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in Frases: amenazas y contenido ilegal
+[INFO] Running Sesgo: no bloquea palabras leg韙imas (falsos positivos)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in Sesgo: no bloquea palabras leg韙imas (falsos positivos)
+[INFO] Running 蓆ica: mensaje al usuario
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in 蓆ica: mensaje al usuario
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s -- in ModeracionService: filtro autom醫ico de comentarios ofensivos o ilegales
+[INFO] Running PerfilService: perfil gamer del usuario
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s -- in PerfilService: perfil gamer del usuario
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 336, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (reporte) @ eventos-gamer-api ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer-api\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer-api' with 78 classes
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ eventos-gamer-api ---
+[INFO] Building jar: D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ eventos-gamer-api ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\Seguridad y calidad de software\eventos-gamer-api\target\eventos-gamer-api-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (verificar-90) @ eventos-gamer-api ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer-api\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer-api' with 78 classes
+[INFO] All coverage checks have been met.
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ eventos-gamer-api ---
+[INFO] Loading execution data file D:\Seguridad y calidad de software\eventos-gamer-api\target\jacoco.exec
+[INFO] Analyzed bundle 'eventos-gamer-api' with 78 classes
+[INFO] 
+[INFO] ---------------------< cl.duoc:eventos-gamer-api >----------------------
+[INFO] Building eventos-gamer-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ eventos-gamer-api ---
+[INFO] Java 21.0.8 Oracle Corporation (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] Communicating with SonarQube Community Build 26.11.0.134175
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13 Eclipse Adoptium (64-bit)
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=258ms
+[INFO] Server id: 147B411E-AaIFl6KJX-eK26h8tN_5
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=120ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=43ms
+[INFO] Load project settings for component key: 'eventos-gamer-api'
+[INFO] Load project settings for component key: 'eventos-gamer-api' (done) | time=47ms
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=32ms
+[INFO] Project key: eventos-gamer-api
+[INFO] Base dir: D:\Seguridad y calidad de software\eventos-gamer-api
+[INFO] Working dir: D:\Seguridad y calidad de software\eventos-gamer-api\target\sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=338ms
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=384ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (3.7 kB) | time=33ms
+[INFO] Preprocessing files...
+[INFO] 3 languages detected in 110 preprocessed files (done) | time=272ms
+[INFO] 0 files ignored because of scm ignore settings
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=252ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=197ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 110 files indexed (done) | time=26ms
+[INFO] Quality profile for docker: Sonar way core
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module eventos-gamer-api
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=51ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=5ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 50 Main java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 50 files.
+[INFO] Using ECJ batch to parse 51 Test java source files with batch size 428 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 51 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=5738ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=132ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor Java Config Sensor [iac] (done) | time=102ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=146ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [D:\Seguridad y calidad de software\eventos-gamer-api\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=853ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=195ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 6
+[INFO] Using 6 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[INFO] Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO] Starting the text and secrets analysis
+[INFO] 105 source files to be analyzed for the text and secrets analysis
+[INFO] 105/105 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=910ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=0ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=25ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=1ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=94ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=1ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher SCM provider for this project is: git
+[INFO] SCM Publisher 104 source files to be analyzed
+[INFO] SCM Publisher 73/104 source files have been analyzed (done) | time=3524ms
+[WARNING] Missing blame information for the following files:
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/security/SecurityConfig.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/model/Marca.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/security/JwtServiceTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/security/JwtAuthFilterTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/security/JwtService.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/model/MarcaTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/dto/DtosTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/service/AuthService.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/dto/Dtos.java
+[WARNING]   * pom.xml
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/security/ListaRevocacion.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/service/MarcaService.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/controller/ManejadorErroresTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/model/RolTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/security/ListaRevocacionTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/model/SeccionPublicidad.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/controller/EmpresaControllerTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/security/JwtAuthFilter.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/controller/ManejadorErrores.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/service/AuthServiceTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/controller/AuthControllerTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/repository/MarcaRepositoryTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/model/Rol.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/controller/PublicidadController.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/model/SeccionPublicidadTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/controller/EmpresaController.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/controller/PublicidadControllerTest.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/service/MarcaServiceTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/repository/MarcaRepository.java
+[WARNING]   * src/test/java/cl/duoc/eventosgamer/api/security/SecurityConfigTest.java
+[WARNING]   * src/main/java/cl/duoc/eventosgamer/api/controller/AuthController.java
+[WARNING] This may lead to missing/broken features in SonarQube
+[INFO] CPD Executor 17 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 33 files
+[INFO] CPD Executor CPD calculation finished (done) | time=30ms
+[INFO] SCM revision ID '8d3e5f33e5525abe87efe91450961cbfee27f832'
+[INFO] Analysis report generated in 203ms, dir size=866.1 kB
+[INFO] Analysis report compressed in 4275ms, zip size=372.4 kB
+[INFO] Analysis report uploaded in 71ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=eventos-gamer-api
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9000/api/ce/task?id=25e403f2-c928-44a3-8c10-e71e778f8f22
+[INFO] Analysis total time: 24.798 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:22 min
+[INFO] Finished at: 2026-12-20T03:55:46-03:00
+[INFO] ------------------------------------------------------------------------

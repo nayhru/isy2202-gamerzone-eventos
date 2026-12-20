@@ -11,6 +11,8 @@ import cl.duoc.eventosgamer.api.model.Comentario;
 import cl.duoc.eventosgamer.api.model.Rol;
 import cl.duoc.eventosgamer.api.model.Compartido;
 import cl.duoc.eventosgamer.api.model.Evento;
+import cl.duoc.eventosgamer.api.model.Marca;
+import cl.duoc.eventosgamer.api.model.SeccionPublicidad;
 import cl.duoc.eventosgamer.api.model.Modalidad;
 import cl.duoc.eventosgamer.api.model.Servicio;
 import jakarta.validation.constraints.Email;
@@ -19,6 +21,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -162,5 +165,42 @@ public final class Dtos {
     }
 
     public record ErrorDto(int status, String error, String mensaje) {
+    }
+
+    // ---- EFT: portal de empresas (marcas, espacios publicitarios y presencia en eventos) ----
+
+    // Nombre de la empresa: se permiten dígitos y "&" (p. ej. "3D Games & Co."), a diferencia del nombre de una persona.
+    public record RegistroEmpresaRequest(
+            @NotBlank @Size(min = 2, max = 60) @Pattern(regexp = "^[\\p{L}\\d &'’.,-]+$") String nombre,
+            @NotBlank @Email @Size(max = 100) String email,
+            @NotBlank @Size(min = 8, max = 64) @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$") String password) {
+    }
+
+    public record MarcaRequest(
+            @NotBlank @Size(min = 2, max = 40) @Pattern(regexp = "^[\\p{L}\\d &'’.,!-]+$") String nombre,
+            @NotBlank @Size(min = 10, max = 160) String mensaje,
+            @Size(max = 60) String oferta,
+            @NotNull @Min(1) @Max(3) Integer tema,
+            @Size(max = 200) @Pattern(regexp = "^https://[^\\s<>\"']+$") String sitioWeb,
+            @NotNull @Size(max = 3) Set<@NotNull SeccionPublicidad> secciones,
+            @NotNull @Size(max = 20) Set<@NotNull @Positive Long> eventos,
+            boolean activa) {
+    }
+
+    public record MarcaDto(Long id, String nombre, String mensaje, String oferta, int tema, String sitioWeb,
+                           Set<SeccionPublicidad> secciones, List<Long> eventos, boolean activa) {
+
+        public static MarcaDto de(Marca m) {
+            return new MarcaDto(m.getId(), m.getNombre(), m.getMensaje(), m.getOferta(), m.getTema(), m.getSitioWeb(),
+                    Set.copyOf(m.getSecciones()), m.getEventos().stream().sorted().toList(), m.isActiva());
+        }
+    }
+
+    // Lo que se muestra públicamente de una marca: nunca datos de la cuenta de la empresa.
+    public record PublicidadDto(String marca, String mensaje, String oferta, int tema, String sitioWeb) {
+
+        public static PublicidadDto de(Marca m) {
+            return new PublicidadDto(m.getNombre(), m.getMensaje(), m.getOferta(), m.getTema(), m.getSitioWeb());
+        }
     }
 }
