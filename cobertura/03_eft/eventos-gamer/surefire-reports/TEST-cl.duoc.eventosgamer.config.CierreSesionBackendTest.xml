@@ -48,7 +48,7 @@
     <property name="localRepository" value="C:\Users\Mari\.m2\repository"/>
     <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
     <property name="java.io.tmpdir" value="C:\Users\Mari\AppData\Local\Temp\"/>
-    <property name="sonar.token" value="<TOKEN>"/>
+    <property name="sonar.token" value="[TOKEN]"/>
     <property name="java.version" value="21.0.8"/>
     <property name="user.dir" value="D:\Seguridad y calidad de software\eventos-gamer"/>
     <property name="os.arch" value="amd64"/>

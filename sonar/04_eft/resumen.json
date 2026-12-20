@@ -47,5 +47,22 @@
    "0,0 %"
   ]
  ],
- "figuras": []
+ "figuras": [
+  [
+   "sonar_01_proyectos.png",
+   "Proyectos en SonarQube: los dos aprueban el Quality Gate con calificación A."
+  ],
+  [
+   "sonar_02_front_overview.png",
+   "Resumen del frontend (eventos-gamer): 0 issues abiertos y cobertura de 99,4 %."
+  ],
+  [
+   "sonar_03_back_overview.png",
+   "Resumen del backend (eventos-gamer-api): 0 issues abiertos y cobertura de 98,9 %."
+  ],
+  [
+   "sonar_05_back_issues.png",
+   "Issues abiertos del backend después de las correcciones: ninguno."
+  ]
+ ]
 }
